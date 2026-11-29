@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     document.querySelectorAll(".template").forEach(b=>b.classList.remove("active"));
     button.classList.add("active");
     const resume=$("resume");
-    ["classic","modern","photo","sidebar","executive","fresher"].forEach(name=>resume.classList.remove("template-"+name));
+    ["classic","modern","photo","sidebar","executive","fresher","executive-photo"].forEach(name=>resume.classList.remove("template-"+name));
     resume.classList.add("template-"+button.dataset.template);
   }));
   if($("download")) $("download").addEventListener("click",()=>alert("Paid downloads are not active yet. Secure payment integration is required."));
