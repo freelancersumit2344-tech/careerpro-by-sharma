@@ -3,15 +3,21 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://jmqkwxufvjvxwzankldy.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt';
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 const $ = id => document.getElementById(id);
 
 let photoData = '';
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
 function escapeHTML(v) {
-  return String(v || '').replace(/[&<>"']/g, c => ({
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -28,6 +34,7 @@ function val(id) {
 function addEntry(type, values = {}) {
   const exp = type === 'exp';
   const host = $(exp ? 'experienceList' : 'educationList');
+
   if (!host) return;
 
   const fields = exp
@@ -202,6 +209,7 @@ function message(text, isError = false) {
   }
 }
 
+// SAVE RESUME
 async function saveResume() {
   const btn = $('saveResume');
   btn.disabled = true;
@@ -213,10 +221,7 @@ async function saveResume() {
     if (sessionError) throw sessionError;
 
     if (!session) {
-      message(
-        'Please sign in at auth.html in another browser tab, then return here and click Save again. Your current preview will remain open.',
-        true
-      );
+      message('Please sign in before saving your resume.', true);
       return;
     }
 
@@ -235,6 +240,7 @@ async function saveResume() {
         .from('resumes')
         .update(payload)
         .eq('id', currentResumeId)
+        .eq('user_id', session.user.id)
         .select('id')
         .single();
     } else {
@@ -260,27 +266,24 @@ async function saveResume() {
     await loadSavedResumes();
 
   } catch (e) {
-    message(e.message || 'Could not save your resume. Please try again.', true);
+    message(e.message || 'Could not save your resume.', true);
   } finally {
     btn.disabled = false;
   }
 }
 
-// LOAD CUSTOMER'S SAVED RESUMES
+// LOAD SAVED RESUMES
 async function loadSavedResumes() {
   const select = $('existingResume');
   if (!select) return;
 
-  select.innerHTML =
-    '<option value="">Loading saved resumes...</option>';
+  select.innerHTML = '<option value="">Loading saved resumes...</option>';
 
   try {
-    const { data: { session } } =
-      await supabase.auth.getSession();
+    const { data: { session } } = await supabase.auth.getSession();
 
     if (!session) {
-      select.innerHTML =
-        '<option value="">Please sign in first</option>';
+      select.innerHTML = '<option value="">Please sign in first</option>';
       return;
     }
 
@@ -292,8 +295,7 @@ async function loadSavedResumes() {
 
     if (error) throw error;
 
-    select.innerHTML =
-      '<option value="">Select a saved resume</option>';
+    select.innerHTML = '<option value="">Select a saved resume</option>';
 
     (data || []).forEach(resume => {
       const option = document.createElement('option');
@@ -302,19 +304,17 @@ async function loadSavedResumes() {
       select.appendChild(option);
     });
 
-    if (!data || data.length === 0) {
-      select.innerHTML =
-        '<option value="">No saved resumes found</option>';
+    if (!data?.length) {
+      select.innerHTML = '<option value="">No saved resumes found</option>';
     }
 
   } catch (error) {
-    select.innerHTML =
-      '<option value="">Unable to load resumes</option>';
+    select.innerHTML = '<option value="">Unable to load resumes</option>';
     console.error('Resume loading error:', error);
   }
 }
 
-// CAREERPRO ATS SCORE CHECKER
+// BASIC ATS CHECKER
 async function checkATS() {
   const button = $('checkATS');
   const resultBox = $('atsResult');
@@ -323,73 +323,365 @@ async function checkATS() {
 
   if (!button || !resultBox) return;
 
-  // Uploaded file processing will be connected in the next stage.
   if (upload?.files?.length) {
     resultBox.textContent =
-      'File upload analysis is being connected. For now, please select an existing saved resume.';
+      'Uploaded-file analysis is handled by CareerPro AI below. Use the AI Resume Analyzer for document uploads.';
     return;
   }
 
   const resumeId = selectedResume || currentResumeId;
 
   if (!resumeId) {
-    resultBox.textContent =
-      'Please select a saved resume or save your current resume first.';
+    resultBox.textContent = 'Please select a saved resume first.';
     return;
   }
 
   button.disabled = true;
-  resultBox.textContent = 'Analysing your resume... Please wait.';
+  resultBox.textContent = 'Analysing your resume...';
 
   try {
     const { data: { session }, error } =
       await supabase.auth.getSession();
 
     if (error) throw error;
-
-    if (!session) {
-      throw new Error('Please sign in to check your ATS score.');
-    }
+    if (!session) throw new Error('Please sign in first.');
 
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
         body: { resume_id: resumeId }
       });
 
-    if (functionError) throw functionError;
+    if (functionError) {
+      let details = '';
+      try {
+        details = await functionError.context?.json?.().then(x => x.error || '');
+      } catch {}
 
-    if (!data || !data.success) {
+      throw new Error(details || functionError.message);
+    }
+
+    if (!data?.success) {
       throw new Error(data?.error || 'ATS analysis failed.');
     }
 
     resultBox.innerHTML = `
       <h3>Your ATS Readiness Score</h3>
-      <h2>${data.score}/100</h2>
+      <h2>${Number(data.score)}/100</h2>
       <p><strong>Rating:</strong> ${escapeHTML(data.rating)}</p>
-
       <h4>Section-wise Analysis</h4>
-      ${data.sections.map(s => `
-        <p>${escapeHTML(s.section)}:
-        ${s.score}/${s.maximum_score}</p>
-      `).join('')}
-
+      ${data.sections.map(s =>
+        `<p>${escapeHTML(s.section)}: ${Number(s.score)}/${Number(s.maximum_score)}</p>`
+      ).join('')}
       <h4>Matched Keywords</h4>
       <p>${data.matched_keywords.map(escapeHTML).join(', ') || 'None'}</p>
-
       <h4>Missing Keywords</h4>
       <p>${data.missing_keywords.map(escapeHTML).join(', ') || 'None'}</p>
-
       <h4>Improvement Suggestions</h4>
-      <ul>
-        ${data.suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join('')}
-      </ul>
-
+      <ul>${data.suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
       <p>${escapeHTML(data.disclaimer)}</p>
     `;
 
   } catch (error) {
+    resultBox.textContent = error.message || 'Unable to check ATS score.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// VALIDATE UPLOADS
+function validateDocument(file) {
+  if (!file) return 'Please select a document.';
+
+  if (file.size > MAX_FILE_SIZE) {
+    return 'File must be 5 MB or smaller.';
+  }
+
+  if (!/\.(pdf|docx)$/i.test(file.name)) {
+    return 'Only PDF and DOCX documents are supported.';
+  }
+
+  return null;
+}
+
+// EXTRACT PDF TEXT IN THE BROWSER
+async function extractPDF(file) {
+  const pdfjs = await import(
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'
+  );
+
+  const buffer = await file.arrayBuffer();
+
+  const pdf = await pdfjs.getDocument({
+    data: new Uint8Array(buffer),
+    useWorkerFetch: false,
+    isEvalSupported: false
+  }).promise;
+
+  let fullText = '';
+
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const content = await page.getTextContent();
+
+    const pageText = content.items
+      .map(item => item.str || '')
+      .join(' ');
+
+    fullText += '\n' + pageText;
+  }
+
+  return fullText.trim();
+}
+
+// EXTRACT DOCX TEXT IN THE BROWSER
+async function extractDOCX(file) {
+  const mammoth = await import(
+    'https://esm.sh/mammoth@1.9.0'
+  );
+
+  const buffer = await file.arrayBuffer();
+
+  const result = await mammoth.extractRawText({
+    arrayBuffer: buffer
+  });
+
+  return result.value.trim();
+}
+
+// EXTRACT DOCUMENT TEXT
+async function extractDocumentText(file) {
+  const validation = validateDocument(file);
+
+  if (validation) throw new Error(validation);
+
+  const extension = file.name.split('.').pop().toLowerCase();
+
+  let text;
+
+  if (extension === 'pdf') {
+    text = await extractPDF(file);
+  } else if (extension === 'docx') {
+    text = await extractDOCX(file);
+  } else {
+    throw new Error('Unsupported document format.');
+  }
+
+  if (!text || text.length < 50) {
+    throw new Error(
+      'Could not extract enough text. Your PDF may be scanned or image-based. Please upload a text-readable PDF or DOCX.'
+    );
+  }
+
+  return text;
+}
+
+// SAFE REPORT HELPERS
+function renderList(items) {
+  if (!Array.isArray(items) || !items.length) {
+    return '<p>None identified.</p>';
+  }
+
+  return '<ul>' + items.map(item =>
+    `<li>${escapeHTML(item)}</li>`
+  ).join('') + '</ul>';
+}
+
+function renderAIReport(a) {
+  const summary = a.summary_improvement || {};
+  const keyword = a.keyword_analysis || {};
+
+  const experience = Array.isArray(a.experience_improvements)
+    ? a.experience_improvements
+    : [];
+
+  const experienceHTML = experience.length
+    ? experience.map(item => `
+        <div style="padding:12px;margin:10px 0;background:#fff;border-radius:8px">
+          <p><strong>Current issue:</strong> ${escapeHTML(item.current_bullet_issue)}</p>
+          <p><strong>Suggested improvement:</strong> ${escapeHTML(item.suggested_bullet)}</p>
+          <p><strong>Information to confirm:</strong></p>
+          ${renderList(item.facts_to_confirm)}
+        </div>
+      `).join('')
+    : '<p>No specific experience rewrites returned.</p>';
+
+  return `
+    <h3>CareerPro AI Resume Analysis</h3>
+
+    <div class="ai-score-grid">
+      <div class="ai-score-card">
+        <strong>${Number(a.ats_score)}/100</strong>
+        ATS Readiness
+      </div>
+      <div class="ai-score-card">
+        <strong>${Number(a.job_match_score)}/100</strong>
+        Job Match
+      </div>
+    </div>
+
+    <h4>Overall Assessment</h4>
+    <p>${escapeHTML(a.overall_assessment)}</p>
+
+    <h4>Matched Skills</h4>
+    ${renderList(a.matched_skills)}
+
+    <h4>Missing Skills</h4>
+    ${renderList(a.missing_skills)}
+
+    <h4>Weakly Evidenced Skills</h4>
+    ${renderList(a.weakly_evidenced_skills)}
+
+    <h4>Matched Keywords</h4>
+    ${renderList(keyword.matched)}
+
+    <h4>Missing Keywords</h4>
+    ${renderList(keyword.missing)}
+
+    <h4>Professional Summary – Current Issues</h4>
+    ${renderList(summary.current_issues)}
+
+    <h4>Suggested Professional Summary</h4>
+    <p>${escapeHTML(summary.suggested_summary)}</p>
+
+    <h4>Facts to Confirm</h4>
+    ${renderList(summary.facts_to_confirm)}
+
+    <h4>Experience Improvements</h4>
+    ${experienceHTML}
+
+    <h4>Formatting Recommendations</h4>
+    ${renderList(a.formatting_recommendations)}
+
+    <h4>Grammar Recommendations</h4>
+    ${renderList(a.grammar_recommendations)}
+
+    <h4>Top Priority Actions</h4>
+    ${renderList(a.priority_actions)}
+
+    <h4>Recruiter Feedback</h4>
+    <p>${escapeHTML(a.recruiter_feedback)}</p>
+
+    <h4>Analysis Limitations</h4>
+    ${renderList(a.limitations)}
+  `;
+}
+
+// RUN CAREERPRO AI ANALYSIS
+async function runAIAnalysis() {
+  const button = $('runAIAnalysis');
+  const resultBox = $('aiAnalysisResult');
+
+  if (!button || !resultBox) return;
+
+  const resumeFile = $('aiResumeUpload')?.files?.[0];
+  const jdFile = $('aiJdUpload')?.files?.[0];
+  const jdTextInput = val('aiJdText');
+  const consent = $('aiConsent')?.checked;
+
+  if (!consent) {
     resultBox.textContent =
-      error.message || 'Unable to check ATS score. Please try again.';
+      'Please read and accept the AI processing consent before continuing.';
+    return;
+  }
+
+  if (!resumeFile) {
+    resultBox.textContent = 'Please upload your resume.';
+    return;
+  }
+
+  if (!jdFile && !jdTextInput) {
+    resultBox.textContent =
+      'Please upload a job description or paste its text.';
+    return;
+  }
+
+  if (jdFile && jdTextInput) {
+    resultBox.textContent =
+      'Please either upload the job description or paste its text, not both.';
+    return;
+  }
+
+  button.disabled = true;
+  resultBox.textContent =
+    'Extracting documents and preparing your AI analysis. Please wait...';
+
+  try {
+    const { data: { session }, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!session) {
+      throw new Error('Please sign in to use CareerPro AI.');
+    }
+
+    resultBox.textContent = 'Extracting resume text...';
+
+    const resumeText = await extractDocumentText(resumeFile);
+
+    let jobDescription = jdTextInput;
+
+    if (jdFile) {
+      resultBox.textContent = 'Extracting job description...';
+      jobDescription = await extractDocumentText(jdFile);
+    }
+
+    if (jobDescription.length < 50) {
+      throw new Error('Please provide a more complete job description.');
+    }
+
+    if (jobDescription.length > 12000) {
+      throw new Error('Job description is too long. Maximum 12,000 characters.');
+    }
+
+    if (resumeText.length > 20000) {
+      throw new Error('Resume text is too long. Maximum 20,000 characters.');
+    }
+
+    resultBox.textContent =
+      'Sending redacted document text for AI analysis...';
+
+    const { data, error: functionError } =
+      await supabase.functions.invoke('careerpro-ai-analysis', {
+        body: {
+          resume_text: resumeText,
+          job_description: jobDescription,
+          consent_to_ai_processing: true
+        }
+      });
+
+    if (functionError) {
+      let detail = '';
+
+      try {
+        const response = functionError.context;
+        if (response?.json) {
+          const errorData = await response.json();
+          detail = errorData.error || '';
+        }
+      } catch {}
+
+      throw new Error(detail || functionError.message);
+    }
+
+    if (!data?.success || !data.analysis) {
+      throw new Error(data?.error || 'AI analysis could not be completed.');
+    }
+
+    resultBox.innerHTML = renderAIReport(data.analysis);
+
+    // Add a visible privacy notice.
+    const privacyNote = document.createElement('p');
+    privacyNote.className = 'ai-help';
+    privacyNote.textContent =
+      'Common contact details were redacted before AI processing. Other identifying details may remain. Uploaded documents were processed in your browser and their extracted text was sent to the AI service.';
+    resultBox.appendChild(privacyNote);
+
+  } catch (error) {
+    console.error('CareerPro AI error:', error);
+
+    resultBox.textContent =
+      error.message || 'Unable to complete AI analysis. Please try again.';
   } finally {
     button.disabled = false;
   }
@@ -406,6 +698,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     $(id)?.addEventListener('input', render)
   );
 
+  // PROFILE PHOTO
   $('photo')?.addEventListener('change', e => {
     const f = e.target.files?.[0];
 
@@ -417,26 +710,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (
       !['image/jpeg', 'image/png', 'image/webp'].includes(f.type) ||
-      f.size > 5 * 1024 * 1024
+      f.size > MAX_FILE_SIZE
     ) {
       alert('Choose a JPG, PNG or WebP image under 5 MB.');
       e.target.value = '';
       return;
     }
 
-    const r = new FileReader();
+    const reader = new FileReader();
 
-    r.onload = () => {
-      photoData = r.result;
+    reader.onload = () => {
+      photoData = reader.result;
       render();
     };
 
-    r.readAsDataURL(f);
+    reader.readAsDataURL(f);
   });
 
   $('addExperience')?.addEventListener('click', () => addEntry('exp'));
   $('addEducation')?.addEventListener('click', () => addEntry('edu'));
 
+  // TEMPLATES
   document.querySelectorAll('.template').forEach(b =>
     b.addEventListener('click', () => {
       document.querySelectorAll('.template').forEach(x =>
@@ -454,24 +748,59 @@ document.addEventListener('DOMContentLoaded', async () => {
     })
   );
 
+  // BUTTONS
   $('download')?.addEventListener('click', () =>
     alert('Paid downloads are not active yet. Secure payment integration is required.')
   );
 
   $('saveResume')?.addEventListener('click', saveResume);
-
   $('checkATS')?.addEventListener('click', checkATS);
+  $('runAIAnalysis')?.addEventListener('click', runAIAnalysis);
 
-  // Validate upload selection while upload analysis is being connected.
+  // BASIC ATS UPLOAD VALIDATION
   $('atsUpload')?.addEventListener('change', e => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const validExtension = /\.(pdf|docx)$/i.test(file.name);
+    const error = validateDocument(file);
 
-    if (!validExtension || file.size > 5 * 1024 * 1024) {
-      alert('Please select a PDF or DOCX file under 5 MB.');
+    if (error) {
+      alert(error);
       e.target.value = '';
+    }
+  });
+
+  // AI RESUME UPLOAD VALIDATION
+  $('aiResumeUpload')?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const error = validateDocument(file);
+
+    if (error) {
+      alert(error);
+      e.target.value = '';
+    }
+  });
+
+  // AI JOB DESCRIPTION UPLOAD VALIDATION
+  $('aiJdUpload')?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const error = validateDocument(file);
+
+    if (error) {
+      alert(error);
+      e.target.value = '';
+    } else if (val('aiJdText')) {
+      $('aiJdText').value = '';
+    }
+  });
+
+  $('aiJdText')?.addEventListener('input', () => {
+    if (val('aiJdText') && $('aiJdUpload')) {
+      $('aiJdUpload').value = '';
     }
   });
 
@@ -481,6 +810,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   render();
 
+  // LOAD RESUME FROM URL
   if (currentResumeId) {
     const { data: { session } } = await supabase.auth.getSession();
 
@@ -497,7 +827,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (error) {
         message(error.message, true);
       } else {
-        if ($('resumeTitle')) $('resumeTitle').value = data.title || '';
+        if ($('resumeTitle')) {
+          $('resumeTitle').value = data.title || '';
+        }
+
         fill(data.resume_data || {});
       }
     }
