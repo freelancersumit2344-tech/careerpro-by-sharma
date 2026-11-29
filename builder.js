@@ -1,8 +1,7 @@
 const $ = id => document.getElementById(id);
 let expCount=0, eduCount=0;
 function addEntry(type, values={}) {
-  const isExp=type==='exp', host=$(isExp?'experienceList':'educationList'), id=++(isExp?expCount:eduCount);
-  const card=document.createElement('div'); card.className='repeat-card';
+const isExp=type==='exp', host=$(isExp?'experienceList':'educationList'); if(isExp) expCount++; else eduCount++;
   const fields=isExp
     ? [['role','Job title','e.g. HR Executive'],['company','Company','Company name'],['dates','Dates','Jan 2023 – Present'],['details','Responsibilities / achievements','Describe your work and results']]
     : [['degree','Degree / qualification','e.g. B.Com'],['school','Institution','College / University'],['year','Year','2024'],['eduDetails','Additional details','Optional']];
