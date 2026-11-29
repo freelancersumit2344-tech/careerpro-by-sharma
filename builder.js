@@ -257,6 +257,8 @@ async function saveResume() {
       `resume-builder.html?id=${encodeURIComponent(currentResumeId)}`
     );
 
+    await loadSavedResumes();
+
   } catch (e) {
     message(e.message || 'Could not save your resume. Please try again.', true);
   } finally {
@@ -264,16 +266,75 @@ async function saveResume() {
   }
 }
 
+// LOAD CUSTOMER'S SAVED RESUMES
+async function loadSavedResumes() {
+  const select = $('existingResume');
+  if (!select) return;
+
+  select.innerHTML =
+    '<option value="">Loading saved resumes...</option>';
+
+  try {
+    const { data: { session } } =
+      await supabase.auth.getSession();
+
+    if (!session) {
+      select.innerHTML =
+        '<option value="">Please sign in first</option>';
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from('resumes')
+      .select('id,title')
+      .eq('user_id', session.user.id)
+      .order('updated_at', { ascending: false });
+
+    if (error) throw error;
+
+    select.innerHTML =
+      '<option value="">Select a saved resume</option>';
+
+    (data || []).forEach(resume => {
+      const option = document.createElement('option');
+      option.value = resume.id;
+      option.textContent = resume.title || 'My Resume';
+      select.appendChild(option);
+    });
+
+    if (!data || data.length === 0) {
+      select.innerHTML =
+        '<option value="">No saved resumes found</option>';
+    }
+
+  } catch (error) {
+    select.innerHTML =
+      '<option value="">Unable to load resumes</option>';
+    console.error('Resume loading error:', error);
+  }
+}
+
 // CAREERPRO ATS SCORE CHECKER
 async function checkATS() {
   const button = $('checkATS');
   const resultBox = $('atsResult');
+  const upload = $('atsUpload');
+  const selectedResume = $('existingResume')?.value;
 
   if (!button || !resultBox) return;
 
-  if (!currentResumeId) {
+  // Uploaded file processing will be connected in the next stage.
+  if (upload?.files?.length) {
     resultBox.textContent =
-      'Please save your resume first, then check your ATS score.';
+      'File upload analysis is being connected. For now, please select an existing saved resume.';
+    return;
+  }
+
+  const resumeId = selectedResume || currentResumeId;
+
+  if (!resumeId) {
+    resultBox.textContent =
+      'Please select a saved resume or save your current resume first.';
     return;
   }
 
@@ -292,7 +353,7 @@ async function checkATS() {
 
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
-        body: { resume_id: currentResumeId }
+        body: { resume_id: resumeId }
       });
 
     if (functionError) throw functionError;
@@ -399,8 +460,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   $('saveResume')?.addEventListener('click', saveResume);
 
-  // CONNECT ATS BUTTON
   $('checkATS')?.addEventListener('click', checkATS);
+
+  // Validate upload selection while upload analysis is being connected.
+  $('atsUpload')?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validExtension = /\.(pdf|docx)$/i.test(file.name);
+
+    if (!validExtension || file.size > 5 * 1024 * 1024) {
+      alert('Please select a PDF or DOCX file under 5 MB.');
+      e.target.value = '';
+    }
+  });
 
   if ($('year')) {
     $('year').textContent = new Date().getFullYear();
@@ -413,20 +486,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!session) {
       message('Sign in to open this saved resume.', true);
-      return;
-    }
-
-    const { data, error } = await supabase
-      .from('resumes')
-      .select('title,resume_data')
-      .eq('id', currentResumeId)
-      .single();
-
-    if (error) {
-      message(error.message, true);
     } else {
-      if ($('resumeTitle')) $('resumeTitle').value = data.title || '';
-      fill(data.resume_data || {});
+      const { data, error } = await supabase
+        .from('resumes')
+        .select('title,resume_data')
+        .eq('id', currentResumeId)
+        .eq('user_id', session.user.id)
+        .single();
+
+      if (error) {
+        message(error.message, true);
+      } else {
+        if ($('resumeTitle')) $('resumeTitle').value = data.title || '';
+        fill(data.resume_data || {});
+      }
     }
   }
 
@@ -435,4 +508,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (session) {
     message(`Signed in as ${session.user.email}. You can save this resume to your account.`);
   }
+
+  await loadSavedResumes();
 });
