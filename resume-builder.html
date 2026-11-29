@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Builder | CareerPro by Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="builder.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">CP</span> CareerPro <small>by Sharma</small></a><div class="top-right"><span class="free-pill">FREE TO CREATE & PREVIEW</span><a href="index.html">Back to website</a></div></header>
+<main class="shell">
+  <div class="intro"><div class="eyebrow">CAREERPRO RESUME STUDIO</div><h1>Build your resume.<br><em>See it come to life.</em></h1><p>Enter your details and watch your professional resume update instantly. You can edit and preview before choosing a paid download option.</p></div>
+  <div class="workspace">
+    <section class="editor">
+      <div class="editor-head"><div><span class="step-label">YOUR DETAILS</span><h2>Resume information</h2></div><span class="autosave">● Updates live</span></div>
+      <div class="field-grid">
+        <label>Full name<input id="name" value="Your Name" placeholder="e.g. Priya Sharma"></label>
+        <label>Professional title<input id="title" value="Your Professional Title" placeholder="e.g. Marketing Executive"></label>
+        <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
+        <label>Phone<input id="phone" placeholder="+91 98765 43210"></label>
+        <label class="wide">Location<input id="location" placeholder="City, State"></label>
+        <label class="wide">Professional summary<textarea id="summary" rows="4" placeholder="Write 2–4 lines about your experience, strengths and career goals.">Motivated professional with a strong foundation in communication, problem-solving and teamwork. Eager to contribute skills and deliver meaningful results.</textarea></label>
+      </div>
+      <div class="section-head"><h3>Work experience</h3><button class="small-btn" id="addExperience" type="button">+ Add experience</button></div>
+      <div id="experienceList"></div>
+      <div class="section-head"><h3>Education</h3><button class="small-btn" id="addEducation" type="button">+ Add education</button></div>
+      <div id="educationList"></div>
+      <div class="field-grid">
+        <label class="wide">Skills <span class="hint">Separate skills with commas</span><textarea id="skills" rows="3" placeholder="Communication, MS Excel, Teamwork, Project Management">Communication, Problem Solving, Teamwork, MS Excel</textarea></label>
+        <label class="wide">Certifications / achievements <span class="hint">Optional</span><textarea id="extras" rows="2" placeholder="Add certifications, awards or achievements"></textarea></label>
+      </div>
+      <div class="editor-foot"><span>Tip: Keep information accurate and relevant to the role.</span><button class="clear-btn" id="reset" type="button">Reset sample details</button></div>
+    </section>
+    <section class="preview-panel">
+      <div class="preview-head"><div><span class="step-label">LIVE PREVIEW</span><h2>Your resume</h2></div><span class="preview-status">● Live</span></div>
+      <div class="template-row"><span>Template</span><button class="template active" data-template="classic">Classic</button><button class="template" data-template="modern">Modern</button></div>
+      <article class="paper" id="resume">
+        <div class="resume-header"><h1 id="pName">Your Name</h1><div id="pTitle" class="pTitle">Your Professional Title</div><div id="pContact" class="contact">Email · Phone · Location</div></div>
+        <section class="resume-section"><h3>PROFILE</h3><p id="pSummary"></p></section>
+        <section class="resume-section"><h3>EXPERIENCE</h3><div id="pExperience"></div></section>
+        <section class="resume-section"><h3>EDUCATION</h3><div id="pEducation"></div></section>
+        <section class="resume-section"><h3>SKILLS</h3><p id="pSkills"></p></section>
+        <section class="resume-section" id="extraSection"><h3>ADDITIONAL</h3><p id="pExtras"></p></section>
+      </article>
+      <div class="locked-box"><div class="lock">⌑</div><div><b>Your download is the next step</b><p>Preview and edit for free. Choose a paid package to unlock PDF or Word download once secure checkout is enabled.</p></div></div>
+      <button class="download-btn" id="download" type="button">Download resume · Paid access</button>
+      <p class="secure-note">Payment and download access will be activated after the secure payment gateway is connected.</p>
+    </section>
+  </div>
+</main>
+<footer>© <span id="year"></span> CareerPro by Sharma · <a href="index.html">Home</a> · <a href="mailto:freelancersumit2344@gmail.com">Support</a></footer>
+<script src="builder.js"></script>
+</body></html>
