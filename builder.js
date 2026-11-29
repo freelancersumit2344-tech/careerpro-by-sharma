@@ -25,9 +25,9 @@ function render(){
  if($('pEducation'))$('pEducation').innerHTML=ed.length?ed.map(x=>`<div class="entry"><strong>${escapeHTML(x.degree)}${x.school?' | '+escapeHTML(x.school):''}</strong><div class="meta">${escapeHTML(x.year)}</div><p>${escapeHTML(x.eduDetails)}</p></div>`).join(''):'<p>Add your education.</p>';
  const photo=$('pPhoto');if(photo){photo.src=photoData;photo.classList.toggle('visible',!!photoData);}
 }
-function collect(){return {name:val('name'),title:val('title'),email:val('email'),phone:val('phone'),location:val('location'),summary:val('summary'),competencies:val('competencies'),certifications:val('certifications'),achievements:val('achievements'),timeline:val('timeline'),softSkills:val('softSkills'),experience:entries('experienceList'),education:entries('educationList'),template:document.querySelector('.template.active')?.dataset.template||'classic'};}
+function collect(){return {resumeTitle:val('resumeTitle'),name:val('name'),title:val('title'),email:val('email'),phone:val('phone'),location:val('location'),summary:val('summary'),competencies:val('competencies'),certifications:val('certifications'),achievements:val('achievements'),timeline:val('timeline'),softSkills:val('softSkills'),experience:entries('experienceList'),education:entries('educationList'),template:document.querySelector('.template.active')?.dataset.template||'classic'};}
 function fill(data={}){
- for(const id of ['name','title','email','phone','location','summary','competencies','certifications','achievements','timeline','softSkills'])if($(id))$(id).value=data[id]||'';
+ for(const id of ['resumeTitle','name','title','email','phone','location','summary','competencies','certifications','achievements','timeline','softSkills'])if($(id))$(id).value=data[id]||'';
  $('experienceList').innerHTML='';$('educationList').innerHTML='';(data.experience||[]).forEach(x=>addEntry('exp',x));(data.education||[]).forEach(x=>addEntry('edu',x));
  const t=data.template||'classic';document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===t));const r=$('resume');['classic','modern','photo','sidebar','executive','fresher','executive-photo'].forEach(n=>r.classList.remove('template-'+n));r.classList.add('template-'+t);render();
 }
@@ -37,7 +37,7 @@ async function saveResume(){
  try{
   const {data:{session},error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;
   if(!session){message('Please sign in at auth.html in another browser tab, then return here and click Save again. Your current preview will remain open.',true);return;}
-  const payload={title:val('name')?`${val('name')} - Resume`:'My Resume',resume_data:collect(),updated_at:new Date().toISOString(),user_id:session.user.id};
+  const payload={title:val('resumeTitle')||(val('name')?`${val('name')} - Resume`:'My Resume'),resume_data:collect(),updated_at:new Date().toISOString(),user_id:session.user.id};
   let result;
   if(currentResumeId) result=await supabase.from('resumes').update(payload).eq('id',currentResumeId).select('id').single();
   else result=await supabase.from('resumes').insert(payload).select('id').single();
@@ -46,12 +46,12 @@ async function saveResume(){
  }catch(e){message(e.message||'Could not save your resume. Please try again.',true);}finally{btn.disabled=false;}
 }
 document.addEventListener('DOMContentLoaded',async()=>{
- ['name','title','email','phone','location','summary','competencies','certifications','achievements','timeline','softSkills'].forEach(id=>$(id)?.addEventListener('input',render));
+ ['resumeTitle','name','title','email','phone','location','summary','competencies','certifications','achievements','timeline','softSkills'].forEach(id=>$(id)?.addEventListener('input',render));
  $('photo')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f){photoData='';render();return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('Choose a JPG, PNG or WebP image under 5 MB.');e.target.value='';return;}const r=new FileReader();r.onload=()=>{photoData=r.result;render();};r.readAsDataURL(f);});
  $('addExperience')?.addEventListener('click',()=>addEntry('exp'));$('addEducation')?.addEventListener('click',()=>addEntry('edu'));
  document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.template').forEach(x=>x.classList.remove('active'));b.classList.add('active');const r=$('resume');['classic','modern','photo','sidebar','executive','fresher','executive-photo'].forEach(n=>r.classList.remove('template-'+n));r.classList.add('template-'+b.dataset.template);}));
  $('download')?.addEventListener('click',()=>alert('Paid downloads are not active yet. Secure payment integration is required.'));$('saveResume')?.addEventListener('click',saveResume);
  if($('year'))$('year').textContent=new Date().getFullYear();render();
- if(currentResumeId){const {data:{session}}=await supabase.auth.getSession();if(!session){message('Sign in to open this saved resume.',true);return;}const {data,error}=await supabase.from('resumes').select('resume_data').eq('id',currentResumeId).single();if(error)message(error.message,true);else fill(data.resume_data||{});}
+ if(currentResumeId){const {data:{session}}=await supabase.auth.getSession();if(!session){message('Sign in to open this saved resume.',true);return;}const {data,error}=await supabase.from('resumes').select('title,resume_data').eq('id',currentResumeId).single();if(error)message(error.message,true);else {if($('resumeTitle'))$('resumeTitle').value=data.title||'';fill(data.resume_data||{});}}
  const {data:{session}}=await supabase.auth.getSession();if(session)message(`Signed in as ${session.user.email}. You can save this resume to your account.`);
 });
