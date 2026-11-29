@@ -4,14 +4,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Resume Builder | CareerPro by Sharma</title>
+<title>Resume Builder & AI Resume Analyzer | CareerPro by Sharma</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="builder.css">
+
+<style>
+.ai-analyzer {
+  margin-top: 40px;
+  padding: 35px 25px;
+  background: #f3f6fb;
+  border-radius: 18px;
+}
+
+.ai-analyzer-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.ai-analyzer h2 {
+  text-align: center;
+  color: #102440;
+  font-family: Manrope, sans-serif;
+  font-size: 30px;
+}
+
+.ai-analyzer h2 em {
+  color: #c49a42;
+  font-style: normal;
+}
+
+.ai-analyzer .ai-intro {
+  text-align: center;
+  color: #63748b;
+  margin-bottom: 25px;
+}
+
+.ai-card {
+  background: white;
+  border: 1px solid #dce5f0;
+  border-radius: 17px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(20, 40, 70, .05);
+}
+
+.ai-card h3 {
+  color: #102440;
+  margin-top: 0;
+}
+
+.ai-field {
+  margin: 20px 0;
+}
+
+.ai-field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #203550;
+}
+
+.ai-field input[type="file"],
+.ai-field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5dfeb;
+  border-radius: 9px;
+  padding: 13px;
+  background: #fff;
+  font: inherit;
+}
+
+.ai-field textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.ai-help {
+  font-size: 12px;
+  color: #75849a;
+  margin-top: 7px;
+}
+
+.ai-divider {
+  text-align: center;
+  color: #8491a3;
+  margin: 15px 0;
+}
+
+.ai-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 22px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #52647b;
+}
+
+.ai-consent input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.ai-submit {
+  display: block;
+  margin: 20px auto;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 9px;
+  background: #102440;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ai-result {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f3f6fb;
+  color: #34465e;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.ai-result:empty {
+  display: none;
+}
+
+.ai-score-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.ai-score-card {
+  background: #f3f6fb;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.ai-score-card strong {
+  display: block;
+  font-size: 32px;
+  color: #b58a37;
+}
+
+.ai-result h4 {
+  color: #102440;
+  margin: 20px 0 7px;
+}
+
+.ai-result li {
+  margin-bottom: 6px;
+}
+
+@media(max-width:600px) {
+  .ai-analyzer {
+    padding: 20px 12px;
+  }
+
+  .ai-card {
+    padding: 18px;
+  }
+
+  .ai-analyzer h2 {
+    font-size: 24px;
+  }
+
+  .ai-score-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -286,7 +463,7 @@
 
   </div>
 
-  <!-- CAREERPRO ATS RESUME CHECKER -->
+  <!-- EXISTING BASIC ATS CHECKER -->
   <section class="ats-checker" id="ats-checker">
 
     <div class="ats-checker-inner">
@@ -303,9 +480,7 @@
 
         <h3>Choose your resume</h3>
 
-        <!-- EXISTING SAVED RESUME -->
         <div class="ats-input-option">
-
           <label for="existingResume">
             Select an existing resume from your account
           </label>
@@ -313,14 +488,11 @@
           <select id="existingResume">
             <option value="">Loading your saved resumes...</option>
           </select>
-
         </div>
 
         <div class="ats-divider">OR</div>
 
-        <!-- UPLOAD RESUME -->
         <div class="ats-input-option">
-
           <label for="atsUpload">
             Upload an existing resume
           </label>
@@ -334,7 +506,6 @@
           <p>
             Accepted formats: PDF and DOCX. Maximum file size: 5 MB.
           </p>
-
         </div>
 
         <button id="checkATS" type="button">
@@ -355,7 +526,114 @@
     </div>
 
   </section>
-  <!-- END ATS RESUME CHECKER -->
+  <!-- END EXISTING ATS CHECKER -->
+
+
+  <!-- NEW CAREERPRO AI RESUME INTELLIGENCE -->
+  <section class="ai-analyzer" id="ai-resume-analyzer">
+
+    <div class="ai-analyzer-inner">
+
+      <div class="eyebrow">CAREERPRO AI RESUME INTELLIGENCE</div>
+
+      <h2>Match your resume with your <em>Dream Job</em></h2>
+
+      <p class="ai-intro">
+        Upload your resume and job description to receive AI-powered
+        matching, keyword analysis and professional improvement suggestions.
+      </p>
+
+      <div class="ai-card">
+
+        <h3>1. Upload your resume</h3>
+
+        <div class="ai-field">
+          <label for="aiResumeUpload">
+            Choose your resume (PDF or DOCX)
+          </label>
+
+          <input
+            id="aiResumeUpload"
+            type="file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          >
+
+          <p class="ai-help">
+            Maximum file size: 5 MB. Please upload a text-readable document.
+          </p>
+        </div>
+
+        <h3>2. Provide the job description</h3>
+
+        <div class="ai-field">
+          <label for="aiJdUpload">
+            Upload job description (optional)
+          </label>
+
+          <input
+            id="aiJdUpload"
+            type="file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          >
+
+          <p class="ai-help">
+            You can upload a PDF/DOCX job description or paste its text below.
+          </p>
+        </div>
+
+        <div class="ai-divider">OR PASTE JOB DESCRIPTION</div>
+
+        <div class="ai-field">
+          <label for="aiJdText">
+            Paste the complete job description
+          </label>
+
+          <textarea
+            id="aiJdText"
+            placeholder="Paste the job title, responsibilities, required skills, qualifications and experience here..."
+          ></textarea>
+        </div>
+
+        <div class="ai-consent">
+          <input type="checkbox" id="aiConsent" required>
+
+          <label for="aiConsent">
+            I agree to have the extracted resume and job description text
+            processed by Google's Gemini AI service to generate my analysis.
+            I understand that common email addresses, phone numbers and URLs
+            will be redacted before processing, but other identifying details
+            may remain. I have reviewed the applicable privacy information.
+          </label>
+        </div>
+
+        <button
+          class="ai-submit"
+          id="runAIAnalysis"
+          type="button"
+        >
+          Analyse Resume with CareerPro AI
+        </button>
+
+        <div
+          class="ai-result"
+          id="aiAnalysisResult"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <p class="ai-help">
+          AI recommendations are advisory. Always verify suggested changes
+          and ensure your resume accurately reflects your real experience,
+          skills and qualifications. AI analysis does not guarantee an
+          interview or selection.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- END CAREERPRO AI RESUME INTELLIGENCE -->
 
 </main>
 
