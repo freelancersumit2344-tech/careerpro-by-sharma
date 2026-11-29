@@ -1,0 +1,19 @@
+CAREERPRO BY SHARMA — CUSTOMER ACCOUNT PAGE
+
+Files added/updated:
+- auth.html: customer sign-in and registration page
+- auth.js: Supabase browser connection and authentication logic
+- index.html: adds a Sign in link to the homepage navigation
+
+Before uploading these files, add this exact URL in Supabase:
+Authentication > URL Configuration > Redirect URLs
+https://freelancersumit2344-tech.github.io/careerpro-by-sharma/auth.html
+
+Keep the existing Site URL as:
+https://freelancersumit2344-tech.github.io/careerpro-by-sharma/
+
+The browser uses the Supabase publishable key. Never put a Supabase secret/service-role key in website files.
+
+Upload auth.html and auth.js to the repository root, and replace index.html with the updated index.html. Do not delete existing files.
+
+Important: This first account page supports email/password registration, email confirmation, sign-in, sign-out and a link to the resume builder. It is not yet a complete customer dashboard. Order management, payment verification, secure downloads, admin permissions and password reset will be built separately.
