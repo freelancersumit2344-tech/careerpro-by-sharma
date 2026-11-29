@@ -1,0 +1,36 @@
+CAREERPRO BY SHARMA — READY-TO-UPLOAD WEBSITE
+
+WHAT IS INCLUDED
+- index.html: main website; your customer-facing Google Form is embedded
+- styles.css: original blue-and-white styling
+- script.js: mobile menu and current-year footer
+- privacy.html: starter privacy notice (review before launch)
+- terms.html: starter terms (review before launch)
+
+EASIEST FREE PUBLISHING METHOD: GITHUB PAGES
+You only need to do these steps once:
+
+1. Go to https://github.com/ and create/sign in to an account.
+2. Click the + button, then New repository.
+3. Repository name: careerpro-by-sharma
+4. Choose Public, then click Create repository.
+5. On the repository page, choose Add file > Upload files.
+6. Open this ZIP on your computer and extract it first.
+7. Select ALL SIX website files (index.html, styles.css, script.js, privacy.html, terms.html, and this guide) from the extracted folder and drag them into GitHub's upload area. Do not upload the ZIP itself and do not upload the containing folder.
+8. Click Commit changes.
+9. Open Settings > Pages.
+10. Under Build and deployment, choose Deploy from a branch. Select main and /(root), then Save.
+11. Wait for GitHub Pages to publish. The website address will appear on the Pages screen.
+
+YOUR ORDER FORM
+The homepage already embeds this customer-facing Google Form:
+https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform
+Make sure the form is published and accepting responses. Test it after publishing the website.
+
+IMPORTANT LIMITATIONS / PRIVACY
+- This is a static website. Google Forms receives the customer submissions.
+- The website package does not create the Apps Script automation, admin login, payment processing or a private order-tracking dashboard. Those require separate setup in your Google account.
+- Do not upload your Google Sheets response database, Apps Script secrets, or customer CVs to this public website repository.
+- Google Forms file-upload questions may require respondents to sign in to a Google account.
+- The privacy and terms pages are starter drafts, not legal advice. Review them to match your actual data practices before launch.
+- The design and wording in this package were prepared for CareerPro by Sharma; third-party service marks and platform names remain the property of their respective owners.
