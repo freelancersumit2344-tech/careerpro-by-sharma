@@ -39,6 +39,8 @@
       <div class="field-grid"><label class="wide">Soft skills <span class="hint">Separate skills with commas</span><textarea id="softSkills" rows="2" placeholder="Leadership, Communication, Problem Solving"></textarea></label></div>
       <div class="section-head"><h3>Education</h3><button class="small-btn" id="addEducation" type="button">+ Add education</button></div><div id="educationList"></div>
       <div class="editor-foot"><span>Tip: Keep information accurate and relevant to the role.</span><button class="clear-btn" id="reset" type="button">Reset sample details</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="small-btn" id="saveResume" type="button">Save resume to my account</button><a class="small-btn" href="dashboard.html" style="text-decoration:none;display:inline-flex;align-items:center">My saved resumes</a></div>
+      <p id="saveMessage" role="status" aria-live="polite" style="font-size:13px;color:#52647b;margin-top:10px">Sign in to save your resume online. Creating and previewing remain free.</p>
     </section>
     <section class="preview-panel">
       <div class="preview-head"><div><span class="step-label">LIVE PREVIEW</span><h2>Your resume</h2></div><span class="preview-status">● Live</span></div>
@@ -69,5 +71,5 @@
   </div>
 </main>
 <footer>© <span id="year"></span> CareerPro by Sharma · <a href="index.html">Home</a> · <a href="mailto:freelancersumit2344@gmail.com">Support</a></footer>
-<script src="builder.js"></script>
+<script type="module" src="builder.js"></script>
 </body></html>
