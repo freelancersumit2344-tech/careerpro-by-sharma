@@ -14,22 +14,30 @@
   <div class="workspace">
     <section class="editor">
       <div class="editor-head"><div><span class="step-label">YOUR DETAILS</span><h2>Resume information</h2></div><span class="autosave">● Updates live</span></div>
+      <div class="section-head"><h3>Personal details</h3></div>
       <div class="field-grid">
-        <label class="wide">Profile photo <span class="hint">Optional · JPG or PNG</span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-        <div class="photo-help wide">Your photo is used only in the preview in this browser. It is not uploaded to a server.</div>
-        <label>Full name<input id="name" value="Your Name" placeholder="e.g. Priya Sharma"></label>
-        <label>Professional title<input id="title" value="Your Professional Title" placeholder="e.g. Marketing Executive"></label>
+        <label class="wide">Profile photo <span class="hint">Optional · JPG, PNG or WebP</span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="photo-help wide">Your photo stays in this browser preview and is not uploaded to a server.</div>
+        <label>Full name<input id="name" placeholder="Your full name"></label>
+        <label>Professional title<input id="title" placeholder="e.g. HR Manager"></label>
         <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
         <label>Phone<input id="phone" placeholder="+91 98765 43210"></label>
         <label class="wide">Location<input id="location" placeholder="City, State"></label>
-        <label class="wide">Professional summary<textarea id="summary" rows="4" placeholder="Write 2–4 lines about your experience, strengths and career goals.">Motivated professional with a strong foundation in communication, problem-solving and teamwork. Eager to contribute skills and deliver meaningful results.</textarea></label>
       </div>
+      <div class="section-head"><h3>Profile summary</h3></div>
+      <div class="field-grid"><label class="wide">Professional summary<textarea id="summary" rows="4" placeholder="Write a concise overview of your experience, strengths and career direction."></textarea></label></div>
+      <div class="section-head"><h3>Core competencies</h3></div>
+      <div class="field-grid"><label class="wide">Key competencies <span class="hint">Separate items with commas</span><textarea id="competencies" rows="3" placeholder="Strategic HR, Workforce Planning, Payroll Governance"></textarea></label></div>
+      <div class="section-head"><h3>Certifications</h3></div>
+      <div class="field-grid"><label class="wide">Certifications and professional credentials <textarea id="certifications" rows="3" placeholder="Add certification name, issuer and year"></textarea></label></div>
+      <div class="section-head"><h3>Executive contributions & achievements</h3></div>
+      <div class="field-grid"><label class="wide">Key contributions and measurable achievements<textarea id="achievements" rows="4" placeholder="Describe improvements, results, awards or milestones. Add one achievement per line."></textarea></label></div>
+      <div class="section-head"><h3>Career timeline</h3></div>
+      <div class="field-grid"><label class="wide">Career timeline <span class="hint">One role or company per line</span><textarea id="timeline" rows="3" placeholder="2016–2018 | Company A | Associate&#10;2018–2019 | Company B | Executive&#10;2019–Present | Company C | HR Manager"></textarea></label></div>
       <div class="section-head"><h3>Work experience</h3><button class="small-btn" id="addExperience" type="button">+ Add experience</button></div><div id="experienceList"></div>
+      <div class="section-head"><h3>Soft skills</h3></div>
+      <div class="field-grid"><label class="wide">Soft skills <span class="hint">Separate skills with commas</span><textarea id="softSkills" rows="2" placeholder="Leadership, Communication, Problem Solving"></textarea></label></div>
       <div class="section-head"><h3>Education</h3><button class="small-btn" id="addEducation" type="button">+ Add education</button></div><div id="educationList"></div>
-      <div class="field-grid">
-        <label class="wide">Skills <span class="hint">Separate skills with commas</span><textarea id="skills" rows="3" placeholder="Communication, MS Excel, Teamwork">Communication, Problem Solving, Teamwork, MS Excel</textarea></label>
-        <label class="wide">Certifications / achievements <span class="hint">Optional</span><textarea id="extras" rows="2" placeholder="Add certifications, awards or achievements"></textarea></label>
-      </div>
       <div class="editor-foot"><span>Tip: Keep information accurate and relevant to the role.</span><button class="clear-btn" id="reset" type="button">Reset sample details</button></div>
     </section>
     <section class="preview-panel">
@@ -45,11 +53,14 @@
       </div>
       <article class="paper template-classic" id="resume">
         <div class="resume-header"><img id="pPhoto" class="resume-photo" alt="Profile photo preview"><div class="header-copy"><h1 id="pName">Your Name</h1><div id="pTitle" class="pTitle">Your Professional Title</div><div id="pContact" class="contact">Email · Phone · Location</div></div></div>
-        <section class="resume-section"><h3>PROFILE</h3><p id="pSummary"></p></section>
-        <section class="resume-section"><h3>EXPERIENCE</h3><div id="pExperience"></div></section>
-        <section class="resume-section"><h3>EDUCATION</h3><div id="pEducation"></div></section>
-        <section class="resume-section"><h3>SKILLS</h3><p id="pSkills"></p></section>
-        <section class="resume-section" id="extraSection"><h3>ADDITIONAL</h3><p id="pExtras"></p></section>
+        <section class="resume-section"><h3>Profile Summary</h3><p id="pSummary"></p></section>
+        <section class="resume-section" id="competencySection"><h3>Core Competencies</h3><p id="pCompetencies"></p></section>
+        <section class="resume-section" id="certificationSection"><h3>Certifications</h3><p id="pCertifications"></p></section>
+        <section class="resume-section" id="achievementSection"><h3>Executive Contributions & Achievements</h3><p id="pAchievements"></p></section>
+        <section class="resume-section" id="timelineSection"><h3>Career Timeline</h3><p id="pTimeline"></p></section>
+        <section class="resume-section"><h3>Work Experience</h3><div id="pExperience"></div></section>
+        <section class="resume-section" id="softSkillsSection"><h3>Soft Skills</h3><p id="pSoftSkills"></p></section>
+        <section class="resume-section"><h3>Education</h3><div id="pEducation"></div></section>
       </article>
       <div class="locked-box"><div class="lock">⌑</div><div><b>Your download is the next step</b><p>Preview and edit for free. Choose a paid package to unlock PDF or Word download once secure checkout is enabled.</p></div></div>
       <button class="download-btn" id="download" type="button">Download resume · Paid access</button>

@@ -18,3 +18,5 @@
 .paper.template-executive-photo #pSkills{columns:3;column-gap:14px}
 .paper.template-executive-photo #pExtras{border-left:3px solid #16485d;padding-left:9px}
 @media(max-width:560px){.paper.template-executive-photo{padding:22px 18px}.paper.template-executive-photo .resume-header{margin:-22px -18px 16px;padding:13px 14px}.paper.template-executive-photo .resume-photo{width:64px;height:64px}.paper.template-executive-photo #pSkills{columns:2}}
+
+.paper .resume-section p{white-space:pre-wrap}.paper.template-executive-photo #pCompetencies{columns:3;column-gap:14px}.paper.template-executive-photo #pTimeline{font-weight:700;color:#16485d}.paper.template-executive-photo #pAchievements{columns:2;column-gap:16px}
