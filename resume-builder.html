@@ -10,11 +10,13 @@
 <body>
 <header class="top"><a class="brand" href="index.html"><span class="mark">CP</span> CareerPro <small>by Sharma</small></a><div class="top-right"><span class="free-pill">FREE TO CREATE & PREVIEW</span><a href="index.html">Back to website</a></div></header>
 <main class="shell">
-  <div class="intro"><div class="eyebrow">CAREERPRO RESUME STUDIO</div><h1>Build your resume.<br><em>See it come to life.</em></h1><p>Enter your details and watch your professional resume update instantly. You can edit and preview before choosing a paid download option.</p></div>
+  <div class="intro"><div class="eyebrow">CAREERPRO RESUME STUDIO</div><h1>Build your resume.<br><em>See it come to life.</em></h1><p>Choose a design, add your details and upload an optional photo. Your resume preview updates as you edit.</p></div>
   <div class="workspace">
     <section class="editor">
       <div class="editor-head"><div><span class="step-label">YOUR DETAILS</span><h2>Resume information</h2></div><span class="autosave">● Updates live</span></div>
       <div class="field-grid">
+        <label class="wide">Profile photo <span class="hint">Optional · JPG or PNG</span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="photo-help wide">Your photo is used only in the preview in this browser. It is not uploaded to a server.</div>
         <label>Full name<input id="name" value="Your Name" placeholder="e.g. Priya Sharma"></label>
         <label>Professional title<input id="title" value="Your Professional Title" placeholder="e.g. Marketing Executive"></label>
         <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
@@ -22,21 +24,26 @@
         <label class="wide">Location<input id="location" placeholder="City, State"></label>
         <label class="wide">Professional summary<textarea id="summary" rows="4" placeholder="Write 2–4 lines about your experience, strengths and career goals.">Motivated professional with a strong foundation in communication, problem-solving and teamwork. Eager to contribute skills and deliver meaningful results.</textarea></label>
       </div>
-      <div class="section-head"><h3>Work experience</h3><button class="small-btn" id="addExperience" type="button">+ Add experience</button></div>
-      <div id="experienceList"></div>
-      <div class="section-head"><h3>Education</h3><button class="small-btn" id="addEducation" type="button">+ Add education</button></div>
-      <div id="educationList"></div>
+      <div class="section-head"><h3>Work experience</h3><button class="small-btn" id="addExperience" type="button">+ Add experience</button></div><div id="experienceList"></div>
+      <div class="section-head"><h3>Education</h3><button class="small-btn" id="addEducation" type="button">+ Add education</button></div><div id="educationList"></div>
       <div class="field-grid">
-        <label class="wide">Skills <span class="hint">Separate skills with commas</span><textarea id="skills" rows="3" placeholder="Communication, MS Excel, Teamwork, Project Management">Communication, Problem Solving, Teamwork, MS Excel</textarea></label>
+        <label class="wide">Skills <span class="hint">Separate skills with commas</span><textarea id="skills" rows="3" placeholder="Communication, MS Excel, Teamwork">Communication, Problem Solving, Teamwork, MS Excel</textarea></label>
         <label class="wide">Certifications / achievements <span class="hint">Optional</span><textarea id="extras" rows="2" placeholder="Add certifications, awards or achievements"></textarea></label>
       </div>
       <div class="editor-foot"><span>Tip: Keep information accurate and relevant to the role.</span><button class="clear-btn" id="reset" type="button">Reset sample details</button></div>
     </section>
     <section class="preview-panel">
       <div class="preview-head"><div><span class="step-label">LIVE PREVIEW</span><h2>Your resume</h2></div><span class="preview-status">● Live</span></div>
-      <div class="template-row"><span>Template</span><button class="template active" data-template="classic">Classic</button><button class="template" data-template="modern">Modern</button></div>
-      <article class="paper" id="resume">
-        <div class="resume-header"><h1 id="pName">Your Name</h1><div id="pTitle" class="pTitle">Your Professional Title</div><div id="pContact" class="contact">Email · Phone · Location</div></div>
+      <div class="template-row"><span>Choose a template</span>
+        <button class="template active" data-template="classic">ATS Classic</button>
+        <button class="template" data-template="modern">Modern</button>
+        <button class="template" data-template="photo">Professional Photo</button>
+        <button class="template" data-template="sidebar">Modern Sidebar</button>
+        <button class="template" data-template="executive">Executive</button>
+        <button class="template" data-template="fresher">Fresher</button>
+      </div>
+      <article class="paper template-classic" id="resume">
+        <div class="resume-header"><img id="pPhoto" class="resume-photo" alt="Profile photo preview"><div class="header-copy"><h1 id="pName">Your Name</h1><div id="pTitle" class="pTitle">Your Professional Title</div><div id="pContact" class="contact">Email · Phone · Location</div></div></div>
         <section class="resume-section"><h3>PROFILE</h3><p id="pSummary"></p></section>
         <section class="resume-section"><h3>EXPERIENCE</h3><div id="pExperience"></div></section>
         <section class="resume-section"><h3>EDUCATION</h3><div id="pEducation"></div></section>
