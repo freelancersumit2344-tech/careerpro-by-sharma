@@ -20,3 +20,108 @@
 @media(max-width:560px){.paper.template-executive-photo{padding:22px 18px}.paper.template-executive-photo .resume-header{margin:-22px -18px 16px;padding:13px 14px}.paper.template-executive-photo .resume-photo{width:64px;height:64px}.paper.template-executive-photo #pSkills{columns:2}}
 
 .paper .resume-section p{white-space:pre-wrap}.paper.template-executive-photo #pCompetencies{columns:3;column-gap:14px}.paper.template-executive-photo #pTimeline{font-weight:700;color:#16485d}.paper.template-executive-photo #pAchievements{columns:2;column-gap:16px}
+
+/* =====================================
+   CAREERPRO ATS RESUME SCORE CHECKER
+===================================== */
+
+.ats-checker {
+  background: #f3f6fb;
+  padding: 65px 24px;
+  margin-top: 40px;
+}
+
+.ats-checker-inner {
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+.ats-checker h2 {
+  font: 800 clamp(28px, 4vw, 38px) Manrope, sans-serif;
+  color: #0b1f3a;
+  margin: 12px 0;
+}
+
+.ats-checker h2 em {
+  color: #c49a45;
+  font-style: normal;
+}
+
+.ats-checker-inner > p {
+  color: #687990;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ats-checker-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 35px 25px;
+  margin-top: 30px;
+  box-shadow: 0 12px 35px rgba(11,31,58,.07);
+}
+
+.ats-checker-card h3 {
+  color: #0b1f3a;
+  font: 800 21px Manrope, sans-serif;
+  margin: 0 0 12px;
+}
+
+.ats-checker-card p {
+  color: #687990;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#checkATS {
+  background: #0b1f3a;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 15px 30px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#checkATS:hover {
+  background: #c49a45;
+}
+
+#checkATS:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#atsResult {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #f3f6fb;
+  color: #52647b;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ats-note {
+  font-size: 12px !important;
+  margin-top: 20px;
+}
+
+@media(max-width:560px) {
+  .ats-checker {
+    padding: 45px 15px;
+  }
+
+  .ats-checker-card {
+    padding: 25px 17px;
+  }
+
+  #checkATS {
+    width: 100%;
+  }
+}
