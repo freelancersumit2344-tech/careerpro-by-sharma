@@ -165,11 +165,14 @@ function collect() {
     softSkills: val('softSkills'),
     experience: entries('experienceList'),
     education: entries('educationList'),
-    template: document.querySelector('.template.active')?.dataset.template || 'classic'
+    template: document.querySelector('.template.active')?.dataset.template || 'classic',
+    photo: photoData || ''
   };
 }
 
 function fill(data = {}) {
+  // Restore the profile photo together with the rest of the saved resume.
+  photoData = typeof data.photo === 'string' ? data.photo : '';
   for (const id of [
     'resumeTitle', 'name', 'title', 'email', 'phone', 'location',
     'summary', 'competencies', 'certifications', 'achievements',
@@ -408,6 +411,7 @@ async function extractPDF(file) {
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'
   );
 
+  // Configure the matching PDF.js worker before opening the document.
   pdfjs.GlobalWorkerOptions.workerSrc =
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 
@@ -641,7 +645,7 @@ async function runAIAnalysis() {
     }
 
     resultBox.textContent =
-      'Sending redacted document text for AI analysis...';
+      'Sending the extracted resume and job-description text to the AI service...';
 
     const { data, error: functionError } =
       await supabase.functions.invoke('careerpro-ai-analysis', {
@@ -672,10 +676,11 @@ async function runAIAnalysis() {
 
     resultBox.innerHTML = renderAIReport(data.analysis);
 
+    // Add a visible privacy notice.
     const privacyNote = document.createElement('p');
     privacyNote.className = 'ai-help';
     privacyNote.textContent =
-      'Common contact details were redacted before AI processing. Other identifying details may remain. Uploaded documents were processed in your browser and their extracted text was sent to the AI service.';
+      'Privacy notice: the extracted text from your resume and job description was sent to the configured AI service for analysis. This browser code does not redact personal details. Avoid uploading information you do not want processed, and review the site privacy policy.';
     resultBox.appendChild(privacyNote);
 
   } catch (error) {
@@ -923,7 +928,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // BUTTONS
   $('download')?.addEventListener('click', () =>
-    alert('Paid downloads are not active yet. Secure payment integration is required.')
+    alert('Resume download is not enabled yet. Razorpay checkout and payment verification are separate from download entitlement. Please do not make a payment expecting an immediate download until this feature is activated.')
   );
 
   $('saveResume')?.addEventListener('click', saveResume);
