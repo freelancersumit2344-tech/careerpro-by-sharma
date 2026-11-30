@@ -34,6 +34,11 @@ function setMode(nextMode) {
 
 function getDashboardUrl() {
   const params = new URLSearchParams(window.location.search);
+  const plan = params.get('plan');
+  const allowedPlans = ['career_basic', 'career_plus', 'career_pro'];
+  if (allowedPlans.includes(plan)) {
+    return 'dashboard.html?subscribe=' + encodeURIComponent(plan);
+  }
   const requested = params.get('next');
   // Only allow a simple same-site relative destination.
   if (requested && /^[a-zA-Z0-9_-]+\.html$/.test(requested)) return requested;
@@ -59,7 +64,15 @@ form.addEventListener('submit', async (event) => {
         password: password.value,
         options: {
           data: { full_name: fullName.value.trim() },
-          emailRedirectTo: `${window.location.origin}${window.location.pathname}?next=dashboard.html`
+          emailRedirectTo: (() => {
+            const redirect = new URL(`${window.location.origin}${window.location.pathname}`);
+            redirect.searchParams.set('next', 'dashboard.html');
+            const selectedPlan = new URLSearchParams(window.location.search).get('plan');
+            if (['career_basic', 'career_plus', 'career_pro'].includes(selectedPlan)) {
+              redirect.searchParams.set('plan', selectedPlan);
+            }
+            return redirect.href;
+          })()
         }
       });
       if (error) throw error;
