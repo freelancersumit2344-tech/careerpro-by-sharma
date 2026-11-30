@@ -1,0 +1,734 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Builder & AI Resume Analyzer | CareerPro by Sharma</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="builder.css">
+
+<style>
+.ai-analyzer {
+  margin-top: 40px;
+  padding: 35px 25px;
+  background: #f3f6fb;
+  border-radius: 18px;
+}
+
+.ai-analyzer-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.ai-analyzer h2 {
+  text-align: center;
+  color: #102440;
+  font-family: Manrope, sans-serif;
+  font-size: 30px;
+}
+
+.ai-analyzer h2 em {
+  color: #c49a42;
+  font-style: normal;
+}
+
+.ai-analyzer .ai-intro {
+  text-align: center;
+  color: #63748b;
+  margin-bottom: 25px;
+}
+
+.ai-card {
+  background: white;
+  border: 1px solid #dce5f0;
+  border-radius: 17px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(20, 40, 70, .05);
+}
+
+.ai-card h3 {
+  color: #102440;
+  margin-top: 0;
+}
+
+.ai-field {
+  margin: 20px 0;
+}
+
+.ai-field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #203550;
+}
+
+.ai-field input[type="file"],
+.ai-field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5dfeb;
+  border-radius: 9px;
+  padding: 13px;
+  background: #fff;
+  font: inherit;
+}
+
+.ai-field textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.ai-help {
+  font-size: 12px;
+  color: #75849a;
+  margin-top: 7px;
+}
+
+.ai-divider {
+  text-align: center;
+  color: #8491a3;
+  margin: 15px 0;
+}
+
+/* =========================================
+   CAREERPRO AI – PREMIUM SPLIT CONSENT BOX
+   OPTION 5 | NAVY, GOLD & WHITE
+========================================= */
+
+.ai-consent {
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 25px 0;
+  background: #ffffff;
+  border: 1px solid #d8bd79;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(16, 36, 64, 0.07);
+  color: #203550;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Gold brand header */
+.ai-consent::before {
+  content: "✦  CAREERPRO AI INTELLIGENCE";
+  display: block;
+  grid-column: 1 / -1;
+  padding: 17px 20px;
+  background: #c49a42;
+  color: #102440;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* Consent checkbox */
+.ai-consent input[type="checkbox"] {
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: 19px 0 0 17px;
+  padding: 0;
+  accent-color: #102440;
+  cursor: pointer;
+}
+
+/* Consent text */
+.ai-consent label {
+  display: block !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0;
+  padding: 17px 18px 17px 12px;
+  box-sizing: border-box;
+  color: #34465e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.75;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Privacy note */
+.ai-consent label::after {
+  content: "Your consent is required before analysis can begin.";
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee5d2;
+  color: #9a762e;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Checkbox focus accessibility */
+.ai-consent input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(196, 154, 66, 0.4);
+  outline-offset: 3px;
+}
+
+/* Hover effect */
+.ai-consent:has(input[type="checkbox"]:hover) {
+  border-color: #c49a42;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+  .ai-consent {
+    grid-template-columns: 22px minmax(0, 1fr);
+    border-radius: 11px;
+    margin: 20px 0;
+  }
+
+  .ai-consent::before {
+    padding: 14px 15px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .ai-consent input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 17px 0 0 13px;
+  }
+
+  .ai-consent label {
+    padding: 14px 13px 15px 10px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .ai-consent label::after {
+    font-size: 10px;
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+}
+
+.ai-submit {
+  display: block;
+  margin: 20px auto;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 9px;
+  background: #102440;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ai-result {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f3f6fb;
+  color: #34465e;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.ai-result:empty {
+  display: none;
+}
+
+.ai-score-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.ai-score-card {
+  background: #f3f6fb;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.ai-score-card strong {
+  display: block;
+  font-size: 32px;
+  color: #b58a37;
+}
+
+.ai-result h4 {
+  color: #102440;
+  margin: 20px 0 7px;
+}
+
+.ai-result li {
+  margin-bottom: 6px;
+}
+
+@media(max-width:600px) {
+  .ai-analyzer {
+    padding: 20px 12px;
+  }
+
+  .ai-card {
+    padding: 18px;
+  }
+
+  .ai-analyzer h2 {
+    font-size: 24px;
+  }
+
+  .ai-score-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <span class="mark">CP</span> CareerPro <small>by Sharma</small>
+  </a>
+
+  <div class="top-right">
+    <span class="free-pill">FREE TO CREATE & PREVIEW</span>
+    <a href="dashboard.html">My Dashboard</a>
+    <a href="index.html">Back to website</a>
+  </div>
+</header>
+
+<main class="shell">
+
+  <div class="intro">
+    <div class="eyebrow">CAREERPRO RESUME STUDIO</div>
+    <h1>Build your resume.<br><em>See it come to life.</em></h1>
+    <p>Choose a design, add your details and upload an optional photo. Your resume preview updates as you edit.</p>
+  </div>
+
+  <div class="workspace">
+
+    <section class="editor">
+
+      <div class="editor-head">
+        <div>
+          <span class="step-label">YOUR DETAILS</span>
+          <h2>Resume information</h2>
+        </div>
+        <span class="autosave">● Updates live</span>
+      </div>
+
+      <div class="section-head">
+        <h3>Personal details</h3>
+      </div>
+
+      <div class="field-grid">
+
+        <label class="wide">
+          Profile photo
+          <span class="hint">Optional · JPG, PNG or WebP</span>
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+
+        <div class="photo-help wide">
+          Your photo stays in this browser preview and is not uploaded to a server.
+        </div>
+
+        <label class="wide">
+          Resume document title
+          <span class="hint">Name this saved resume, e.g. Kiran - HR Manager Resume</span>
+          <input id="resumeTitle" placeholder="e.g. Kiran - HR Manager Resume">
+        </label>
+
+        <label>Full name
+          <input id="name" placeholder="Your full name">
+        </label>
+
+        <label>Professional title
+          <input id="title" placeholder="e.g. HR Manager">
+        </label>
+
+        <label>Email
+          <input id="email" type="email" placeholder="you@example.com">
+        </label>
+
+        <label>Phone
+          <input id="phone" placeholder="+91 98765 43210">
+        </label>
+
+        <label class="wide">Location
+          <input id="location" placeholder="City, State">
+        </label>
+
+      </div>
+
+      <div class="section-head">
+        <h3>Profile summary</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Professional summary
+          <textarea id="summary" rows="4" placeholder="Write a concise overview of your experience, strengths and career direction."></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Core competencies</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Key competencies
+          <span class="hint">Separate items with commas</span>
+          <textarea id="competencies" rows="3" placeholder="Strategic HR, Workforce Planning, Payroll Governance"></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Certifications</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Certifications and professional credentials
+          <textarea id="certifications" rows="3" placeholder="Add certification name, issuer and year"></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Executive contributions & achievements</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Key contributions and measurable achievements
+          <textarea id="achievements" rows="4" placeholder="Describe improvements, results, awards or milestones. Add one achievement per line."></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Career timeline</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Career timeline
+          <span class="hint">One role or company per line</span>
+          <textarea id="timeline" rows="3" placeholder="2016–2018 | Company A | Associate&#10;2018–2019 | Company B | Executive&#10;2019–Present | Company C | HR Manager"></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Work experience</h3>
+        <button class="small-btn" id="addExperience" type="button">+ Add experience</button>
+      </div>
+
+      <div id="experienceList"></div>
+
+      <div class="section-head">
+        <h3>Soft skills</h3>
+      </div>
+
+      <div class="field-grid">
+        <label class="wide">
+          Soft skills
+          <span class="hint">Separate skills with commas</span>
+          <textarea id="softSkills" rows="2" placeholder="Leadership, Communication, Problem Solving"></textarea>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h3>Education</h3>
+        <button class="small-btn" id="addEducation" type="button">+ Add education</button>
+      </div>
+
+      <div id="educationList"></div>
+
+      <div class="editor-foot">
+        <span>Tip: Keep information accurate and relevant to the role.</span>
+        <button class="clear-btn" id="reset" type="button">Reset sample details</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="small-btn" id="saveResume" type="button">Save resume to my account</button>
+        <a class="small-btn" href="dashboard.html" style="text-decoration:none;display:inline-flex;align-items:center">My saved resumes</a>
+      </div>
+
+      <p id="saveMessage" role="status" aria-live="polite" style="font-size:13px;color:#52647b;margin-top:10px">
+        Sign in to save your resume online. Creating and previewing remain free.
+      </p>
+
+    </section>
+
+    <section class="preview-panel">
+
+      <div class="preview-head">
+        <div>
+          <span class="step-label">LIVE PREVIEW</span>
+          <h2>Your resume</h2>
+        </div>
+        <span class="preview-status">● Live</span>
+      </div>
+
+      <div class="template-row">
+        <span>Choose a template</span>
+        <button class="template active" data-template="classic">ATS Classic</button>
+        <button class="template" data-template="modern">Modern</button>
+        <button class="template" data-template="photo">Professional Photo</button>
+        <button class="template" data-template="sidebar">Modern Sidebar</button>
+        <button class="template" data-template="executive">Executive</button>
+        <button class="template" data-template="fresher">Fresher</button>
+        <button class="template" data-template="executive-photo">Executive Professional Photo</button>
+      </div>
+
+      <article class="paper template-classic" id="resume">
+
+        <div class="resume-header">
+          <img id="pPhoto" class="resume-photo" alt="Profile photo preview">
+
+          <div class="header-copy">
+            <h1 id="pName">Your Name</h1>
+            <div id="pTitle" class="pTitle">Your Professional Title</div>
+            <div id="pContact" class="contact">Email · Phone · Location</div>
+          </div>
+        </div>
+
+        <section class="resume-section">
+          <h3>Profile Summary</h3>
+          <p id="pSummary"></p>
+        </section>
+
+        <section class="resume-section" id="competencySection">
+          <h3>Core Competencies</h3>
+          <p id="pCompetencies"></p>
+        </section>
+
+        <section class="resume-section" id="certificationSection">
+          <h3>Certifications</h3>
+          <p id="pCertifications"></p>
+        </section>
+
+        <section class="resume-section" id="achievementSection">
+          <h3>Executive Contributions & Achievements</h3>
+          <p id="pAchievements"></p>
+        </section>
+
+        <section class="resume-section" id="timelineSection">
+          <h3>Career Timeline</h3>
+          <p id="pTimeline"></p>
+        </section>
+
+        <section class="resume-section">
+          <h3>Work Experience</h3>
+          <div id="pExperience"></div>
+        </section>
+
+        <section class="resume-section" id="softSkillsSection">
+          <h3>Soft Skills</h3>
+          <p id="pSoftSkills"></p>
+        </section>
+
+        <section class="resume-section">
+          <h3>Education</h3>
+          <div id="pEducation"></div>
+        </section>
+
+      </article>
+
+      <div class="locked-box">
+        <div class="lock">⌑</div>
+        <div>
+          <b>Your download is the next step</b>
+          <p>Preview and edit for free. Choose a paid package to unlock PDF or Word download once secure checkout is enabled.</p>
+        </div>
+      </div>
+
+      <button class="download-btn" id="download" type="button">
+        Download resume · Paid access
+      </button>
+
+      <p class="secure-note">
+        Payment and download access will be activated after the secure payment gateway is connected.
+      </p>
+
+    </section>
+
+  </div>
+
+
+  <!-- CAREERPRO PREMIUM PLANS -->
+  <section class="careerpro-pricing" id="careerpro-pricing" style="margin:40px auto;max-width:1050px;padding:30px 20px;background:#f3f6fb;border-radius:18px;">
+    <div style="text-align:center;margin-bottom:25px">
+      <div class="eyebrow">CAREERPRO MEMBERSHIPS</div>
+      <h2 style="color:#102440;font-family:Manrope,sans-serif;font-size:30px;margin:8px 0">Choose Your Career Growth Plan</h2>
+      <p style="color:#63748b">Create and preview for free. Upgrade when you're ready for premium tools.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+      <article style="background:#fff;border:1px solid #dce5f0;border-radius:16px;padding:24px">
+        <h3 style="color:#102440">Career Starter</h3>
+        <div style="font-size:32px;font-weight:800;color:#102440">FREE</div>
+        <p style="color:#63748b">For creating and previewing your resume.</p>
+        <ul style="color:#34465e;line-height:1.9;padding-left:20px">
+          <li>Resume builder access</li><li>Selected templates</li><li>Live resume preview</li><li>Basic account saving</li>
+        </ul>
+        <a href="#resume" style="display:block;text-align:center;padding:12px;background:#edf1f7;color:#102440;border-radius:8px;text-decoration:none;font-weight:700">Start for Free</a>
+      </article>
+      <article style="background:#fff;border:2px solid #c49a42;border-radius:16px;padding:24px;box-shadow:0 10px 28px rgba(20,40,70,.07)">
+        <div style="display:inline-block;background:#c49a42;color:#102440;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800">MOST POPULAR</div>
+        <h3 style="color:#102440">Career Plus</h3>
+        <div style="font-size:32px;font-weight:800;color:#102440">₹199 <small style="font-size:13px;font-weight:500">one-time</small></div>
+        <p style="color:#63748b">For a stronger, ATS-friendly resume.</p>
+        <ul style="color:#34465e;line-height:1.9;padding-left:20px">
+          <li>Everything in Starter</li><li>Premium resume templates</li><li>Full AI analysis report</li><li>Job description match analysis</li><li>Detailed PDF report access</li><li>Resume PDF download access</li>
+        </ul>
+        <button type="button" class="ai-submit" id="buyCareerPlus" style="width:100%;margin:12px 0 0">Choose Career Plus – ₹199</button>
+      </article>
+      <article style="background:#102440;color:#fff;border:1px solid #c49a42;border-radius:16px;padding:24px">
+        <h3 style="color:#fff">Career Pro</h3>
+        <div style="font-size:32px;font-weight:800;color:#e5bd61">₹499 <small style="font-size:13px;font-weight:500;color:#fff">one-time</small></div>
+        <p style="color:#d5deeb">For complete career profile optimization.</p>
+        <ul style="color:#fff;line-height:1.9;padding-left:20px">
+          <li>Everything in Career Plus</li><li>Advanced AI recommendations</li><li>Professional summary improvement</li><li>Experience improvement suggestions</li><li>LinkedIn profile guidance</li><li>Naukri profile optimization guidance</li><li>Priority support</li>
+        </ul>
+        <button type="button" class="ai-submit" id="buyCareerPro" style="width:100%;margin:12px 0 0;background:#c49a42;color:#102440">Choose Career Pro – ₹499</button>
+      </article>
+    </div>
+    <p id="paymentMessage" role="status" aria-live="polite" style="text-align:center;color:#63748b;font-size:13px;margin-top:18px">
+      Checkout buttons will be connected in the next JavaScript update. Test payments only at this stage.
+    </p>
+  </section>
+  <!-- END CAREERPRO PREMIUM PLANS -->
+
+  <!-- NEW CAREERPRO AI RESUME INTELLIGENCE -->
+  <section class="ai-analyzer" id="ai-resume-analyzer">
+
+    <div class="ai-analyzer-inner">
+
+      <div class="eyebrow">CAREERPRO AI RESUME INTELLIGENCE</div>
+
+      <h2>Match your resume with your <em>Dream Job</em></h2>
+
+      <p class="ai-intro">
+        Upload your resume and job description to receive AI-powered
+        matching, keyword analysis and professional improvement suggestions.
+      </p>
+
+      <div class="ai-card">
+
+        <h3>1. Upload your resume</h3>
+
+        <div class="ai-field">
+          <label for="aiResumeUpload">
+            Choose your resume (PDF or DOCX)
+          </label>
+
+          <input
+            id="aiResumeUpload"
+            type="file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          >
+
+          <p class="ai-help">
+            Maximum file size: 5 MB. Please upload a text-readable document.
+          </p>
+        </div>
+
+        <h3>2. Provide the job description</h3>
+
+        <div class="ai-field">
+          <label for="aiJdUpload">
+            Upload job description (optional)
+          </label>
+
+          <input
+            id="aiJdUpload"
+            type="file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          >
+
+          <p class="ai-help">
+            You can upload a PDF/DOCX job description or paste its text below.
+          </p>
+        </div>
+
+        <div class="ai-divider">OR PASTE JOB DESCRIPTION</div>
+
+        <div class="ai-field">
+          <label for="aiJdText">
+            Paste the complete job description
+          </label>
+
+          <textarea
+            id="aiJdText"
+            placeholder="Paste the job title, responsibilities, required skills, qualifications and experience here..."
+          ></textarea>
+        </div>
+
+        <div class="ai-consent">
+          <input type="checkbox" id="aiConsent" required>
+
+          <label for="aiConsent">
+            I agree to have the extracted resume and job description text
+            processed by Google's Gemini AI service to generate my analysis.
+            I understand that common email addresses, phone numbers and URLs
+            will be redacted before processing, but other identifying details
+            may remain. I have reviewed the applicable privacy information.
+          </label>
+        </div>
+
+        <button
+          class="ai-submit"
+          id="runAIAnalysis"
+          type="button"
+        >
+          Analyse Resume with CareerPro AI
+        </button>
+
+        <div
+          class="ai-result"
+          id="aiAnalysisResult"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <p class="ai-help">
+          AI recommendations are advisory. Always verify suggested changes
+          and ensure your resume accurately reflects your real experience,
+          skills and qualifications. AI analysis does not guarantee an
+          interview or selection.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- END CAREERPRO AI RESUME INTELLIGENCE -->
+
+</main>
+
+<footer>
+  © <span id="year"></span> CareerPro by Sharma ·
+  <a href="index.html">Home</a> ·
+  <a href="mailto:freelancersumit2344@gmail.com">Support</a>
+</footer>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="module" src="builder.js"></script>
+
+</body>
+</html>
