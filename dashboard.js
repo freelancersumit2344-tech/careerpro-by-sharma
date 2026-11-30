@@ -11,6 +11,7 @@ if (!session) {
 } else {
   $('welcome').textContent = `Signed in as ${session.user.email}`;
   await loadResumes();
+  await syncSubscriptionStatus();
   await loadSubscription();
   const { data: orders, error: orderError } = await supabase
     .from('orders').select('id,amount_inr,status,created_at').order('created_at', { ascending: false });
@@ -31,6 +32,21 @@ const planNames = {
   career_plus: 'CareerPro Standard',
   career_pro: 'CareerPro Premium'
 };
+
+async function syncSubscriptionStatus() {
+  try {
+    const { data, error } = await supabase.functions.invoke('sync-subscription-status', {
+      body: {}
+    });
+    if (error) {
+      console.warn('Subscription status sync did not complete', error);
+      return;
+    }
+    console.info('Subscription status sync result', data);
+  } catch (error) {
+    console.warn('Subscription status sync failed', error);
+  }
+}
 
 async function loadSubscription() {
   const box = $('subscription-status');
