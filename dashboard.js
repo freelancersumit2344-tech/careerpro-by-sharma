@@ -11,8 +11,11 @@ if (!session) {
 } else {
   $('welcome').textContent = `Signed in as ${session.user.email}`;
   await loadResumes();
-  await syncSubscriptionStatus();
+  // Render the saved subscription immediately; remote sync must not block the dashboard.
   await loadSubscription();
+  syncSubscriptionStatus()
+    .then(() => loadSubscription())
+    .catch(error => console.warn('Subscription refresh failed', error));
   const { data: orders, error: orderError } = await supabase
     .from('orders').select('id,amount_inr,status,created_at').order('created_at', { ascending: false });
   if (orderError) $('orders').textContent = 'No order history is available yet.';
