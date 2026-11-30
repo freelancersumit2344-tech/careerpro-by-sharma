@@ -87,7 +87,6 @@ Deno.serve(async (req) => {
     const update: Record<string, unknown> = {
       status: mapped,
       razorpay_customer_id: remote.customer_id ?? null,
-      cancel_at_cycle_end: Boolean(remote.cancel_at_cycle_end),
       updated_at: new Date().toISOString(),
     };
     if (remote.current_start) update.current_period_start = new Date(remote.current_start * 1000).toISOString();
