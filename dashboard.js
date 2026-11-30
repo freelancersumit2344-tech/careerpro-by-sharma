@@ -5,6 +5,13 @@ const supabase = createClient(
 );
 const $ = id => document.getElementById(id);
 
+const planNames = {
+  career_basic: 'CareerPro Basic',
+  career_plus: 'CareerPro Standard',
+  career_pro: 'CareerPro Premium'
+};
+
+
 const { data: { session } } = await supabase.auth.getSession();
 if (!session) {
   location.href = 'auth.html?next=' + encodeURIComponent('dashboard.html');
@@ -29,12 +36,6 @@ if (!session) {
   }
 }
 
-
-const planNames = {
-  career_basic: 'CareerPro Basic',
-  career_plus: 'CareerPro Standard',
-  career_pro: 'CareerPro Premium'
-};
 
 async function syncSubscriptionStatus() {
   try {
