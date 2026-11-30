@@ -96,19 +96,125 @@
   margin: 15px 0;
 }
 
+/* =========================================
+   CAREERPRO AI – PREMIUM SPLIT CONSENT BOX
+   OPTION 5 | NAVY, GOLD & WHITE
+========================================= */
+
 .ai-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 22px 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #52647b;
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 25px 0;
+  background: #ffffff;
+  border: 1px solid #d8bd79;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(16, 36, 64, 0.07);
+  color: #203550;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.ai-consent input {
-  margin-top: 4px;
-  flex-shrink: 0;
+/* Gold brand header */
+.ai-consent::before {
+  content: "✦  CAREERPRO AI INTELLIGENCE";
+  display: block;
+  grid-column: 1 / -1;
+  padding: 17px 20px;
+  background: #c49a42;
+  color: #102440;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* Consent checkbox */
+.ai-consent input[type="checkbox"] {
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: 19px 0 0 17px;
+  padding: 0;
+  accent-color: #102440;
+  cursor: pointer;
+}
+
+/* Consent text */
+.ai-consent label {
+  display: block !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0;
+  padding: 17px 18px 17px 12px;
+  box-sizing: border-box;
+  color: #34465e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.75;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Privacy note */
+.ai-consent label::after {
+  content: "Your consent is required before analysis can begin.";
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee5d2;
+  color: #9a762e;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Checkbox focus accessibility */
+.ai-consent input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(196, 154, 66, 0.4);
+  outline-offset: 3px;
+}
+
+/* Hover effect */
+.ai-consent:has(input[type="checkbox"]:hover) {
+  border-color: #c49a42;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+  .ai-consent {
+    grid-template-columns: 22px minmax(0, 1fr);
+    border-radius: 11px;
+    margin: 20px 0;
+  }
+
+  .ai-consent::before {
+    padding: 14px 15px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .ai-consent input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 17px 0 0 13px;
+  }
+
+  .ai-consent label {
+    padding: 14px 13px 15px 10px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .ai-consent label::after {
+    font-size: 10px;
+    margin-top: 10px;
+    padding-top: 9px;
+  }
 }
 
 .ai-submit {
