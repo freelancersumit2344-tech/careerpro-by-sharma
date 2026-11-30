@@ -1,8 +1,7 @@
-
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://jmqkwxufvjvxwzankldy.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5vL57yZMXeGw5VIDD0eiJkg_4qvZnHDt';
 
 const supabase = createClient(
   SUPABASE_URL,
@@ -408,6 +407,10 @@ async function extractPDF(file) {
   const pdfjs = await import(
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'
   );
+
+  // Configure the matching PDF.js worker before opening the document.
+  pdfjs.GlobalWorkerOptions.workerSrc =
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 
   const buffer = await file.arrayBuffer();
 
