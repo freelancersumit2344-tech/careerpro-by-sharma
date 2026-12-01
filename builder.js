@@ -389,8 +389,6 @@ async function checkATS() {
     if (error) throw error;
     if (!session) throw new Error('Please sign in first.');
 
-    await consumeCareerFeature('ats_check');
-
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
         body: { resume_id: resumeId }
