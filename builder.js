@@ -461,12 +461,21 @@ async function checkATS() {
 
 function extractSection(text, headings) {
   const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  const start = lines.findIndex(line => headings.some(h => new RegExp('^' + h + '$', 'i').test(line.replace(/[:：]$/, ''))));
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const headingSet = new Set(headings.map(normalize));
+  const start = lines.findIndex(line => headingSet.has(normalize(line)));
   if (start < 0) return '';
-  const stop = /^(professional summary|summary|profile|career objective|objective|skills|technical skills|core competencies|key skills|work experience|professional experience|employment history|experience|education|academic qualifications|qualifications|certifications|licenses|achievements|awards|projects|personal details|contact)$/i;
+  const stop = new Set([
+    'professional summary','summary','profile','profile summary','career objective','objective',
+    'skills','technical skills','core competencies','key skills','areas of expertise',
+    'work experience','professional experience','employment history','work history','experience',
+    'education','educational qualifications','academic qualifications','qualifications',
+    'certifications','certificates','licenses','achievements','awards','accomplishments',
+    'projects','personal details','contact','languages','interests','references'
+  ]);
   const out = [];
   for (let i = start + 1; i < lines.length; i++) {
-    if (stop.test(lines[i].replace(/[:：]$/, ''))) break;
+    if (stop.has(normalize(lines[i]))) break;
     out.push(lines[i]);
   }
   return out.join('\n').trim();
@@ -477,8 +486,8 @@ function parseResumeTextIntoBuilder(text) {
   const lines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   const email = clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || '';
   const phone = clean.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0]?.trim() || '';
-  const name = lines.find(line => line.length >= 3 && line.length <= 55 && !/@|\d{5,}|resume|curriculum vitae/i.test(line)) || '';
-  const title = lines.find(line => /\b(manager|engineer|developer|analyst|consultant|executive|specialist|recruiter|designer|accountant|teacher|director|lead)\b/i.test(line)) || '';
+  const name = lines.find(line => line.length >= 3 && line.length <= 55 && !/@|\d{5,}|resume|curriculum vitae/i.test(line) && !/^(phone|mobile|email|address|linkedin|https?:)/i.test(line)) || '';
+  const title = lines.find(line => /\b(manager|engineer|developer|analyst|consultant|executive|specialist|recruiter|designer|accountant|teacher|director|lead|officer|administrator)\b/i.test(line)) || '';
   const summary = extractSection(clean, ['professional summary','summary','profile summary','career summary','career objective','objective','profile']);
   const skills = extractSection(clean, ['skills','technical skills','core competencies','key skills','areas of expertise']);
   const experience = extractSection(clean, ['work experience','professional experience','employment history','work history','experience']);
@@ -524,10 +533,11 @@ async function importResumeIntoFields() {
       $('educationList').innerHTML = '';
       addEntry('edu', { eduDetails: parsed.educationText });
     }
-    if (!parsed.summary && !parsed.competencies && !parsed.experienceText && !parsed.educationText) {
-      status.textContent = 'We extracted the document text, but could not confidently identify its sections. Please copy the relevant details into the fields manually.';
+    const filled = [parsed.name, parsed.title, parsed.email, parsed.phone, parsed.summary, parsed.competencies, parsed.experienceText, parsed.educationText].filter(Boolean).length;
+    if (filled < 2) {
+      status.textContent = 'The file opened, but CareerPro could not identify the resume sections. This may be a scanned PDF or a complex layout. Try a text-based DOCX or a simpler PDF. No existing fields were cleared.';
     } else {
-      status.textContent = 'Resume details imported into the fields. Please review every field, correct any extraction errors and complete missing information before saving.';
+      status.textContent = 'CareerPro extracted ' + filled + ' groups of details. Please review every field, correct any errors and fill any missing information before saving.';
     }
     render();
   } catch (error) {
@@ -577,8 +587,8 @@ async function extractPDF(file) {
     const content = await page.getTextContent();
 
     const pageText = content.items
-      .map(item => item.str || '')
-      .join(' ');
+      .map(item => (item.str || '') + (item.hasEOL ? '\n' : ' '))
+      .join('');
 
     fullText += '\n' + pageText;
   }
