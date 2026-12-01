@@ -51,7 +51,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
 <div class="field"><label for="jobTitle">JOB TITLE</label><input id="jobTitle" placeholder="e.g. Human Resources Manager"></div>
 <div class="field"><label for="company">COMPANY NAME</label><input id="company" placeholder="Company you're applying to"></div>
 <div class="field"><label for="hiringManager">HIRING MANAGER (OPTIONAL)</label><input id="hiringManager" placeholder="Hiring Manager"></div>
-<div class="field"><label for="jdUpload">UPLOAD JOB DESCRIPTION <span style="font-weight:500;color:#8a9bad">(OPTIONAL)</span></label><div class="jd-upload-card"><div class="jd-upload-top"><div class="jd-file-icon" aria-hidden="true">↑</div><div class="jd-upload-copy"><strong>Upload your job description</strong><span>PDF, DOCX, DOC, TXT or RTF · Maximum 8 MB</span></div></div><div class="jd-upload-actions"><input class="jd-file-input" id="jdUpload" type="file" accept=".pdf,.docx,.doc,.txt,.rtf"><label class="jd-choose" for="jdUpload">Choose a file</label><button class="btn jd-extract" id="extractUpload" type="button">Extract JD text</button></div><div class="jd-status" id="uploadStatus" aria-live="polite">Your file is read in this browser. You can review and edit the extracted text below.</div></div><div class="hint">Prefer not to upload? Paste the job description in the box below.</div></div>
+<div class="field"><label for="jdUpload">UPLOAD JOB DESCRIPTION <span style="font-weight:500;color:#8a9bad">(OPTIONAL)</span></label><div class="jd-upload-card"><div class="jd-upload-top"><div class="jd-file-icon" aria-hidden="true">↑</div><div class="jd-upload-copy"><strong>Upload your job description</strong><span>PDF, DOCX, DOC, TXT or RTF · Maximum 8 MB</span></div></div><div class="jd-upload-actions"><input class="jd-file-input" id="jdUpload" type="file" accept=".pdf,.docx,.doc,.txt,.rtf"><label class="jd-choose" for="jdUpload">Choose a file</label><button class="btn jd-extract" id="extractUpload" type="button">Extract JD text</button></div><div class="jd-status" id="uploadStatus" aria-live="polite">Choose a file, then select “Extract JD text”. If a document reader is blocked, you can paste the JD text below.</div></div><div class="hint">Prefer not to upload? Paste the job description in the box below.</div></div>
 <div class="field"><label for="jobDescription">JOB DESCRIPTION / KEY REQUIREMENTS</label><textarea id="jobDescription" placeholder="Paste the job description or list the main responsibilities and skills..."></textarea><div class="hint">You can edit the extracted text before preparing your cover letter.</div></div>
 <div class="field"><label for="experience">YOUR RELEVANT EXPERIENCE & ACHIEVEMENTS</label><textarea id="experience" placeholder="Describe your relevant experience, achievements, tools, projects or measurable results..."></textarea></div>
 <div class="field"><label for="strengths">KEY SKILLS TO HIGHLIGHT</label><input id="strengths" placeholder="e.g. payroll, employee relations, stakeholder management"></div>
@@ -81,6 +81,34 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
   if(!skills)items.push("Add three to five relevant skills that you can confidently demonstrate.");
   if(title&&company&&exp&&jd)items.push("Keep the letter to one page and connect each example directly to a requirement in the role.");
   $("recommendationList").innerHTML=items.map(x=>"<li>"+escapeHtml(x)+"</li>").join("");
+ }
+ function loadExternalScript(urls){
+  return new Promise((resolve,reject)=>{
+   let index=0;
+   const attempt=()=>{
+    if(index>=urls.length){reject(new Error("Could not load the document reader. Your network may be blocking external libraries. Please paste the JD text instead."));return;}
+    const script=document.createElement("script");script.src=urls[index++];script.onload=()=>resolve();script.onerror=()=>{script.remove();attempt();};document.head.appendChild(script);
+   };
+   attempt();
+  });
+ }
+ async function ensurePdfReader(){
+  if(window.pdfjsLib)return;
+  await loadExternalScript([
+   "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+   "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+  ]);
+  if(!window.pdfjsLib)throw new Error("PDF reader did not initialise. Please paste the JD text instead.");
+ }
+ async function ensureDocxReader(){
+  if(window.mammoth)return;
+  await loadExternalScript([
+   "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",
+   "https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"
+  ]);
+  if(!window.mammoth)throw new Error("DOCX reader did not initialise. Please paste the JD text instead.");
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  $("jdUpload").addEventListener("change",()=>{const f=$("jdUpload").files&&$("jdUpload").files[0];$("uploadStatus").textContent=f?("Selected: "+f.name+" · Ready to extract"):"Your file is read in this browser. You can review and edit the extracted text below.";});
