@@ -419,7 +419,10 @@ async function checkATS() {
 
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
-        body: { resume_id: resumeId }
+        body: {
+          resume_id: resumeId,
+          job_description: $('atsJobDescription')?.value?.trim() || ''
+        }
       });
 
     if (functionError) {
@@ -443,6 +446,7 @@ async function checkATS() {
       ${data.sections.map(s =>
         `<p>${escapeHTML(s.section)}: ${Number(s.score)}/${Number(s.maximum_score)}</p>`
       ).join('')}
+      <p><strong>Keyword analysis:</strong> ${escapeHTML(data.keyword_profile || 'Profession-specific keywords')}</p>
       <h4>Matched Keywords</h4>
       <p>${data.matched_keywords.map(escapeHTML).join(', ') || 'None'}</p>
       <h4>Missing Keywords</h4>
