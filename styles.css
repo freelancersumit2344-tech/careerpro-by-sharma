@@ -317,3 +317,38 @@ body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
   outline: 2px solid #a77d35;
   outline-offset: 3px;
 }
+
+
+/* CareerPro portal-inspired homepage: original layout, familiar job-platform usability */
+.portal-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#eef5ff 0%,#f7f9fc 52%,#fff7e9 100%);padding:66px 0 54px;border-bottom:1px solid #e3eaf3}
+.portal-hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-260px;background:#dbe8fa80;pointer-events:none}
+.portal-hero-inner{position:relative;z-index:1;max-width:1160px}
+.portal-heading{text-align:center;max-width:790px;margin:0 auto 30px}
+.portal-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#315f9b;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.portal-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#d49a36}
+.portal-heading h1{font:800 clamp(32px,4.3vw,52px)/1.13 Manrope,sans-serif;letter-spacing:-1.8px;color:#172f50;margin:17px 0 13px}
+.portal-heading h1 em{font-style:normal;color:#2765a5}
+.portal-heading p{font-size:16px;line-height:1.7;color:#5f6f84;max-width:690px;margin:0 auto}
+.career-search{display:grid;grid-template-columns:minmax(240px,1fr) 220px 145px;gap:0;max-width:990px;margin:0 auto;background:#fff;padding:9px;border:1px solid #d9e2ed;border-radius:13px;box-shadow:0 15px 42px #1d3b5d14}
+.career-search-field{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:9px 18px;border-right:1px solid #e5eaf0;min-width:0}
+.career-search-field span{font-size:9px;letter-spacing:1.1px;font-weight:800;color:#77869a}
+.career-search-field input,.career-search-field select{border:0;outline:0;background:transparent;width:100%;font:600 14px "DM Sans",sans-serif;color:#243c5a;min-width:0}
+.career-search-field input::placeholder{color:#9aa6b5;font-weight:400}
+.career-search-field select{cursor:pointer}
+.career-search button{border:0;border-radius:9px;background:#1767b1;color:#fff;font:800 14px "DM Sans",sans-serif;padding:14px 20px;cursor:pointer;box-shadow:0 7px 16px #1767b12b}
+.career-search button:hover{background:#105493}
+.career-search button span{font-size:18px;margin-left:7px}
+.popular-searches{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto 28px;color:#78869a;font-size:11px}
+.popular-searches b{color:#4e6077}
+.popular-searches a{padding:6px 11px;border:1px solid #dce5ef;border-radius:30px;background:#ffffffb8;color:#315f91;text-decoration:none;font-weight:700}
+.popular-searches a:hover{border-color:#8db2d9;background:#fff}
+.portal-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.portal-quick-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 15px;background:#fff;border:1px solid #e0e7ef;border-radius:12px;text-decoration:none;box-shadow:0 6px 20px #18395b08;transition:transform .18s,box-shadow .18s}
+.portal-quick-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #18395b12}
+.quick-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#edf4fc;color:#2164a3;font-size:20px}
+.portal-quick-card>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.portal-quick-card b{font-size:12px;color:#1e3858}
+.portal-quick-card small{font-size:10px;color:#7b899a;line-height:1.4}
+.portal-quick-card i{font-style:normal;color:#b17f2c;margin-left:auto}
+@media(max-width:800px){.portal-quick-grid{grid-template-columns:repeat(2,1fr)}.career-search{grid-template-columns:1fr 190px}.career-search button{grid-column:1/-1}.career-search-field:nth-child(2){border-right:0}}
+@media(max-width:560px){.portal-hero{padding:45px 0 36px}.portal-heading{margin-bottom:23px}.portal-heading h1{font-size:34px;letter-spacing:-1.2px}.portal-heading p{font-size:14px}.career-search{grid-template-columns:1fr;padding:8px}.career-search-field{border-right:0;border-bottom:1px solid #e5eaf0;padding:12px 10px}.career-search-field:nth-child(2){border-bottom:0}.career-search button{grid-column:auto;padding:13px}.popular-searches{justify-content:flex-start;margin:13px 0 22px}.portal-quick-grid{gap:9px}.portal-quick-card{padding:12px 10px;gap:8px}.quick-icon{flex-basis:34px;width:34px;height:34px}.portal-quick-card b{font-size:11px}.portal-quick-card small{font-size:9px}}
