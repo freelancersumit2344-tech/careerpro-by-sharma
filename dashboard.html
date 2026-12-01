@@ -67,11 +67,29 @@ body{background:#f3f6fa}
 .stat-link strong{display:block}
 .stat-link span{display:block}
 .stat-link small{display:block;margin-top:3px;color:#2166a5;font-size:10px;font-weight:800}
+
+.welcome-profile{display:flex;align-items:center;gap:18px;min-width:0;position:relative;z-index:1}
+.customer-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e3effa,#c5dcf0);border:3px solid #ffffffd9;box-shadow:0 6px 18px #082e521f;color:#174d7b;font:800 22px Manrope,sans-serif}
+.customer-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.customer-avatar img:not([hidden]){display:block}
+.welcome-copy h1{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+#customerName{color:#fff}
+@media(max-width:600px){.welcome-profile{gap:12px}.customer-avatar{width:58px;height:58px;flex-basis:58px;font-size:18px}.welcome-copy h1{font-size:25px}}
 </style></head>
 <body>
 <header class="header"><div class="nav"><a class="brand" href="index.html"><span class="brand-icon">CP</span><span>CareerPro<small>by Sharma</small></span></a><div class="nav-right"><a class="back" href="resume-builder.html">Resume Studio</a><a class="back" href="pricing.html">Plans</a><a class="back" href="index.html">← Visit website</a></div></div></header>
 <main class="dash">
-<section class="welcome"><div class="welcome-copy"><div class="eyebrow">YOUR PERSONAL CAREER SPACE</div><h1>Welcome to your dashboard.</h1><p id="welcome">Loading your account…</p></div><div class="welcome-actions"><a class="btn" href="resume-builder.html">＋ Create a resume</a><button class="btn secondary" id="signout" type="button">Sign out</button></div></section>
+<section class="welcome">
+  <div class="welcome-profile">
+    <div class="customer-avatar" id="customerAvatar" aria-label="Customer profile photo"><span id="customerInitials">CP</span><img id="customerPhoto" alt="Your profile photo" hidden></div>
+    <div class="welcome-copy">
+      <div class="eyebrow">YOUR PERSONAL CAREER SPACE</div>
+      <h1>Welcome, <span id="customerName">Customer</span></h1>
+      <p id="welcome">Loading your account…</p>
+    </div>
+  </div>
+  <div class="welcome-actions"><a class="btn" href="resume-builder.html">＋ Create a resume</a><button class="btn secondary" id="signout" type="button">Sign out</button></div>
+</section>
 <section class="workspace-intro" aria-label="Workspace shortcuts">
   <div><span class="workspace-icon">01</span><span><b>Build</b><small>Create or update your resume</small></span><a href="resume-builder.html">Open Studio ↗</a></div>
   <div><span class="workspace-icon">02</span><span><b>Improve</b><small>Review ATS readiness separately</small></span><a href="resume-builder.html#basic-ats-checker">Check score ↗</a></div>
