@@ -271,3 +271,23 @@ body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
 .resource-grid a{padding:26px;background:#fff;border:1px solid #e8e0d1;border-radius:15px}.resource-grid a>span{font-size:9px;letter-spacing:1.5px;color:#a17b39;font-weight:800}.resource-grid h3{font:800 19px Manrope;color:#142e49}.resource-grid p{font-size:12px;color:#6d7b8c;line-height:1.7}.resource-grid b{font-size:11px;color:#9a7838}
 @media(max-width:850px){.platform-grid{grid-template-columns:repeat(2,1fr)}.template-teaser-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:560px){.platform-grid,.resource-grid{grid-template-columns:1fr}.platform-card{min-height:225px}.template-mini-grid{gap:8px}.mini-paper{height:210px;padding:12px 8px}}
+
+/* Homepage finishing pass — consistent premium navy and champagne identity */
+:root{--blue:#a6813c;--sky:#f5efdf}
+.topbar{background:#07182c}
+.brand-icon{background:linear-gradient(145deg,#dfc47f,#a77b2e);color:#102440;box-shadow:0 7px 18px #9d742833}
+.nav-links>a:not(.nav-cta):hover{color:#9a7838}
+.nav-cta{background:linear-gradient(110deg,#d8b66c,#b78a39);color:#102440;border-radius:8px;box-shadow:0 8px 20px #9d742822}
+.hero{background:radial-gradient(circle at 82% 25%,#e9ddbf 0,transparent 31%),linear-gradient(120deg,#fcfbf8 0%,#f7f5ef 58%,#eee6d5 100%)}
+.hero:after{border-color:#d9c79e}.hero-glow{background:#e8d9b588}
+.eyebrow{color:#9b7a3c}.eyebrow-dot{background:#b58a45;box-shadow:0 0 0 5px #b58a451c}
+.hero h1 em,.hero h2 em{color:#a6813c}
+.btn-primary{background:linear-gradient(110deg,#d8b66c,#b78a39);color:#102440;box-shadow:0 10px 24px #9d742833}
+.btn-primary:hover{box-shadow:0 14px 26px #9d742844}
+.text-link span,.trust-strip b{color:#a6813c}
+.avatar{background:linear-gradient(140deg,#e5d3a7,#a78340);color:#102b49}
+.skill-pills span{background:#f2ead8;color:#6d5528;border:1px solid #e7d8b8}
+.progress-track i{background:linear-gradient(90deg,#b48b42,#e2c987)}
+.hero-stamp{background:#d8bd7d;color:#102b49;border:7px solid #102b49;box-shadow:0 0 0 1px #d8bd7d}
+.btn-light{background:#f7f0df;color:#17314b}
+@media(max-width:680px){.nav-links{border-top:1px solid #eee6d6}.nav-cta{color:#102440}}
