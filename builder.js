@@ -513,8 +513,11 @@ async function importResumeIntoFields() {
   button.disabled = true;
   status.textContent = 'Reading your resume and identifying its sections...';
   try {
-    const text = await extractDocumentText(file);
-    const parsed = parseResumeTextIntoBuilder(text);
+    const extracted = await extractDocumentText(file);
+    const parsed = parseResumeTextIntoBuilder(extracted.text);
+    if (extracted.photo) {
+      photoData = extracted.photo;
+    }
     const setIfPresent = (id, value) => { if (value && $(id)) $(id).value = value; };
     setIfPresent('name', parsed.name);
     setIfPresent('title', parsed.title);
@@ -534,6 +537,7 @@ async function importResumeIntoFields() {
       addEntry('edu', { eduDetails: parsed.educationText });
     }
     const filled = [parsed.name, parsed.title, parsed.email, parsed.phone, parsed.summary, parsed.competencies, parsed.experienceText, parsed.educationText].filter(Boolean).length;
+    if (extracted.photo) status.dataset.photoExtracted = 'true';
     if (filled < 2) {
       status.textContent = 'The file opened, but CareerPro could not identify the resume sections. This may be a scanned PDF or a complex layout. Try a text-based DOCX or a simpler PDF. No existing fields were cleared.';
     } else {
@@ -563,10 +567,104 @@ function validateDocument(file) {
 }
 
 // EXTRACT PDF TEXT IN THE BROWSER
+async function imageBlobToDataURL(blob) {
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Could not read the embedded profile photo.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function chooseBestImageBlob(blobs) {
+  let best = null;
+  let bestScore = 0;
+  for (const blob of blobs) {
+    try {
+      const bitmap = await createImageBitmap(blob);
+      const ratio = bitmap.width / Math.max(bitmap.height, 1);
+      const area = bitmap.width * bitmap.height;
+      const score = area * (ratio > 0.55 && ratio < 1.8 ? 1.4 : 1);
+      if (score > bestScore && area >= 2500) {
+        best = blob;
+        bestScore = score;
+      }
+      bitmap.close?.();
+    } catch {}
+  }
+  return best;
+}
+
+async function extractDOCXPhoto(file) {
+  const JSZip = (await import('https://esm.sh/jszip@3.10.1')).default;
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const media = zip.folder('word/media');
+  if (!media) return '';
+  const blobs = [];
+  for (const [name, entry] of Object.entries(media.files)) {
+    if (entry.dir || !/\.(png|jpe?g|webp|gif)$/i.test(name)) continue;
+    const blob = await entry.async('blob');
+    blobs.push(blob);
+  }
+  const best = await chooseBestImageBlob(blobs);
+  return best ? await imageBlobToDataURL(best) : '';
+}
+
+async function extractPDFPhoto(pdf) {
+  const candidates = [];
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const operatorList = await page.getOperatorList();
+    for (let i = 0; i < operatorList.fnArray.length; i++) {
+      const fn = operatorList.fnArray[i];
+      const args = operatorList.argsArray[i] || [];
+      const imageOps = [pdfjsLib.OPS.paintImageXObject, pdfjsLib.OPS.paintJpegXObject];
+      if (!imageOps.includes(fn) || !args[0]) continue;
+      const image = await new Promise(resolve => {
+        try {
+          page.objs.get(args[0], resolve);
+        } catch {
+          resolve(null);
+        }
+      });
+      if (!image) continue;
+      try {
+        if (image.bitmap) {
+          const canvas = document.createElement('canvas');
+          canvas.width = image.bitmap.width;
+          canvas.height = image.bitmap.height;
+          canvas.getContext('2d').drawImage(image.bitmap, 0, 0);
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (blob) candidates.push(blob);
+        } else if (image.data && image.width && image.height) {
+          const canvas = document.createElement('canvas');
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const ctx = canvas.getContext('2d');
+          const pixels = new Uint8ClampedArray(image.width * image.height * 4);
+          const src = image.data;
+          if (src.length === pixels.length) pixels.set(src);
+          else if (src.length === image.width * image.height * 3) {
+            for (let p = 0, q = 0; p < src.length; p += 3, q += 4) {
+              pixels[q] = src[p]; pixels[q + 1] = src[p + 1]; pixels[q + 2] = src[p + 2]; pixels[q + 3] = 255;
+            }
+          } else continue;
+          ctx.putImageData(new ImageData(pixels, image.width, image.height), 0, 0);
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (blob) candidates.push(blob);
+        }
+      } catch {}
+    }
+  }
+  const best = await chooseBestImageBlob(candidates);
+  return best ? await imageBlobToDataURL(best) : '';
+}
+
 async function extractPDF(file) {
   const pdfjs = await import(
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'
   );
+  pdfjsLib = pdfjs;
 
   // Configure the matching PDF.js worker before opening the document.
   pdfjs.GlobalWorkerOptions.workerSrc =
@@ -593,7 +691,7 @@ async function extractPDF(file) {
     fullText += '\n' + pageText;
   }
 
-  return fullText.trim();
+  return { text: fullText.trim(), photo: await extractPDFPhoto(pdf) };
 }
 
 // EXTRACT DOCX TEXT IN THE BROWSER
@@ -608,7 +706,7 @@ async function extractDOCX(file) {
     arrayBuffer: buffer
   });
 
-  return result.value.trim();
+  return { text: result.value.trim(), photo: await extractDOCXPhoto(file) };
 }
 
 // EXTRACT DOCUMENT TEXT
@@ -619,23 +717,24 @@ async function extractDocumentText(file) {
 
   const extension = file.name.split('.').pop().toLowerCase();
 
-  let text;
+  let extracted;
 
   if (extension === 'pdf') {
-    text = await extractPDF(file);
+    extracted = await extractPDF(file);
   } else if (extension === 'docx') {
-    text = await extractDOCX(file);
+    extracted = await extractDOCX(file);
   } else {
     throw new Error('Unsupported document format.');
   }
 
+  const text = extracted?.text || '';
   if (!text || text.length < 50) {
     throw new Error(
       'Could not extract enough text. Your PDF may be scanned or image-based. Please upload a text-readable PDF or DOCX.'
     );
   }
 
-  return text;
+  return { text, photo: extracted.photo || '' };
 }
 
 // SAFE REPORT HELPERS
