@@ -78,8 +78,11 @@ if (!session) {
   const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
   $('customerInitials').textContent = initials;
   $('headerCustomerInitials').textContent = initials;
+  const workspacePhoto = $('customerPhoto');
+  workspacePhoto.addEventListener('load', () => applyPhotoTheme(workspacePhoto, $('customer-profile')), { once:true });
+  if (workspacePhoto.complete && workspacePhoto.naturalWidth) applyPhotoTheme(workspacePhoto, $('customer-profile'));
   if (photoUrl) {
-    [['customerPhoto','customerInitials'],['headerCustomerPhoto','headerCustomerInitials']].forEach(([photoId,initialsId]) => {
+    [['headerCustomerPhoto','headerCustomerInitials']].forEach(([photoId,initialsId]) => {
       const photo = $(photoId);
       photo.addEventListener('error', () => { photo.hidden = true; $(initialsId).hidden = false; }, { once:true });
       if (photoId === 'customerPhoto') {
