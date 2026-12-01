@@ -422,6 +422,27 @@ body{background:#f3f6fa}
  .hero-feature-row span{border-right:0;border-bottom:1px solid #e9c5dc}
 }
 
+
+/* Final compact-card and visible-feature correction */
+.career-hero{height:396px!important;min-height:396px!important;max-height:396px!important}
+.career-content{height:396px!important;min-height:396px!important;max-height:396px!important;justify-content:center!important;gap:10px!important}
+.hero-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:78px!important;align-items:start!important;gap:9px!important;height:78px!important;min-height:78px!important;max-height:78px!important;flex:0 0 78px!important}
+.hero-action{height:78px!important;min-height:78px!important;max-height:78px!important;align-self:start!important;overflow:hidden!important;padding:10px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
+.hero-action>span:nth-child(2){min-width:0!important;flex:1 1 auto!important}
+.hero-action strong{font-size:10px!important;white-space:normal!important}
+.hero-action small{font-size:8px!important;white-space:normal!important}
+.hero-feature-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important;min-height:36px!important;gap:3px!important;margin-top:0!important;font-size:9px!important;color:#542044!important}
+.hero-feature-row span{display:block!important;visibility:visible!important;opacity:1!important;padding:6px 3px!important;border-right:1px solid #e9b8d7!important;line-height:1.3!important;white-space:normal!important}
+.hero-feature-row span:last-child{border-right:0!important}
+.hero-profile-link{margin-top:-5px!important}
+@media(max-width:760px){
+ .career-hero{height:auto!important;min-height:0!important;max-height:none!important}
+ .career-content{height:auto!important;min-height:0!important;max-height:none!important}
+ .hero-actions{grid-template-columns:1fr!important;grid-auto-rows:64px!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important}
+ .hero-action{height:64px!important;min-height:64px!important;max-height:64px!important}
+ .hero-feature-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -511,5 +532,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=25"></script>
+<script type="module" src="dashboard.js?v=26"></script>
 </body></html>
