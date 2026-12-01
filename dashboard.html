@@ -119,7 +119,7 @@ body{background:#f3f6fa}
 .hero-action:hover{transform:translateY(-2px);background:#ffffff20;border-color:#ffffff70}
 .hero-action.primary{background:#fff;color:#174c79;border-color:#fff}
 .hero-action.ai{background:#0c3156a8;border-color:#75b6e5}
-.hero-action-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#eaf3fb;color:#1767a9;font-size:17px}
+.hero-action-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#eaf3fb;color:var(--photo-primary);font-size:17px}
 .hero-action.ai .hero-action-icon{background:#d5edff;color:#12588f}
 .hero-action>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}
 .hero-action strong{font:800 11px Manrope,sans-serif}
@@ -132,21 +132,21 @@ body{background:#f3f6fa}
 @media(max-width:600px){.career-hero{padding:22px 18px;gap:18px}.hero-main{gap:13px;align-items:flex-start}.customer-avatar{width:66px;height:66px;flex-basis:66px;font-size:18px}.welcome-copy h1{font-size:24px}.hero-actions{grid-template-columns:1fr}.hero-profile-link{grid-column:auto}}
 
 /* CareerPro AI personalised hero — live dashboard */
-.career-hero{position:relative;display:grid;grid-template-columns:minmax(220px,280px) minmax(280px,1fr) minmax(270px,330px);align-items:center;gap:24px;min-height:285px;padding:27px 30px;overflow:hidden;background:radial-gradient(ellipse at 12% 20%,#2e83bd 0%,transparent 36%),linear-gradient(112deg,#103a62 0%,#15558a 54%,#0877bd 100%);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 18px 42px #123e6928}
+.career-hero{--photo-deep:#103a62;--photo-primary:#15558a;--photo-accent:#0877bd;--photo-light:#c8e4f7;position:relative;display:grid;grid-template-columns:minmax(220px,280px) minmax(280px,1fr) minmax(270px,330px);align-items:center;gap:24px;min-height:285px;padding:27px 30px;overflow:hidden;background:radial-gradient(ellipse at 12% 20%,var(--photo-accent) 0%,transparent 36%),linear-gradient(112deg,var(--photo-deep) 0%,var(--photo-primary) 54%,var(--photo-accent) 100%);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 18px 42px #123e6928}
 .career-hero:after{content:"";position:absolute;width:410px;height:410px;right:26%;top:-290px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
 .career-scene{height:228px;position:relative;z-index:1;align-self:end}
-.scene-glow{position:absolute;left:8px;right:8px;top:8px;bottom:0;border-radius:48% 48% 12px 12px;background:linear-gradient(150deg,#c8e4f7,#7bb7df 58%,#2d77a9);opacity:.42;filter:blur(1px)}
+.scene-glow{position:absolute;left:8px;right:8px;top:8px;bottom:0;border-radius:48% 48% 12px 12px;background:linear-gradient(150deg,var(--photo-light),color-mix(in srgb,var(--photo-light) 58%,white) 58%,var(--photo-primary));opacity:.42;filter:blur(1px)}
 .scene-photo-frame{position:absolute;z-index:2;left:24px;bottom:44px;width:154px;height:180px;overflow:hidden;border:4px solid #ffffffed;border-radius:78px 78px 20px 20px;background:#e4f1fa;box-shadow:0 15px 30px #06294b55;color:#1a5b91;display:grid;place-items:center;font-size:30px}
 .scene-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .scene-photo-frame img[hidden]{display:none}
 .scene-desk{position:absolute;z-index:3;left:112px;right:0;bottom:0;height:105px}
 .scene-laptop{position:absolute;left:0;right:5px;bottom:0;filter:drop-shadow(0 10px 10px #05284855)}
 .laptop-screen{height:78px;width:154px;margin:auto;padding:10px 12px;border:4px solid #263b54;border-bottom:0;border-radius:10px 10px 2px 2px;background:linear-gradient(145deg,#f7fbff,#dcecf8);color:#173b61;text-align:left;display:flex;flex-direction:column;gap:3px}
-.laptop-brand{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#1767b1;color:#fff;font-size:8px;font-weight:800}
-.laptop-screen strong{font:800 10px Manrope}.laptop-screen em{color:#1681c2;font-style:normal}.laptop-screen small{font-size:6px;color:#6b8198}.laptop-progress{height:4px;margin-top:3px;border-radius:9px;background:#c8d9e8;overflow:hidden}.laptop-progress i{display:block;width:72%;height:100%;background:#2992d1}
+.laptop-brand{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:var(--photo-primary);color:#fff;font-size:8px;font-weight:800}
+.laptop-screen strong{font:800 10px Manrope}.laptop-screen em{color:var(--photo-accent);font-style:normal}.laptop-screen small{font-size:6px;color:#6b8198}.laptop-progress{height:4px;margin-top:3px;border-radius:9px;background:#c8d9e8;overflow:hidden}.laptop-progress i{display:block;width:72%;height:100%;background:var(--photo-accent)}
 .laptop-base{height:8px;width:190px;margin:auto;background:linear-gradient(#dce7f0,#8298ad);border-radius:2px 2px 12px 12px}
 .scene-note{position:absolute;right:0;top:0;padding:7px 10px;border:1px solid #ffffff65;border-radius:20px;background:#ffffffeb;color:#155184;font-size:8px;font-weight:800;box-shadow:0 8px 18px #05284820}
-.scene-note span{color:#1688c7;margin-right:4px}
+.scene-note span{color:var(--photo-accent);margin-right:4px}
 .hero-main{min-width:0;position:relative;z-index:1}
 .welcome-copy .eyebrow{color:#bde3ff;font-size:9px;letter-spacing:1.8px;font-weight:800}
 .welcome-copy h1{font:800 clamp(26px,3vw,37px) Manrope;line-height:1.15;letter-spacing:-1.1px;margin:11px 0;color:#fff}
@@ -244,5 +244,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=15"></script>
+<script type="module" src="dashboard.js?v=16"></script>
 </body></html>
