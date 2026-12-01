@@ -1098,6 +1098,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.print();
   });
 
+  $('importResumeButton')?.addEventListener('click', importResumeIntoFields);
+
   $('saveResume')?.addEventListener('click', saveResume);
   $('checkATS')?.addEventListener('click', checkATS);
   $('runAIAnalysis')?.addEventListener('click', runAIAnalysis);
