@@ -331,6 +331,18 @@
         <span class="autosave">● Updates live</span>
       </div>
 
+      <div class="ai-card" style="margin:20px 0;border:1px solid #d8bd79;background:#fffdf8">
+        <h3 style="margin:0 0 8px;color:#102440">Already have a CV or resume?</h3>
+        <p style="color:#63748b;margin:0 0 16px">Upload your existing PDF or DOCX. CareerPro will extract the details it can recognise and place them into the resume fields below, so you do not have to type everything again.</p>
+        <div class="ai-field">
+          <label for="importResumeFile">Upload existing resume (PDF or DOCX)</label>
+          <input id="importResumeFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p class="ai-help">Maximum 5 MB. Text-readable documents only. Scanned image PDFs may not work.</p>
+        </div>
+        <button class="ai-submit" id="importResumeButton" type="button">Extract details and fill my resume</button>
+        <p id="importResumeStatus" class="ai-help" role="status" aria-live="polite">Your original document is read in your browser. Review the filled fields and correct anything that needs adjustment before saving.</p>
+      </div>
+
       <div class="section-head">
         <h3>Personal details</h3>
       </div>
@@ -708,7 +720,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=6"></script>
+<script type="module" src="builder.js?v=7"></script>
 
 </body>
 </html>
