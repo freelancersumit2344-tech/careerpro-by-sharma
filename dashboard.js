@@ -83,6 +83,8 @@ if (!session) {
       const photo = $(photoId);
       photo.addEventListener('error', () => { photo.hidden = true; $(initialsId).hidden = false; }, { once:true });
       if (photoId === 'customerPhoto') {
+        // Enable CORS before setting src so canvas can sample the customer's hosted photo.
+        photo.crossOrigin = 'anonymous';
         photo.addEventListener('load', () => applyPhotoTheme(photo, $('customer-profile')), { once:true });
       }
       photo.src = photoUrl;
