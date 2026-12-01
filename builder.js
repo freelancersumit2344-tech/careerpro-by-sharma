@@ -536,16 +536,31 @@ function parseResumeTextIntoBuilder(text) {
     experienceEntries.push({ role, company, dates, details });
   }
 
+  // Parse education rows from the whole document because DOCX layouts may place
+  // the Education heading in a separate column from its qualification rows.
   const educationEntries = [];
-  for (const line of educationBlock.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
-    const cells = line.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
-    if (cells.length >= 2 && /\b(19|20)\d{2}\b/.test(line)) {
-      const year = line.match(/\b(?:19|20)\d{2}\b/)?.[0] || '';
-      const degree = cells[0];
-      const school = cells.find(x => /university|board|college|institute/i.test(x)) || cells[1] || '';
-      educationEntries.push({ degree, school, year, eduDetails: '' });
-    }
+  const educationSourceLines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  for (const line of educationSourceLines) {
+    if (!line.includes('|')) continue;
+    const cells = line.split('|').map(x => x.trim()).filter(Boolean);
+    if (cells.length < 3) continue;
+    const yearIndex = cells.findIndex(x => /^(?:19|20)\d{2}$/.test(x));
+    if (yearIndex < 1) continue;
+    const degree = cells[0];
+    const school = cells[1];
+    if (!degree || !school || normalizeResumeHeading(degree).length < 3) continue;
+    // Keep only rows that look like academic qualifications; avoid dates in jobs.
+    if (!/(bachelor|commerce|b\.com|higher secondary|secondary|class\s*(?:10|12)|master|post.?graduate|diploma|degree|certificate|school)/i.test(degree)) continue;
+    educationEntries.push({
+      degree,
+      school,
+      year: cells[yearIndex],
+      eduDetails: cells.slice(yearIndex + 1).join(' | ')
+    });
   }
+  const uniqueEducation = educationEntries.filter((entry, index, all) =>
+    all.findIndex(x => x.degree === entry.degree && x.school === entry.school && x.year === entry.year) === index
+  );
 
   const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
   const title = lines.find(line => /\b(Senior HR Manager|HR Manager|HR Business Partner|HRBP|Recruitment Manager)\b/i.test(line)) || '';
@@ -558,7 +573,7 @@ function parseResumeTextIntoBuilder(text) {
     certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
     experienceEntries,
-    educationEntries
+    educationEntries: uniqueEducation
   };
 }
 
