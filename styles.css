@@ -372,3 +372,24 @@ body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
 .cta-box{background:linear-gradient(120deg,#153e66,#1767a9)}
 @media(max-width:900px){.nav-links{gap:12px}.nav-links>a{font-size:11px}}
 @media(max-width:680px){.nav-links{background:#fff;border-top:1px solid #e5ebf3;box-shadow:0 12px 22px #17395d10}.nav-links>a.nav-cta{margin:8px 0}}
+
+
+/* CareerPro homepage refinement — guided start and reassurance strip */
+.home-trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:990px;margin:22px auto 0}
+.home-trust-row>div{display:flex;align-items:center;gap:11px;padding:13px 15px;background:#ffffffc9;border:1px solid #dce6f0;border-radius:12px}
+.trust-mark{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:10px;background:#edf4fc;color:#2166a5;font-weight:800;font-size:13px}
+.home-trust-row>div>span:last-child{display:flex;flex-direction:column;gap:3px}
+.home-trust-row b{font:800 11px Manrope,sans-serif;color:#1d3b5d}
+.home-trust-row small{font-size:10px;color:#718096;line-height:1.4}
+@media(max-width:650px){.home-trust-row{grid-template-columns:1fr;gap:8px;margin-top:16px}.home-trust-row>div{padding:11px 13px}}
+
+/* Dashboard refinement — three clear next steps above the account overview */
+.workspace-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 0 20px}
+.workspace-intro>div{display:flex;align-items:center;gap:11px;min-width:0;padding:15px 16px;background:#fff;border:1px solid #e2e9f1;border-radius:13px;box-shadow:0 8px 22px #17395d07}
+.workspace-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#edf4fc;color:#2468a6;font:800 11px Manrope}
+.workspace-intro>div>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}
+.workspace-intro b{font:800 12px Manrope;color:#173b61}
+.workspace-intro small{font-size:10px;line-height:1.4;color:#718096}
+.workspace-intro a{margin-left:auto;white-space:nowrap;color:#2166a5;font-size:10px;font-weight:800}
+.workspace-intro a:hover{text-decoration:underline}
+@media(max-width:760px){.workspace-intro{grid-template-columns:1fr;gap:8px}.workspace-intro>div{padding:12px 14px}}
