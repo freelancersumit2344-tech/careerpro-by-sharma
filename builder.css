@@ -315,3 +315,32 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   }
   .preview-panel{position:static!important;top:auto!important}
 }
+
+
+/* Paid customer expanded live resume preview */
+.preview-head-actions{display:flex;align-items:center;gap:10px}
+.full-view-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid #1767b1;border-radius:8px;background:#1767b1;color:#fff;font:800 10px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.full-view-btn:hover:not(:disabled){background:#105493}
+.full-view-btn:disabled{background:#edf2f7;border-color:#dbe4ed;color:#8594a5;cursor:not-allowed}
+.resume-full-view{overflow:hidden!important}
+.resume-full-view .workspace{display:block!important}
+.resume-full-view .editor{display:none!important}
+.resume-full-view .preview-panel{
+  display:block!important;position:fixed!important;inset:0!important;z-index:1000!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;margin:0!important;padding:24px clamp(16px,4vw,56px) 40px!important;
+  border:0!important;border-radius:0!important;background:#f3f6fa!important;
+  box-shadow:none!important;
+}
+.resume-full-view .preview-head{max-width:1120px;margin:0 auto 16px;padding:0 0 14px}
+.resume-full-view .template-picker{max-width:1120px;margin:0 auto 18px}
+.resume-full-view .template-row{max-height:220px}
+.resume-full-view .paper{width:min(100%,900px)!important;max-width:900px!important;min-height:1000px;margin:0 auto 22px!important;padding:58px 64px!important;box-shadow:0 12px 42px #17395d20}
+.resume-full-view .locked-box,.resume-full-view .download-btn,.resume-full-view .secure-note{max-width:900px;margin-left:auto;margin-right:auto}
+@media(max-width:600px){
+ .preview-head-actions{gap:6px}.full-view-btn{font-size:9px;padding:8px}
+ .resume-full-view .preview-panel{padding:14px 10px 28px!important}
+ .resume-full-view .paper{padding:28px 22px!important;min-height:700px}
+ .resume-full-view .template-row{max-height:180px}
+}
+@media print{.resume-full-view .preview-panel{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;background:#fff!important;padding:0!important}.resume-full-view .template-picker,.resume-full-view .preview-head,.resume-full-view .locked-box,.resume-full-view .download-btn,.resume-full-view .secure-note{display:none!important}}
