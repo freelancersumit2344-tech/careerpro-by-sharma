@@ -400,10 +400,13 @@ async function checkATS() {
     if (!savedResume) throw new Error('We could not find this saved resume. Please select it again.');
 
     const resume = savedResume.resume_data || {};
-    const hasResumeContent = [resume.email, resume.phone, resume.location, resume.summary, resume.competencies, resume.certifications, resume.achievements, resume.timeline, resume.softSkills]
-      .some(value => String(value || '').trim().length > 0) ||
-      (Array.isArray(resume.experience) && resume.experience.some(item => Object.values(item || {}).some(value => String(value || '').trim().length > 0))) ||
-      (Array.isArray(resume.education) && resume.education.some(item => Object.values(item || {}).some(value => String(value || '').trim().length > 0)));
+    const hasWorkExperience = Array.isArray(resume.experience) && resume.experience.some(item =>
+      ['role', 'company', 'dates', 'details'].some(key => String(item?.[key] || '').trim().length >= 3));
+    const hasEducation = Array.isArray(resume.education) && resume.education.some(item =>
+      ['degree', 'school', 'year', 'eduDetails'].some(key => String(item?.[key] || '').trim().length >= 3));
+    const hasProfessionalSummary = String(resume.summary || '').trim().length >= 80;
+    const hasSubstantialSkills = String(resume.competencies || '').trim().split(/[;,|\\n]+/).filter(item => item.trim().length >= 2).length >= 5;
+    const hasResumeContent = hasWorkExperience || hasEducation || hasProfessionalSummary || hasSubstantialSkills;
 
     if (!hasResumeContent) {
       resultBox.innerHTML = '<h3>Complete your resume before running the ATS check</h3>' +
