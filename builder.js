@@ -15,7 +15,7 @@ let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
-const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo']);
+const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']);
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -237,7 +237,7 @@ function fill(data = {}) {
 
   const r = $('resume');
 
-  ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo']
+  ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']
     .forEach(n => r.classList.remove('template-' + n));
 
   r.classList.add('template-' + t);
@@ -1285,7 +1285,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const r = $('resume');
 
-      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo']
+      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']
         .forEach(n => r.classList.remove('template-' + n));
 
       r.classList.add('template-' + b.dataset.template);
@@ -1406,7 +1406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Honour a design selected from the template library.
   // Existing saved-resume data remains authoritative when an id is present.
   const requestedTemplate = new URLSearchParams(location.search).get('template');
-  const validTemplates = new Set(['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo']);
+  const validTemplates = new Set(['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']);
   if (!currentResumeId && validTemplates.has(requestedTemplate)) {
     const selectedButton = document.querySelector(`.template[data-template="${requestedTemplate}"]`);
     if (selectedButton && !selectedButton.disabled) selectedButton.click();
