@@ -83,7 +83,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
   $("recommendationList").innerHTML=items.map(x=>"<li>"+escapeHtml(x)+"</li>").join("");
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
- $("jdUpload").addEventListener("change",()=>{const f=$("jdUpload").files&&$("jdUpload").files[0];$("uploadStatus").textContent=f?("Selected: "+f.name+" · Ready to extract"):"Your file is read in this browser. You can review and edit the extracted text below.";});\n fields.forEach(id=>$(id).addEventListener("input",recommendations));
+ $("jdUpload").addEventListener("change",()=>{const f=$("jdUpload").files&&$("jdUpload").files[0];$("uploadStatus").textContent=f?("Selected: "+f.name+" · Ready to extract"):"Your file is read in this browser. You can review and edit the extracted text below.";});
+ fields.forEach(id=>$(id).addEventListener("input",recommendations));
  $("extractUpload").addEventListener("click",async()=>{
   const file=$("jdUpload").files&&$("jdUpload").files[0], status=$("uploadStatus");
   if(!file){status.textContent="Please choose a job description file first.";return;}
@@ -101,7 +102,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
     pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise, pages=[];
     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){const page=await pdf.getPage(pageNo),tc=await page.getTextContent();pages.push(tc.items.map(item=>item.str).join(" "));}
-    extracted=pages.join("\\n\\n");
+    extracted=pages.join("\n\n");
    }else throw new Error("Unsupported file type. Upload PDF, DOCX, DOC, TXT or RTF.");
    extracted=extracted.replace(/\\u0000/g,"").trim();
    if(!extracted)throw new Error("No selectable text was found. This may be a scanned PDF; please paste the JD text instead.");
