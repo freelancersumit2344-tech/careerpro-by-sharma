@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         plan_id: razorpayPlanId,
-        total_count: 1200,
+        total_count: 120,
         quantity: 1,
         customer_notify: true,
         notes: {
