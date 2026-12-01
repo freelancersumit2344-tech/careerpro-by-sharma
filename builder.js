@@ -1402,4 +1402,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await loadCareerEntitlements();
   await loadSavedResumes();
+
+  // Honour a design selected from the template library.
+  // Existing saved-resume data remains authoritative when an id is present.
+  const requestedTemplate = new URLSearchParams(location.search).get('template');
+  const validTemplates = new Set(['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo']);
+  if (!currentResumeId && validTemplates.has(requestedTemplate)) {
+    const selectedButton = document.querySelector(`.template[data-template="${requestedTemplate}"]`);
+    if (selectedButton && !selectedButton.disabled) selectedButton.click();
+    else if (selectedButton?.disabled) {
+      message('That design is included with a paid Resume Builder plan. You can start with ATS Classic or Fresher for free.', true);
+    }
+  }
 });

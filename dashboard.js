@@ -24,7 +24,7 @@ if (!session) {
     .then(() => loadSubscription())
     .catch(error => console.warn('Subscription refresh failed', error));
   const { data: orders, error: orderError } = await supabase
-    .from('orders').select('id,amount_inr,status,created_at').order('created_at', { ascending: false });
+    .from('orders').select('id,amount_inr,status,created_at').eq('user_id', session.user.id).order('created_at', { ascending: false });
   if (orderError) $('orders').textContent = 'No order history is available yet.';
   else if (orders?.length) {
     $('orders').innerHTML = orders.map(o => `<div class="item"><div><strong>Order ${safe(o.id.slice(0,8))}</strong><div class="muted">₹${Number(o.amount_inr).toLocaleString('en-IN')} · ${new Date(o.created_at).toLocaleDateString()}</div></div><span>${safe(o.status)}</span></div>`).join('');
@@ -79,7 +79,7 @@ async function loadSubscription() {
 
 async function loadResumes() {
   const { data: resumes, error } = await supabase.from('resumes')
-    .select('id,title,updated_at').order('updated_at', { ascending: false });
+    .select('id,title,updated_at').eq('user_id', session.user.id).order('updated_at', { ascending: false });
   if (error) {
     $('resumeList').textContent = error.message;
     return;
