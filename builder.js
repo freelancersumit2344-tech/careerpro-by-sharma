@@ -11,6 +11,7 @@ const supabase = createClient(
 const $ = id => document.getElementById(id);
 
 let photoData = '';
+let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
