@@ -572,6 +572,27 @@
 
 
 
+  <!-- BASIC ATS RESUME CHECKER -->
+  <section class="ai-analyzer" id="basic-ats-checker">
+    <div class="ai-analyzer-inner">
+      <div class="eyebrow">CAREERPRO BASIC ATS CHECKER</div>
+      <h2>Check your resume's <em>ATS readiness</em></h2>
+      <p class="ai-intro">Choose a resume saved to your account to receive a basic ATS score, section-wise feedback and keyword suggestions. Your Basic plan includes 2 checks per month.</p>
+      <div class="ai-card">
+        <div class="ai-field">
+          <label for="existingResume">Select a saved resume</label>
+          <select id="existingResume" style="display:block;width:100%;box-sizing:border-box;border:1px solid #d5dfeb;border-radius:9px;padding:13px;background:#fff;font:inherit">
+            <option value="">Loading saved resumes...</option>
+          </select>
+        </div>
+        <input id="atsUpload" type="file" accept=".pdf,.docx" hidden>
+        <button class="ai-submit" id="checkATS" type="button">Check ATS Score</button>
+        <div class="ai-result" id="atsResult" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <!-- END BASIC ATS RESUME CHECKER -->
+
   <!-- NEW CAREERPRO AI RESUME INTELLIGENCE -->
   <section class="ai-analyzer" id="ai-resume-analyzer">
 
@@ -687,7 +708,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=3"></script>
+<script type="module" src="builder.js?v=4"></script>
 
 </body>
 </html>
