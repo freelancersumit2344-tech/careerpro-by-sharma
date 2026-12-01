@@ -123,11 +123,11 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
    const ext=file.name.split(".").pop().toLowerCase();
    if(ext==="txt"||ext==="rtf"){extracted=await file.text();if(ext==="rtf")extracted=extracted.replace(/\\\\'[0-9a-f]{2}/gi," ").replace(/\\\\[a-z]+-?\\d* ?/gi," ").replace(/[{}]/g," ");}
    else if(ext==="docx"){
-    if(!window.mammoth)throw new Error("DOCX reader could not load. Check your internet connection or paste the JD text.");
+    await ensureDocxReader();
     const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});extracted=result.value||"";
    }else if(ext==="pdf"){
-    if(!window.pdfjsLib)throw new Error("PDF reader could not load. Check your internet connection or paste the JD text.");
-    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    await ensurePdfReader();
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise, pages=[];
     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){const page=await pdf.getPage(pageNo),tc=await page.getTextContent();pages.push(tc.items.map(item=>item.str).join(" "));}
     extracted=pages.join("\n\n");
