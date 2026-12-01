@@ -69,7 +69,7 @@ if (!session) {
   const hasProfilePhoto = Boolean(photoUrl);
   $('customer-profile').classList.toggle('has-profile-photo', hasProfilePhoto);
   $('heroTitle').innerHTML = hasProfilePhoto
-    ? 'Your next opportunity starts here, <span id="customerName">' + safe(customerName) + '</span>'
+    ? 'Welcome back, <span id="customerName">' + safe(customerName) + '</span>'
     : 'Welcome, <span id="customerName">' + safe(customerName) + '</span>';
   $('heroEyebrow').textContent = hasProfilePhoto ? 'YOUR CAREER JOURNEY, PERSONALISED' : 'YOUR PERSONAL CAREER SPACE';
   $('heroPromise').textContent = hasProfilePhoto
