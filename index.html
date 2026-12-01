@@ -61,8 +61,8 @@
           else if (/account|login|dashboard/.test(q)) target = 'auth.html';
           else if (/resume|cv|builder|create|download/.test(q)) target = 'resume-builder.html';
           else if (/linkedin|naukri|profile|optim/.test(q)) target = 'https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform';
+          if (!q && stage !== 'all') target = 'examples.html';
           const params = new URLSearchParams();
-          if (stage !== 'all') params.set('career_stage', stage);
           if (q) params.set('q', q);
           if (target.startsWith('http')) window.open(target, '_blank', 'noopener');
           else window.location.href = target + (params.toString() ? (target.includes('#') ? '&' : '?') + params.toString() : '');
