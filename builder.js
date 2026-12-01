@@ -13,6 +13,47 @@ const $ = id => document.getElementById(id);
 let photoData = '';
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
+let careerEntitlements = null;
+const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo']);
+
+async function loadCareerEntitlements() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) { careerEntitlements = null; return; }
+  const { data: sub, error } = await supabase.from('careerpro_subscriptions')
+    .select('plan_code,status').eq('user_id', session.user.id).eq('status', 'active')
+    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (error || !sub) careerEntitlements = null;
+  else {
+    const { data: plan } = await supabase.from('careerpro_plans')
+      .select('feature_limits').eq('plan_code', sub.plan_code).eq('is_active', true).maybeSingle();
+    careerEntitlements = plan?.feature_limits ? { planCode: sub.plan_code, ...plan.feature_limits } : null;
+  }
+  applyCareerEntitlements();
+}
+
+function applyCareerEntitlements() {
+  document.querySelectorAll('.template').forEach(button => {
+    const premium = premiumTemplateNames.has(button.dataset.template);
+    button.disabled = premium && !['career_plus','career_pro'].includes(careerEntitlements?.planCode);
+    button.title = button.disabled ? 'Available with Standard or Premium plan' : '';
+    button.style.opacity = button.disabled ? '.45' : '';
+  });
+  const download = $('download');
+  if (download) {
+    const allowed = !!careerEntitlements?.pdf_word_download;
+    download.disabled = !allowed;
+    download.textContent = allowed ? 'Download resume · Print / Save as PDF' : 'PDF / Word download · Standard plan';
+  }
+}
+
+async function consumeCareerFeature(featureCode) {
+  const { data, error } = await supabase.rpc('careerpro_consume_feature', { p_feature_code: featureCode });
+  if (error) throw new Error('Plan usage check is not available yet. Please try again later.');
+  const result = Array.isArray(data) ? data[0] : data;
+  if (!result?.allowed) throw new Error(result?.reason || 'This feature is not included in your plan.');
+  return result;
+}
+
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function escapeHTML(v) {
@@ -348,6 +389,8 @@ async function checkATS() {
     if (error) throw error;
     if (!session) throw new Error('Please sign in first.');
 
+    await consumeCareerFeature('ats_check');
+
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
         body: { resume_id: resumeId }
@@ -620,6 +663,8 @@ async function runAIAnalysis() {
     if (!session) {
       throw new Error('Please sign in to use CareerPro AI.');
     }
+
+    await consumeCareerFeature('advanced_ai');
 
     resultBox.textContent = 'Extracting resume text...';
 
@@ -903,6 +948,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   // TEMPLATES
   document.querySelectorAll('.template').forEach(b =>
     b.addEventListener('click', () => {
+      if (b.disabled) {
+        alert('This template is available with Standard and Premium plans.');
+        return;
+      }
       document.querySelectorAll('.template').forEach(x =>
         x.classList.remove('active')
       );
@@ -927,9 +976,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   );
 
   // BUTTONS
-  $('download')?.addEventListener('click', () =>
-    alert('Resume download is not enabled yet. Razorpay checkout and payment verification are separate from download entitlement. Please do not make a payment expecting an immediate download until this feature is activated.')
-  );
+  $('download')?.addEventListener('click', () => {
+    if (!careerEntitlements?.pdf_word_download) {
+      alert('PDF and Word downloads are available on Standard and Premium plans. Please upgrade from the pricing page.');
+      return;
+    }
+    window.print();
+  });
 
   $('saveResume')?.addEventListener('click', saveResume);
   $('checkATS')?.addEventListener('click', checkATS);
@@ -1020,5 +1073,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     message(`Signed in as ${session.user.email}. You can save this resume to your account.`);
   }
 
+  await loadCareerEntitlements();
   await loadSavedResumes();
 });
