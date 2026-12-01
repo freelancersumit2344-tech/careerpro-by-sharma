@@ -389,6 +389,30 @@ async function checkATS() {
     if (error) throw error;
     if (!session) throw new Error('Please sign in first.');
 
+    // Warn users when the saved resume contains only a name and designation.
+    const { data: savedResume, error: resumeReadError } = await supabase
+      .from('resumes')
+      .select('resume_data')
+      .eq('id', resumeId)
+      .eq('user_id', session.user.id)
+      .maybeSingle();
+    if (resumeReadError) throw resumeReadError;
+    if (!savedResume) throw new Error('We could not find this saved resume. Please select it again.');
+
+    const resume = savedResume.resume_data || {};
+    const hasResumeContent = [resume.email, resume.phone, resume.location, resume.summary, resume.competencies, resume.certifications, resume.achievements, resume.timeline, resume.softSkills]
+      .some(value => String(value || '').trim().length > 0) ||
+      (Array.isArray(resume.experience) && resume.experience.some(item => Object.values(item || {}).some(value => String(value || '').trim().length > 0))) ||
+      (Array.isArray(resume.education) && resume.education.some(item => Object.values(item || {}).some(value => String(value || '').trim().length > 0)));
+
+    if (!hasResumeContent) {
+      resultBox.innerHTML = '<h3>Complete your resume before running the ATS check</h3>' +
+        '<p>Your saved CV currently contains only basic details such as your name and designation. Add your contact information, professional summary, skills, work experience and education to receive a meaningful ATS assessment.</p>' +
+        '<p><strong>Your ATS score has not been used for this incomplete-resume warning.</strong></p>' +
+        '<p><a href="resume-builder.html?id=' + encodeURIComponent(resumeId) + '">Return to the resume builder and complete your CV</a></p>';
+      return;
+    }
+
     const { data, error: functionError } =
       await supabase.functions.invoke('ats-score-check', {
         body: { resume_id: resumeId }
