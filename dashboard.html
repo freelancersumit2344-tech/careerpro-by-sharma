@@ -194,6 +194,41 @@ body{background:#f3f6fa}
 .career-hero.has-profile-photo .visual-photo{box-shadow:0 16px 30px #26132245,0 0 0 5px color-mix(in srgb,var(--photo-light) 55%,white)}
 @media(max-width:1000px){.career-hero{grid-template-columns:42% 58%}.career-visual{min-height:360px}.visual-photo{left:7%;width:52%;height:57%}.visual-brand-sign{right:5%;width:105px}.career-content{padding:25px 22px}.visual-screen{height:130px}}
 @media(max-width:700px){.career-hero{grid-template-columns:1fr}.career-visual{min-height:310px}.visual-photo{left:12%;top:12%;width:40%;height:60%;max-width:190px}.visual-brand-sign{right:10%;top:8%}.visual-desk{left:19%;height:43%}.visual-screen{height:125px;max-height:none}.career-content{padding:24px 18px}.welcome-copy h1{font-size:29px}.hero-feature-row{justify-content:flex-start}.hero-feature-row i{margin:0 4px}}
+
+/* Wide horizontal CareerPro hero — preserve the existing dashboard structure */
+.dash{max-width:1740px;padding-left:clamp(18px,2.4vw,42px);padding-right:clamp(18px,2.4vw,42px)}
+.career-hero{grid-template-columns:minmax(420px,40%) minmax(0,1fr);min-height:470px;border-radius:22px}
+.career-visual{min-height:470px}
+.career-content{min-width:0;padding:clamp(26px,3vw,48px) clamp(28px,3.5vw,58px);gap:18px}
+.welcome-copy h1{font-size:clamp(32px,3.5vw,54px)}
+.welcome-copy h2{font-size:clamp(17px,1.7vw,25px)}
+.hero-promise{max-width:850px;font-size:clamp(12px,1vw,15px)}
+.hero-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-action{min-height:112px;align-items:flex-start;flex-wrap:wrap;padding:17px 15px;gap:10px}
+.hero-action-icon{flex-basis:40px;width:40px;height:40px}
+.hero-action>span:nth-child(2){flex:1 1 calc(100% - 52px)}
+.hero-action strong{font-size:clamp(10px,.9vw,13px);line-height:1.35}
+.hero-action small{font-size:10px;line-height:1.45}
+.hero-action>b{margin-left:auto;align-self:flex-end}
+.hero-feature-row{justify-content:space-between;gap:12px;font-size:10px}
+@media(max-width:1100px){
+ .career-hero{grid-template-columns:minmax(330px,40%) minmax(0,1fr);min-height:420px}
+ .career-visual{min-height:420px}
+ .career-content{padding:24px 22px;gap:13px}
+ .hero-actions{grid-template-columns:1fr}
+ .hero-action{min-height:0;align-items:center;padding:11px 12px}
+ .hero-action>span:nth-child(2){flex:1}
+}
+@media(max-width:700px){
+ .dash{padding-left:14px;padding-right:14px}
+ .career-hero{grid-template-columns:1fr;min-height:0}
+ .career-visual{min-height:310px}
+ .career-content{padding:24px 18px}
+ .hero-actions{grid-template-columns:1fr}
+ .hero-action{min-height:0}
+ .hero-feature-row{justify-content:flex-start}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -283,5 +318,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=20"></script>
+<script type="module" src="dashboard.js?v=21"></script>
 </body></html>
