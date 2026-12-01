@@ -597,6 +597,11 @@
             <option value="">Loading saved resumes...</option>
           </select>
         </div>
+        <div class="ai-field" style="margin-top:16px">
+          <label for="atsJobDescription">Target job description (optional)</label>
+          <textarea id="atsJobDescription" rows="5" placeholder="Paste the job description here to compare your resume with this specific vacancy..."></textarea>
+          <p class="ai-help">Leave blank for profession-specific keyword suggestions based on your resume.</p>
+        </div>
         <input id="atsUpload" type="file" accept=".pdf,.docx" hidden>
         <button class="ai-submit" id="checkATS" type="button">Check ATS Score</button>
         <div class="ai-result" id="atsResult" role="status" aria-live="polite"></div>
@@ -720,7 +725,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=13"></script>
+<script type="module" src="builder.js?v=14"></script>
 
 </body>
 </html>
