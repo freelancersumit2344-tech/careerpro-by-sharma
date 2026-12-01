@@ -25,15 +25,21 @@ if (!session) {
   const photoUrl = metadata.avatar_url || metadata.picture || metadata.photo_url ||
     identity.avatar_url || identity.picture || identity.photo_url || '';
   $('customerName').textContent = customerName;
+  $('headerCustomerName').textContent = customerName;
+  $('accountCustomerName').textContent = customerName;
+  $('accountCustomerEmail').textContent = session.user.email || 'Not provided';
   $('welcome').textContent = session.user.email || '';
   const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
   $('customerInitials').textContent = initials;
+  $('headerCustomerInitials').textContent = initials;
   if (photoUrl) {
-    const photo = $('customerPhoto');
-    photo.addEventListener('error', () => { photo.hidden = true; $('customerInitials').hidden = false; }, { once:true });
-    photo.src = photoUrl;
-    photo.hidden = false;
-    $('customerInitials').hidden = true;
+    [['customerPhoto','customerInitials'],['headerCustomerPhoto','headerCustomerInitials']].forEach(([photoId,initialsId]) => {
+      const photo = $(photoId);
+      photo.addEventListener('error', () => { photo.hidden = true; $(initialsId).hidden = false; }, { once:true });
+      photo.src = photoUrl;
+      photo.hidden = false;
+      $(initialsId).hidden = true;
+    });
   }
   await loadResumes();
   // Render the saved subscription immediately; remote sync must not block the dashboard.
@@ -117,6 +123,24 @@ async function loadResumes() {
       </div>
     </div>`).join('');
 }
+
+const customerMenuButton = $('customerMenuButton');
+const customerMenuPanel = $('customerMenuPanel');
+customerMenuButton?.addEventListener('click', () => {
+  const open = customerMenuButton.getAttribute('aria-expanded') === 'true';
+  customerMenuButton.setAttribute('aria-expanded', String(!open));
+  customerMenuPanel.hidden = open;
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('#customerMenu')) {
+    customerMenuPanel.hidden = true;
+    customerMenuButton?.setAttribute('aria-expanded','false');
+  }
+});
+customerMenuPanel?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  customerMenuPanel.hidden = true;
+  customerMenuButton?.setAttribute('aria-expanded','false');
+}));
 
 $('resumeList').addEventListener('click', async event => {
   const button = event.target.closest('.delete-resume');
