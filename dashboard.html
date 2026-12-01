@@ -20,9 +20,34 @@ body{margin:0;background:#f6f6f2;color:var(--ink);font-family:"DM Sans",sans-ser
 #message{min-height:18px;color:#17643a;font-size:12px;margin:8px 0}.status{color:#17643a}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.overview{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.dash{padding:22px 14px 45px}.nav{padding:0 14px}.overview{grid-template-columns:1fr}.stat{min-height:0;padding:15px}.welcome{padding:24px 20px}.panel{padding:17px}.item{align-items:flex-start;flex-direction:column}.item-actions{width:100%}.item-actions .btn{flex:1}.quick-links{grid-template-columns:1fr 1fr}.welcome-actions{width:100%}.welcome-actions .btn{flex:1}.nav-right{gap:10px}.back{font-size:11px}}
+
+/* CareerPro customer workspace — clean career-platform dashboard finish */
+:root{--blue:#2468ad;--line:#e3eaf2;--paper:#f4f7fb}
+body{background:#f3f6fa}
+.header{box-shadow:0 3px 15px #18385b08;border-bottom-color:#e5ebf2}
+.brand-icon{background:linear-gradient(145deg,#4b8bd0,#174d87);color:#fff;box-shadow:0 7px 16px #1b56b522}
+.nav-right{gap:24px}.back{color:#41617f}.back:hover{color:#1767b1}
+.dash{max-width:1240px;padding-top:30px}
+.welcome{background:linear-gradient(115deg,#123e69,#1767a9 68%,#1b75b9);border-radius:17px;box-shadow:0 14px 32px #164a7b18}
+.eyebrow{color:#d8eaff}
+.welcome:after{border-color:#ffffff22;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06}
+.btn{background:#1767b1;color:#fff;box-shadow:0 7px 16px #0e4f8b20}
+.btn:hover{box-shadow:0 10px 20px #0e4f8b30}
+.secondary{background:#fff;border:1px solid #d9e4ef;color:#214b73}
+.stat,.panel{border-color:#e2e9f1;box-shadow:0 8px 24px #17395d08}
+.stat .symbol{background:#edf4fc;color:#2468a6}
+.stat strong,.section-label h2,.panel h2{color:#173b61}
+.item{background:#fbfcfe;border-color:#e6edf4}
+.plan-status{background:#f2f7fc;border-color:#dce8f4}
+.plan-links a{border-color:#e1eaf3;color:#214b73;background:#fff}
+.plan-links a span{color:#2166a5}
+.quick-links a{background:#174f80}
+.quick-links a span{color:#cfe4fa}
+@media(max-width:600px){.nav-right{gap:12px}.back{font-size:10px}.dash{padding-top:20px}}
+
 </style></head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="index.html"><span class="brand-icon">CP</span><span>CareerPro<small>by Sharma</small></span></a><div class="nav-right"><a class="back" href="index.html">← Visit website</a></div></div></header>
+<header class="header"><div class="nav"><a class="brand" href="index.html"><span class="brand-icon">CP</span><span>CareerPro<small>by Sharma</small></span></a><div class="nav-right"><a class="back" href="resume-builder.html">Resume Studio</a><a class="back" href="pricing.html">Plans</a><a class="back" href="index.html">← Visit website</a></div></div></header>
 <main class="dash">
 <section class="welcome"><div class="welcome-copy"><div class="eyebrow">YOUR PERSONAL CAREER SPACE</div><h1>Welcome to your dashboard.</h1><p id="welcome">Loading your account…</p></div><div class="welcome-actions"><a class="btn" href="resume-builder.html">＋ Create a resume</a><button class="btn secondary" id="signout" type="button">Sign out</button></div></section>
 <section class="overview" aria-label="Account overview">
