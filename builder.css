@@ -148,3 +148,33 @@ input:focus,textarea:focus{border-color:#c49a42;box-shadow:0 0 0 3px #c49a421c}
 .ai-analyzer{background:#f8f6f0!important;border:1px solid #ebe2d0}
 .ai-card{border-color:#e7decd}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Resume Studio — modern career-platform workspace */
+:root{--cp-blue:#1767b1;--cp-blue-dark:#123e69;--cp-ink:#183653;--cp-line:#e1e9f2}
+body{background:#f3f6fa;color:var(--cp-ink)}
+.top{background:#fff;border-bottom:1px solid var(--cp-line);box-shadow:0 3px 15px #18385b08}
+.top .brand{color:#173b61}
+.top .top-right a{color:#315e87}
+.free-pill{background:#edf5fd;color:#1767a9;border:1px solid #d7e7f6}
+.intro{background:linear-gradient(120deg,#eaf3fc,#f7f9fc);border:1px solid #e1eaf3;border-radius:18px;padding:30px;margin:25px 0}
+.intro h1{color:#173b61}
+.intro h1 em{color:#276cae}
+.workspace{gap:20px}
+.editor,.preview-panel{background:#fff;border:1px solid #e1e9f2;border-radius:15px;box-shadow:0 10px 28px #18395b09}
+.editor h2,.preview-panel h2,.section-head h3{color:#173b61}
+input,textarea,select{border-color:#d9e4ef}
+input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3px #3982c21c}
+.small-btn{background:#edf4fc;color:#205f98;border:1px solid #dce8f5}
+.template.active{background:#edf5fd;border-color:#2875b7;color:#155b97}
+.locked-box{background:#f2f7fc;border-color:#d5e5f3}
+.lock{background:#e2effa;color:#155b97}
+.download-btn,#checkATS{background:#1767b1;color:#fff}
+.download-btn:hover,#checkATS:hover{background:#105493}
+.ats-checker,.ai-analyzer{background:#f0f5fa!important;border-color:#e0eaf3}
+.ats-checker h2,.ai-analyzer h2,.ai-card h3{color:#173b61}
+.ats-checker h2 em,.ai-analyzer h2 em{color:#276cae}
+.ats-checker-card,.ai-card{border-color:#e1e9f2;box-shadow:0 10px 28px #18395b09}
+.ai-consent{border-color:#a9c9e6}
+.ai-consent::before{background:#1767b1;color:#fff}
+.ai-consent label::after{border-color:#e3ebf3;color:#276cae}
+@media(max-width:600px){.intro{padding:22px 17px;margin:16px 0}.workspace{gap:14px}}
