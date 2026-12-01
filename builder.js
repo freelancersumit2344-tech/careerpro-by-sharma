@@ -924,7 +924,7 @@ async function runAIAnalysis() {
       throw new Error('Please sign in to use CareerPro AI.');
     }
 
-    await consumeCareerFeature('advanced_ai');
+    // AI entitlement and usage are enforced by the careerpro-ai-analysis Edge Function.
 
     resultBox.textContent = 'Extracting resume text...';
 
