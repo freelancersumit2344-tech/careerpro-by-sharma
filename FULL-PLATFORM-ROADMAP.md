@@ -39,3 +39,36 @@ Create a guided career platform inspired by the broad workflow of modern resume-
 - Confirm prices and renewal rules match across all pages.
 - Test on mobile and desktop browsers.
 - Test payment and entitlement changes only in Razorpay test mode / a non-production environment.
+
+## Phase 4 — Payment and entitlement audit (read-only, 1 December 2026)
+
+Status: **Audit complete; implementation blocked pending safe test environment and one product decision.** No production database, payment records, Razorpay settings, or deployed Edge Functions were changed.
+
+### Confirmed target rules
+- Resume Builder plans remain ₹79 / ₹299 / ₹499 per month, with manual customer-initiated renewal only. Do not create Razorpay recurring subscriptions or automatic charges.
+- Resume creation and preview are free.
+- ATS Checker is a separate entitlement: one free check per registered customer, then ₹299 for up to 10 checks per quarter.
+- ATS entitlements must not consume Resume Builder monthly feature quotas.
+- Existing accounts and historical payment records must be preserved.
+
+### Findings in deployed Supabase project
+- The deployed `create-subscription` function creates Razorpay subscriptions with `total_count: 120`; this is incompatible with manual renewal.
+- The deployed legacy CareerPro one-time payment function has hard-coded ₹199 / ₹499 amounts and records payments in `careerpro_payments`, while the current monthly plan table contains ₹79 / ₹299 / ₹499.
+- The deployed ATS checker calls `careerpro_consume_feature('ats_check')`, coupling ATS checks to monthly Resume Builder subscriptions.
+- ATS quarterly checkout supports ₹299 / ₹599 / ₹1,099 plans. The half-yearly and annual allocations currently allow 13 checks in some three-month periods, above the agreed cap of 10.
+- The ATS payment verifier confirms captured Razorpay payment and activates an ATS subscription, but its configured allocations reproduce the 13-check quarterly cap violation.
+- The resume-save database trigger currently requires an active Resume Builder subscription before a customer can save a resume. Product decision required: should free users be allowed to save drafts to their account, or only create/preview locally?
+- Security advisor findings include exposed execution grants on selected SECURITY DEFINER functions, an RLS-enabled webhook-events table with no policies, and disabled leaked-password protection. These require a least-privilege review and safe remediation plan before release.
+- Several deployed function sources were retrieved directly from Supabase because they are not tracked in the repository. They must be brought under source control before any function replacement.
+
+### Required implementation sequence
+1. Establish a separate staging Supabase project and Razorpay test credentials; do not test payments against production.
+2. Inventory and preserve existing customer, payment, subscription, and webhook history; reconcile legacy plan records without deleting records.
+3. Implement one-time Razorpay Orders for Resume Builder monthly access; server-side signature and captured-payment verification; idempotent payment records; manual renewal.
+4. Implement independent ATS free-claim and quarterly usage enforcement, with a hard maximum of 10 checks per quarter.
+5. Resolve free draft-saving behaviour and update the resume trigger only after the product decision.
+6. Review RLS, function grants, webhook idempotency/retry handling, password protection, and owner-scoped reads/writes.
+7. Run test-mode checkout, duplicate callback, wrong-user, wrong-amount, failed/cancelled payment, renewal, expiry, quota-boundary, and account-isolation tests.
+8. Publish only after all checks pass and the release diff is reviewed.
+
+No checkout or paid entitlement should be represented as production-ready until the above sequence is completed.
