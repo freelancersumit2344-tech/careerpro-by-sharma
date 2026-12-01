@@ -23,7 +23,7 @@ if (!session) {
   const photoUrl = metadata.avatar_url || metadata.picture || metadata.photo_url || '';
   $('customerName').textContent = customerName;
   $('welcome').textContent = session.user.email || '';
-  const initials = customerName.trim().split(/\\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
+  const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
   $('customerInitials').textContent = initials;
   if (photoUrl) {
     const photo = $('customerPhoto');
