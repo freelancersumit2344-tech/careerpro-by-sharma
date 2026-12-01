@@ -493,12 +493,25 @@ function parseResumeTextIntoBuilder(text) {
   const skills = extractSection(clean, ['skills','technical skills','core competencies','key skills','areas of expertise']);
   const experience = extractSection(clean, ['work experience','professional experience','employment history','work history','experience']);
   const education = extractSection(clean, ['education','educational qualifications','academic qualifications','qualifications']);
+  const educationEntries = [];
+  for (const line of education.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean)) {
+    const parts = line.split(/\\s{2,}|\\s*\\|\\s*/).map(x=>x.trim()).filter(Boolean);
+    if (parts.length >= 3 && /^(Postgraduate|Bachelor|Class 12th|Class 10th)/i.test(parts[0])) {
+      const degree = parts[0];
+      const year = parts.find(x=>/^(19|20)\\d{2}$/.test(x)) || '';
+      const result = parts.find(x=>/^\\d{1,2}%$/.test(x)) || '';
+      const school = parts.find(x=>/university|board|college|institute/i.test(x)) || '';
+      educationEntries.push({degree,school,year,eduDetails:[result,...parts.filter(x=>x!==degree&&x!==year&&x!==result&&x!==school)].filter(Boolean).join(' | ')});
+    }
+  }
   const certifications = extractSection(clean, ['certifications','certificates','licenses']);
   const achievements = extractSection(clean, ['achievements','awards','accomplishments']);
-  const locationMatch = clean.match(/(?:location|address)\s*[:|-]\s*([^\n]+)/i);
+  const softSkills = extractSection(clean, ['soft skills']);
+  const languagesSection = extractSection(clean, ['languages & additional information','languages and additional information','languages']);
+  const locationMatch = clean.match(/(?:preferred location|location|address)\\s*[:|-]\\s*([^\\n]+)/i);
   return { name, title, email, phone, location: locationMatch?.[1]?.trim() || '',
-    summary, competencies: skills, certifications, achievements,
-    experienceText: experience, educationText: education };
+    summary, competencies: skills, softSkills, certifications, achievements,
+    experienceText: experience, educationText: education, educationEntries, languagesSection };
 }
 
 async function importResumeIntoFields() {
@@ -529,11 +542,16 @@ async function importResumeIntoFields() {
     setIfPresent('competencies', parsed.competencies);
     setIfPresent('certifications', parsed.certifications);
     setIfPresent('achievements', parsed.achievements);
+    setIfPresent('softSkills', parsed.softSkills);
+    if (parsed.educationEntries?.length) {
+      $('educationList').innerHTML = '';
+      parsed.educationEntries.forEach(entry => addEntry('edu', entry));
+    }
     if (parsed.experienceText) {
       $('experienceList').innerHTML = '';
       addEntry('exp', { role: parsed.title, details: parsed.experienceText });
     }
-    if (parsed.educationText) {
+    if (parsed.educationText && !parsed.educationEntries?.length) {
       $('educationList').innerHTML = '';
       addEntry('edu', { eduDetails: parsed.educationText });
     }
@@ -685,9 +703,22 @@ async function extractPDF(file) {
     const page = await pdf.getPage(pageNumber);
     const content = await page.getTextContent();
 
-    const pageText = content.items
-      .map(item => (item.str || '') + (item.hasEOL ? '\n' : ' '))
-      .join('');
+    const positioned = content.items.filter(item => item.str && item.str.trim()).map(item => ({text:item.str.trim(),x:item.transform?.[4]||0,y:item.transform?.[5]||0})).sort((a,b)=>Math.abs(b.y-a.y)>2.5?b.y-a.y:a.x-b.x);
+    const rows = [];
+    for (const item of positioned) {
+      let row = rows.find(r => Math.abs(r.y-item.y)<=2.5);
+      if (!row) { row={y:item.y,items:[]}; rows.push(row); }
+      row.items.push(item);
+    }
+    const pageText = rows.sort((a,b)=>b.y-a.y).map(row=>{
+      row.items.sort((a,b)=>a.x-b.x);
+      let previousX=null;
+      return row.items.map(item=>{
+        const gap=previousX===null?'':(item.x-previousX>95?' | ':item.x-previousX>24?'   ':' ');
+        previousX=item.x;
+        return gap+item.text;
+      }).join('').trim();
+    }).join('\\n');
 
     fullText += '\n' + pageText;
   }
