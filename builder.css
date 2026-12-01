@@ -302,3 +302,16 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 @media(max-width:900px){
   .editor,.preview-panel{height:auto;max-height:none;overflow:visible}
 }
+
+
+/* Natural page scrolling: keep editor and preview aligned instead of separate inner scroll areas */
+@media(min-width:901px){
+  .workspace{align-items:start}
+  .editor,.preview-panel{
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    overscroll-behavior:auto!important;
+  }
+  .preview-panel{position:static!important;top:auto!important}
+}
