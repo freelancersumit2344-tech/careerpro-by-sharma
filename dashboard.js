@@ -16,7 +16,22 @@ const { data: { session } } = await supabase.auth.getSession();
 if (!session) {
   location.href = 'auth.html?next=' + encodeURIComponent('dashboard.html');
 } else {
-  $('welcome').textContent = `Signed in as ${session.user.email}`;
+  const metadata = session.user.user_metadata || {};
+  const customerName = metadata.full_name || metadata.name || metadata.display_name ||
+    [metadata.first_name, metadata.last_name].filter(Boolean).join(' ') ||
+    (session.user.email || 'Customer').split('@')[0];
+  const photoUrl = metadata.avatar_url || metadata.picture || metadata.photo_url || '';
+  $('customerName').textContent = customerName;
+  $('welcome').textContent = session.user.email || '';
+  const initials = customerName.trim().split(/\\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
+  $('customerInitials').textContent = initials;
+  if (photoUrl) {
+    const photo = $('customerPhoto');
+    photo.addEventListener('error', () => { photo.hidden = true; $('customerInitials').hidden = false; }, { once:true });
+    photo.src = photoUrl;
+    photo.hidden = false;
+    $('customerInitials').hidden = true;
+  }
   await loadResumes();
   // Render the saved subscription immediately; remote sync must not block the dashboard.
   await loadSubscription();
