@@ -573,6 +573,7 @@ function parseResumeTextIntoBuilder(text) {
     certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
     experienceEntries,
+    timeline: experienceEntries.map(item => [item.dates, item.role, item.company].filter(Boolean).join(' | ')).join('\n'),
     educationEntries: uniqueEducation
   };
 }
@@ -606,6 +607,7 @@ async function importResumeIntoFields() {
     setIfPresent('certifications', parsed.certifications);
     setIfPresent('achievements', parsed.achievements);
     setIfPresent('softSkills', parsed.softSkills);
+    setIfPresent('timeline', parsed.timeline);
 
     if (parsed.educationEntries?.length) {
       $('educationList').innerHTML = '';
