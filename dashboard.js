@@ -5,6 +5,45 @@ const supabase = createClient(
 );
 const $ = id => document.getElementById(id);
 
+function applyPhotoTheme(img, hero) {
+  try {
+    if (!img || !hero || !img.complete || !img.naturalWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 24; canvas.height = 24;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0, 24, 24);
+    const pixels = ctx.getImageData(0, 0, 24, 24).data;
+    let r=0,g=0,b=0,n=0;
+    for(let i=0;i<pixels.length;i+=4){
+      const alpha=pixels[i+3]/255;
+      if(alpha<0.5) continue;
+      const brightness=(pixels[i]+pixels[i+1]+pixels[i+2])/3;
+      if(brightness>245 || brightness<18) continue;
+      r+=pixels[i];g+=pixels[i+1];b+=pixels[i+2];n++;
+    }
+    if(!n) return;
+    r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
+    // Slightly enrich muted photographs, then create dark and light companion tones.
+    const max=Math.max(r,g,b), min=Math.min(r,g,b);
+    if(max-min<24){r=Math.min(255,r+24);g=Math.max(0,g-4);b=Math.max(0,b-16);}
+    const mix=(a,c,t)=>Math.round(a*(1-t)+c*t);
+    const hex=(rr,gg,bb)=>'#'+[rr,gg,bb].map(v=>v.toString(16).padStart(2,'0')).join('');
+    const deep=hex(mix(r,12,.78),mix(g,28,.78),mix(b,48,.78));
+    const primary=hex(mix(r,20,.45),mix(g,45,.45),mix(b,72,.45));
+    const accent=hex(mix(r,255,.12),mix(g,255,.12),mix(b,255,.12));
+    const light=hex(mix(r,255,.78),mix(g,255,.78),mix(b,255,.78));
+    hero.style.setProperty('--photo-deep',deep);
+    hero.style.setProperty('--photo-primary',primary);
+    hero.style.setProperty('--photo-accent',accent);
+    hero.style.setProperty('--photo-light',light);
+    hero.classList.add('photo-theme-ready');
+  } catch (error) {
+    // If browser image-security rules block pixel sampling, keep the accessible CareerPro blue theme.
+  }
+}
+
+
 const planNames = {
   career_basic: 'CareerPro Basic',
   career_plus: 'CareerPro Standard',
@@ -43,9 +82,13 @@ if (!session) {
     [['customerPhoto','customerInitials'],['headerCustomerPhoto','headerCustomerInitials']].forEach(([photoId,initialsId]) => {
       const photo = $(photoId);
       photo.addEventListener('error', () => { photo.hidden = true; $(initialsId).hidden = false; }, { once:true });
+      if (photoId === 'customerPhoto') {
+        photo.addEventListener('load', () => applyPhotoTheme(photo, $('customer-profile')), { once:true });
+      }
       photo.src = photoUrl;
       photo.hidden = false;
       $(initialsId).hidden = true;
+      if (photoId === 'customerPhoto' && photo.complete && photo.naturalWidth) applyPhotoTheme(photo, $('customer-profile'));
     });
   }
   await loadResumes();
