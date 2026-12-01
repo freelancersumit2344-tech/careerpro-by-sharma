@@ -496,22 +496,27 @@
         <span class="preview-status">● Live</span>
       </div>
 
-      <div class="template-row">
-        <span>Choose a template</span>
-        <button class="template active" data-template="classic">ATS Classic</button>
-        <button class="template" data-template="modern">Modern</button>
-        <button class="template" data-template="photo">Professional Photo</button>
-        <button class="template" data-template="sidebar">Modern Sidebar</button>
-        <button class="template" data-template="executive">Executive</button>
-        <button class="template" data-template="fresher">Fresher</button>
-        <button class="template" data-template="executive-photo">Executive Professional Photo</button>
-        <button class="template" data-template="minimal">Minimal Clean</button>
-        <button class="template" data-template="compact">Compact ATS</button>
-        <button class="template" data-template="tech">Technology</button>
-        <button class="template" data-template="creative">Creative Accent</button>
-        <button class="template" data-template="elegant">Elegant Serif</button>
-        <button class="template" data-template="graduate">Graduate Plus</button>
-        <button class="template" data-template="bold">Bold Professional</button>
+      <div class="template-picker">
+        <div class="template-picker-head">
+          <div><span class="step-label">14 ORIGINAL DESIGNS</span><h3>Choose your resume style</h3><p>Select a design to update your live preview instantly.</p></div>
+          <span class="template-count">14 templates</span>
+        </div>
+        <div class="template-row" role="group" aria-label="Choose a resume template">
+          <button class="template active" data-template="classic" aria-pressed="true"><span class="template-art art-classic"><i></i><b></b><em></em><em></em></span><strong>ATS Classic</strong><small>Clean &amp; traditional</small></button>
+          <button class="template" data-template="modern" aria-pressed="false"><span class="template-art art-modern"><i></i><b></b><em></em><em></em></span><strong>Modern</strong><small>Contemporary</small></button>
+          <button class="template" data-template="photo" aria-pressed="false"><span class="template-art art-photo"><i></i><b></b><em></em><em></em></span><strong>Professional Photo</strong><small>Photo-led profile</small></button>
+          <button class="template" data-template="sidebar" aria-pressed="false"><span class="template-art art-sidebar"><i></i><b></b><em></em><em></em></span><strong>Modern Sidebar</strong><small>Split layout</small></button>
+          <button class="template" data-template="executive" aria-pressed="false"><span class="template-art art-executive"><i></i><b></b><em></em><em></em></span><strong>Executive</strong><small>Leadership profile</small></button>
+          <button class="template" data-template="fresher" aria-pressed="false"><span class="template-art art-fresher"><i></i><b></b><em></em><em></em></span><strong>Fresher</strong><small>Early career</small></button>
+          <button class="template" data-template="executive-photo" aria-pressed="false"><span class="template-art art-execphoto"><i></i><b></b><em></em><em></em></span><strong>Executive Photo</strong><small>Premium profile</small></button>
+          <button class="template" data-template="minimal" aria-pressed="false"><span class="template-art art-minimal"><i></i><b></b><em></em><em></em></span><strong>Minimal Clean</strong><small>Simple &amp; airy</small></button>
+          <button class="template" data-template="compact" aria-pressed="false"><span class="template-art art-compact"><i></i><b></b><em></em><em></em></span><strong>Compact ATS</strong><small>Space efficient</small></button>
+          <button class="template" data-template="tech" aria-pressed="false"><span class="template-art art-tech"><i></i><b></b><em></em><em></em></span><strong>Technology</strong><small>Technical roles</small></button>
+          <button class="template" data-template="creative" aria-pressed="false"><span class="template-art art-creative"><i></i><b></b><em></em><em></em></span><strong>Creative Accent</strong><small>Distinctive style</small></button>
+          <button class="template" data-template="elegant" aria-pressed="false"><span class="template-art art-elegant"><i></i><b></b><em></em><em></em></span><strong>Elegant Serif</strong><small>Classic typography</small></button>
+          <button class="template" data-template="graduate" aria-pressed="false"><span class="template-art art-graduate"><i></i><b></b><em></em><em></em></span><strong>Graduate Plus</strong><small>Graduate profile</small></button>
+          <button class="template" data-template="bold" aria-pressed="false"><span class="template-art art-bold"><i></i><b></b><em></em><em></em></span><strong>Bold Professional</strong><small>Strong presence</small></button>
+        </div>
       </div>
 
       <article class="paper template-classic" id="resume">
@@ -732,7 +737,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=22"></script>
+<script type="module" src="builder.js?v=23"></script>
 
 </body>
 </html>
