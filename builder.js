@@ -661,10 +661,20 @@ async function chooseBestImageBlob(blobs) {
   for (const blob of blobs) {
     try {
       const bitmap = await createImageBitmap(blob);
-      const ratio = bitmap.width / Math.max(bitmap.height, 1);
-      const area = bitmap.width * bitmap.height;
-      const score = area * (ratio > 0.55 && ratio < 1.8 ? 1.4 : 1);
-      if (score > bestScore && area >= 2500) {
+      const width = bitmap.width;
+      const height = bitmap.height;
+      const ratio = width / Math.max(height, 1);
+      const area = width * height;
+
+      // Exclude full-page artwork/backgrounds and decorative strips.
+      // Profile portraits are usually compact, near-square or modestly landscape.
+      const compactImage = Math.max(width, height) <= 800 && area >= 5000 && area <= 450000;
+      const portraitLike = ratio >= 0.65 && ratio <= 1.65;
+      const score = compactImage && portraitLike
+        ? area * (1.5 - Math.abs(1 - ratio) * 0.35)
+        : 0;
+
+      if (score > bestScore) {
         best = blob;
         bestScore = score;
       }
@@ -673,7 +683,6 @@ async function chooseBestImageBlob(blobs) {
   }
   return best;
 }
-
 async function extractDOCXPhoto(file) {
   const JSZip = (await import('https://esm.sh/jszip@3.10.1')).default;
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
