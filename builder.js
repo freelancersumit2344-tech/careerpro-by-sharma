@@ -464,68 +464,101 @@ async function checkATS() {
 }
 
 
+function normalizeResumeHeading(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 function extractSection(text, headings) {
   const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  const normalize = value => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
-  const headingSet = new Set(headings.map(normalize));
-  const start = lines.findIndex(line => headingSet.has(normalize(line)));
-  if (start < 0) return '';
+  const wanted = new Set(headings.map(normalizeResumeHeading));
   const stop = new Set([
-    'professional summary','summary','profile','profile summary','career objective','objective',
-    'skills','technical skills','core competencies','key skills','areas of expertise',
+    'professional summary','summary','profile summary','career objective','objective',
+    'core competencies','skills','technical skills','key skills','areas of expertise',
     'work experience','professional experience','employment history','work history','experience',
     'education','educational qualifications','academic qualifications','qualifications',
     'certifications','certificates','licenses','achievements','awards','accomplishments',
-    'projects','personal details','contact','languages','interests','references'
+    'projects','personal details','contact','languages','interests','references',
+    'career timeline','soft skills'
   ]);
+  const start = lines.findIndex(line => wanted.has(normalizeResumeHeading(line)));
+  if (start < 0) return '';
   const out = [];
   for (let i = start + 1; i < lines.length; i++) {
-    if (stop.has(normalize(lines[i]))) break;
+    if (stop.has(normalizeResumeHeading(lines[i]))) break;
     out.push(lines[i]);
   }
   return out.join('\n').trim();
 }
 
 function parseResumeTextIntoBuilder(text) {
-  const clean = text.replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  const clean = String(text || '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
   const lines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   const email = clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || '';
-  const phone = clean.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0]?.trim() || '';
-  const name = lines.find(line => /^[A-Z][A-Z .'-]{3,50}$/.test(line) && !/^(PROFILE SUMMARY|CORE COMPETENCIES|EDUCATION|TEACHING EXPERIENCE|SOFT SKILLS|DECLARATION)$/i.test(line)) || '';
-  const title = lines.find(line => /HINDI TEACHER|LANGUAGE\s*&\s*LITERATURE/i.test(line)) || '';
+  const phone = clean.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0]?.replace(/\s+/g, ' ').trim() || '';
+
+  // Name is normally one of the first non-heading lines, but DOCX extraction can split it.
+  const topLines = lines.slice(0, 12);
+  const nameLine = topLines.find(line =>
+    /^[A-Z][A-Z .'-]{4,55}$/.test(line) &&
+    !/^(PROFILE|PROFILE SUMMARY|CORE COMPETENCIES|EDUCATION|WORK EXPERIENCE|CAREER TIMELINE|CERTIFICATIONS|SOFT SKILLS)$/i.test(line)
+  );
+  const name = nameLine || (clean.match(/\b([A-Z][A-Z]+\s+[A-Z][A-Z]+(?:\s+[A-Z][A-Z]+)?)\b/) || [])[1] || '';
+
   const summary = extractSection(clean, ['profile summary','professional summary','summary']);
-  const skills = extractSection(clean, ['core competencies','skills','technical skills','key skills']);
-  const experience = extractSection(clean, ['teaching experience','work experience','professional experience','employment history','experience']);
-  const education = extractSection(clean, ['education','educational qualifications','academic qualifications']);
+  const competencyBlock = extractSection(clean, ['core competencies']);
+  const skillsBlock = extractSection(clean, ['skills','technical skills','key skills']);
+  const skills = competencyBlock || skillsBlock;
+  const certifications = extractSection(clean, ['certifications','certificates','licenses']);
+  const achievements = extractSection(clean, ['executive contributions & operational milestones across the career','achievements','accomplishments']);
+  const experienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history']);
+  const educationBlock = extractSection(clean, ['education','educational qualifications','academic qualifications']);
   const softSkills = extractSection(clean, ['soft skills']);
-  const languagesSection = extractSection(clean, ['languages & additional information','languages and additional information','languages']);
-  const educationEntries = [];
-  for (const line of education.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
-    if (/^qualification\b|^institution\b|^result\b/i.test(line)) continue;
-    const cells = line.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
-    if (cells.length < 2) continue;
-    const degree = cells[0];
-    if (!/^(Postgraduate|Bachelor|Class 12th|Class 10th)/i.test(degree)) continue;
-    const year = cells.find(x => /^(19|20)\d{2}$/.test(x)) || '';
-    const result = cells.find(x => /^\d{1,2}%$/.test(x)) || '';
-    const school = cells.find(x => /university|board|college|institute/i.test(x)) || cells[1] || '';
-    educationEntries.push({ degree, school, year, eduDetails: result });
+
+  // Identify role headings that contain an employer and a date range.
+  const datePattern = /(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|\d{4})\s*[,/-]?\s*\d{0,4}\s*(?:–|-|to)\s*(?:Present|Current|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|\d{4}))?/i;
+  const expLines = experienceBlock.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const roleIndexes = [];
+  expLines.forEach((line, i) => {
+    if (datePattern.test(line) && (line.includes('|') || /\b(Manager|Executive|Associate|Analyst|Officer|Specialist|Recruiter|Developer|Engineer|Consultant)\b/i.test(line))) roleIndexes.push(i);
+  });
+  const experienceEntries = [];
+  for (let n = 0; n < roleIndexes.length; n++) {
+    const from = roleIndexes[n];
+    const to = roleIndexes[n + 1] ?? expLines.length;
+    const block = expLines.slice(from, to);
+    const heading = block.shift() || '';
+    const parts = heading.split('|').map(x => x.trim()).filter(Boolean);
+    const role = parts[0] || heading;
+    const company = parts[1] || '';
+    const dates = heading.match(/(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\s*(?:–|-|to)\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}|Present|Current)/i)?.[0]
+      || heading.match(/\b\d{4}\s*(?:–|-|to)\s*(?:\d{4}|Present|Current)\b/i)?.[0] || '';
+    const details = block.filter(line => !/^(HR Operations|Reporting Structure|Workforce Management|Talent Acquisition)/i.test(line)).join('\n');
+    experienceEntries.push({ role, company, dates, details });
   }
+
+  const educationEntries = [];
+  for (const line of educationBlock.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    const cells = line.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+    if (cells.length >= 2 && /\b(19|20)\d{2}\b/.test(line)) {
+      const year = line.match(/\b(?:19|20)\d{2}\b/)?.[0] || '';
+      const degree = cells[0];
+      const school = cells.find(x => /university|board|college|institute/i.test(x)) || cells[1] || '';
+      educationEntries.push({ degree, school, year, eduDetails: '' });
+    }
+  }
+
   const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
-  const expLines = experience.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  const experienceDetails = expLines.filter(x => !/^teaching experience$/i.test(x)).join('\n');
+  const title = lines.find(line => /\b(Senior HR Manager|HR Manager|HR Business Partner|HRBP|Recruitment Manager)\b/i.test(line)) || '';
   return {
     name, title, email, phone,
-    location: locationMatch?.[1]?.trim() || 'Gurugram, Haryana',
+    location: locationMatch?.[1]?.trim() || '',
     summary: summary.replace(/\s+/g, ' ').trim(),
     competencies: skills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     softSkills: softSkills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    certifications: '',
-    achievements: '',
-    experienceText: experienceDetails,
-    educationText: education,
-    educationEntries,
-    languagesSection
+    certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
+    achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
+    experienceEntries,
+    educationEntries
   };
 }
 
@@ -558,19 +591,16 @@ async function importResumeIntoFields() {
     setIfPresent('certifications', parsed.certifications);
     setIfPresent('achievements', parsed.achievements);
     setIfPresent('softSkills', parsed.softSkills);
+
     if (parsed.educationEntries?.length) {
       $('educationList').innerHTML = '';
       parsed.educationEntries.forEach(entry => addEntry('edu', entry));
     }
-    if (parsed.experienceText) {
+    if (parsed.experienceEntries?.length) {
       $('experienceList').innerHTML = '';
-      addEntry('exp', { role: parsed.title, details: parsed.experienceText });
+      parsed.experienceEntries.forEach(entry => addEntry('exp', entry));
     }
-    if (parsed.educationText && !parsed.educationEntries?.length) {
-      $('educationList').innerHTML = '';
-      addEntry('edu', { eduDetails: parsed.educationText });
-    }
-    const filled = [parsed.name, parsed.title, parsed.email, parsed.phone, parsed.summary, parsed.competencies, parsed.experienceText, parsed.educationText].filter(Boolean).length;
+    const filled = [parsed.name, parsed.title, parsed.email, parsed.phone, parsed.location, parsed.summary, parsed.competencies, parsed.certifications, parsed.achievements, parsed.softSkills].filter(Boolean).length + (parsed.experienceEntries?.length || 0) + (parsed.educationEntries?.length || 0);
     if (extracted.photo) status.dataset.photoExtracted = 'true';
     if (filled < 2) {
       status.textContent = 'The file opened, but CareerPro could not identify the resume sections. This may be a scanned PDF or a complex layout. Try a text-based DOCX or a simpler PDF. No existing fields were cleared.';
