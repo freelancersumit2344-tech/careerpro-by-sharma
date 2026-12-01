@@ -27,6 +27,15 @@ if (!session) {
   $('customerName').textContent = customerName;
   $('headerCustomerName').textContent = customerName;
   $('welcome').textContent = session.user.email || '';
+  const hasProfilePhoto = Boolean(photoUrl);
+  $('customer-profile').classList.toggle('has-profile-photo', hasProfilePhoto);
+  $('heroTitle').innerHTML = hasProfilePhoto
+    ? 'Your next opportunity starts here, <span id="customerName">' + safe(customerName) + '</span>'
+    : 'Welcome, <span id="customerName">' + safe(customerName) + '</span>';
+  $('heroEyebrow').textContent = hasProfilePhoto ? 'YOUR CAREER JOURNEY, PERSONALISED' : 'YOUR PERSONAL CAREER SPACE';
+  $('heroPromise').textContent = hasProfilePhoto
+    ? 'Your profile is ready. Build a standout resume or practise for your next interview with CareerPro AI.'
+    : 'Build a stronger profile. Add your photo and get ready for your next opportunity.';
   const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
   $('customerInitials').textContent = initials;
   $('headerCustomerInitials').textContent = initials;
