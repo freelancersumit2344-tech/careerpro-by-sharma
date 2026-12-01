@@ -287,3 +287,18 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .import-action:focus-visible{outline:3px solid #1767b144;outline-offset:3px}
 .import-status{margin:12px 0 0;padding-top:10px;border-top:1px solid #e6eef5;color:#74859a;font-size:9px;line-height:1.55}
 @media(max-width:560px){.resume-import-card{padding:15px;margin:16px 0 20px}.import-card-top{gap:10px}.import-icon{width:37px;height:37px;flex-basis:37px}.import-heading{padding-right:0}.import-heading h3{font-size:14px}.import-badge{position:static;margin-left:auto;flex:none}.import-card-bottom{align-items:stretch;flex-direction:column}.import-action{justify-content:center}.import-upload-area{padding:8px}.choose-file-text{padding:7px 8px}}
+
+
+/* Side-by-side builder workspace: keep the editor and live preview visible together */
+@media(min-width:901px){
+  .workspace{grid-template-columns:minmax(350px,.92fr) minmax(430px,1.08fr);align-items:start;gap:18px}
+  .editor{height:calc(100vh - 104px);max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9cde0 #f2f6fa}
+  .preview-panel{position:sticky;top:84px;height:calc(100vh - 104px);max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9cde0 #f2f6fa}
+  .editor::-webkit-scrollbar,.preview-panel::-webkit-scrollbar{width:7px}
+  .editor::-webkit-scrollbar-thumb,.preview-panel::-webkit-scrollbar-thumb{background:#c4d5e5;border-radius:10px}
+  .editor::-webkit-scrollbar-track,.preview-panel::-webkit-scrollbar-track{background:#f3f7fb}
+  .preview-panel .paper{width:100%;max-width:560px}
+}
+@media(max-width:900px){
+  .editor,.preview-panel{height:auto;max-height:none;overflow:visible}
+}
