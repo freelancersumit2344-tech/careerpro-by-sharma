@@ -104,6 +104,32 @@ body{background:#f3f6fa}
 .account-details-grid strong{display:block;color:#254765;font-size:11px;overflow-wrap:anywhere}
 @media(max-width:720px){.nav{gap:8px}.nav-right{gap:8px}.nav-right>.back{display:none}.header-customer-name{max-width:100px}.account-details-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.brand{font-size:16px}.brand-icon{width:34px;height:34px}.customer-menu-trigger{gap:5px;padding-right:7px}.header-customer-name{max-width:76px}}
+
+/* Premium personalised career hero */
+.career-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,390px);align-items:center;gap:30px;min-height:220px;padding:28px 34px;background:linear-gradient(115deg,#123b64 0%,#15588e 58%,#247cba 100%);border:1px solid #ffffff1c;border-radius:20px;box-shadow:0 18px 40px #123e6924}
+.career-hero:after{width:370px;height:370px;right:23%;top:-250px;border-color:#ffffff20;box-shadow:0 0 0 38px #ffffff08,0 0 0 76px #ffffff05}
+.hero-main{display:flex;align-items:center;gap:22px;min-width:0;position:relative;z-index:1}
+.customer-avatar{width:94px;height:94px;flex:0 0 94px;border-radius:50%;border:4px solid #ffffffd9;background:#e5f0fa;color:#1a5b91;box-shadow:0 8px 24px #082e5233;font-size:25px}
+.customer-avatar img{object-fit:cover}
+.welcome-copy h1{font-size:clamp(27px,3.2vw,38px);line-height:1.14;letter-spacing:-1.2px;margin:9px 0}
+.welcome-copy p{font-size:12px;color:#e0effb}
+.hero-promise{margin-top:11px;color:#c5e0f7;font-size:11px;line-height:1.5}
+.hero-actions{display:grid;gap:9px;position:relative;z-index:1}
+.hero-action{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 13px;border:1px solid #ffffff38;border-radius:12px;background:#ffffff12;color:#fff;transition:transform .18s,background .18s,border-color .18s}
+.hero-action:hover{transform:translateY(-2px);background:#ffffff20;border-color:#ffffff70}
+.hero-action.primary{background:#fff;color:#174c79;border-color:#fff}
+.hero-action.ai{background:#0c3156a8;border-color:#75b6e5}
+.hero-action-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#eaf3fb;color:#1767a9;font-size:17px}
+.hero-action.ai .hero-action-icon{background:#d5edff;color:#12588f}
+.hero-action>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}
+.hero-action strong{font:800 11px Manrope,sans-serif}
+.hero-action small{font-size:9px;opacity:.8}
+.hero-action>b{margin-left:auto;font-size:15px}
+.hero-profile-link{justify-self:end;color:#d9ecfb;font-size:9px;font-weight:700;padding:3px 4px}
+.hero-profile-link span{margin-left:5px}
+.career-hero.has-profile-photo .hero-promise{color:#e4f3ff}
+@media(max-width:850px){.career-hero{grid-template-columns:1fr;gap:18px}.hero-actions{grid-template-columns:1fr 1fr}.hero-profile-link{grid-column:1/-1;justify-self:start}}
+@media(max-width:600px){.career-hero{padding:22px 18px;gap:18px}.hero-main{gap:13px;align-items:flex-start}.customer-avatar{width:66px;height:66px;flex-basis:66px;font-size:18px}.welcome-copy h1{font-size:24px}.hero-actions{grid-template-columns:1fr}.hero-profile-link{grid-column:auto}}
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -126,16 +152,21 @@ body{background:#f3f6fa}
   </div>
 </div></header>
 <main class="dash">
-<section class="welcome" id="customer-profile">
-  <div class="welcome-profile">
+<section class="welcome career-hero" id="customer-profile">
+  <div class="hero-main">
     <div class="customer-avatar" id="customerAvatar" aria-label="Customer profile photo"><span id="customerInitials">CP</span><img id="customerPhoto" alt="Your profile photo" hidden></div>
     <div class="welcome-copy">
-      <div class="eyebrow">YOUR PERSONAL CAREER SPACE</div>
-      <h1>Welcome, <span id="customerName">Customer</span></h1>
+      <div class="eyebrow" id="heroEyebrow">YOUR PERSONAL CAREER SPACE</div>
+      <h1 id="heroTitle">Welcome, <span id="customerName">Customer</span></h1>
       <p id="welcome">Loading your account…</p>
+      <div class="hero-promise" id="heroPromise">Build a stronger profile. Get ready for your next opportunity.</div>
     </div>
   </div>
-  <div class="welcome-actions"><a class="btn" href="resume-builder.html">＋ Create a resume</a><button class="btn secondary" id="signout" type="button">Sign out</button></div>
+  <div class="hero-actions">
+    <a class="hero-action primary" href="resume-builder.html"><span class="hero-action-icon">▤</span><span><strong>Build my resume</strong><small>Resume Studio</small></span><b>↗</b></a>
+    <a class="hero-action ai" href="interview-prep.html"><span class="hero-action-icon">✦</span><span><strong>Practice with CareerPro AI</strong><small>Personalised interview preparation</small></span><b>↗</b></a>
+    <a class="hero-profile-link" href="account.html">Edit my profile <span>→</span></a>
+  </div>
 </section>
 
 <section class="workspace-intro" aria-label="Workspace shortcuts">
@@ -162,5 +193,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=13"></script>
+<script type="module" src="dashboard.js?v=14"></script>
 </body></html>
