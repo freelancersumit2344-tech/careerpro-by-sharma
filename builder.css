@@ -125,3 +125,26 @@
     width: 100%;
   }
 }
+
+
+/* CareerPro resume studio premium visual layer */
+:root{--cp-gold:#c49a42;--cp-gold-light:#f7f0df;--cp-navy:#0b1f3a}
+body{background:#f7f6f2}
+.mark{background:linear-gradient(140deg,#dfc47f,#a77b2e);color:#102440}
+.free-pill{background:#f7f0df;color:#79591f;border:1px solid #e5d4a9}
+.eyebrow,.step-label{color:#9a762e}
+.intro h1 em{color:#a77b2e}
+.editor,.preview-panel{border-color:#e8dfcd;border-radius:16px;box-shadow:0 12px 32px #102c500a}
+.editor h2,.preview-panel h2,.section-head h3{color:#102b49}
+input:focus,textarea:focus{border-color:#c49a42;box-shadow:0 0 0 3px #c49a421c}
+.small-btn{background:#f7f0df;color:#79591f}
+.template.active{background:#f7f0df;border-color:#c49a42;color:#79591f}
+.paper{box-shadow:0 8px 28px #0b1f3a18}
+.locked-box{background:#fbf8f0;border-color:#e5d4a9}
+.lock{background:#f1e4c5;color:#79591f}
+.download-btn{background:linear-gradient(110deg,#d9b96f,#b88b3c);color:#102440}
+#checkATS{background:linear-gradient(110deg,#d9b96f,#b88b3c);color:#102440}
+#checkATS:hover{background:#b88b3c}
+.ai-analyzer{background:#f8f6f0!important;border:1px solid #ebe2d0}
+.ai-card{border-color:#e7decd}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

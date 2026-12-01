@@ -140,3 +140,70 @@
 }
 
 
+
+
+/* =====================================================
+   CAREERPRO PREMIUM EXPERIENCE — NAVY, CHAMPAGNE GOLD
+   Visual-only layer: existing layouts and interactions retained.
+===================================================== */
+:root{--gold:#c49a42;--gold-deep:#9d7428;--gold-soft:#f7f0df;--navy:#0b1f3a;--navy2:#102c50;--ink:#14243a;--muted:#65748a;--paper:#fbfaf7;--line:#e8e3d8;--blue:#2765d8}
+:focus-visible{outline:3px solid #d6b56d;outline-offset:3px}
+::selection{background:#ead9ad;color:#0b1f3a}
+.topbar{background:#07172c}
+.brand-icon{background:linear-gradient(145deg,#d7b66d,#a77b2e);color:#102440;box-shadow:0 7px 18px #9d742833}
+.nav-links>a:not(.nav-cta):hover{color:var(--gold-deep)}
+.nav-cta{background:linear-gradient(110deg,#d8b66c,#b78a39);color:#102440;border-radius:8px;box-shadow:0 8px 20px #9d742822}
+.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.hero{background:radial-gradient(circle at 82% 25%,#f0e5ca 0,transparent 30%),linear-gradient(120deg,#fcfbf8 0%,#f7f5ef 58%,#f0eadc 100%)}
+.hero:after{border-color:#d9c79e}
+.hero-glow{background:#e8d9b799}
+.eyebrow-dot{background:var(--gold);box-shadow:0 0 0 5px #c49a4220}
+.hero h1 em,h2 em{color:var(--gold-deep)}
+.btn-primary{background:linear-gradient(110deg,#d9b96f,#b88b3c);color:#102440;box-shadow:0 10px 24px #9d742833}
+.btn-primary:hover{box-shadow:0 14px 26px #9d742844}
+.text-link span{color:var(--gold-deep)}
+.avatar{background:linear-gradient(140deg,#f3e8cd,#dfc58b);color:#876321}
+.progress-label b,.profile-footer span:last-child,.tag-top span{color:var(--gold-deep)}
+.progress-track i{background:linear-gradient(90deg,#e0c783,#b78a39)}
+.skill-pills span{background:#f8f4e9;color:#6f5728}
+.trust-strip b{color:var(--gold-deep)}
+.service-card{border-radius:15px;box-shadow:0 8px 24px #102c5007}
+.service-card:hover{border-color:#d8c28e;box-shadow:0 18px 38px #102c5012}
+.service-icon{background:#f7f1e4;color:#9d7428}
+.service-card.featured{background:linear-gradient(145deg,#102c50,#091a31);border-color:#c49a42;box-shadow:0 14px 34px #0b1f3a1c}
+.featured .service-icon{background:#e9d8ad;color:#624819}
+.service-card>a{color:#9d7428}
+.featured>a{color:#e6cb8e}
+.audience h2 em,.cta-box h2 em{color:#e1c47f}
+.audience-item>span,.audience-item>b{color:#e1c47f}
+.step-icon{background:#f7f1e4;color:#9d7428}
+.cta-section{background:#f8f5ed}
+.cta-box{background:radial-gradient(circle at 88% 10%,#25476c 0,transparent 34%),linear-gradient(110deg,#102c50,#091a31);border:1px solid #c49a4260;box-shadow:0 18px 48px #0b1f3a14}
+.cta-box .eyebrow{color:#e3c987}
+.footer{background:#07172c}
+.why-section{background:#fbfaf7}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:42px}
+.why-card{position:relative;min-height:220px;padding:26px 22px;border:1px solid #e8e0ce;border-radius:14px;background:#fff;box-shadow:0 8px 24px #0b1f3a08;transition:transform .2s ease,box-shadow .2s ease}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #0b1f3a12}
+.why-number{position:absolute;top:22px;right:22px;font:800 10px Manrope;color:#b6a47d;letter-spacing:1px}
+.why-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f7f0df;color:#9d7428;font-size:20px;margin-bottom:22px}
+.why-card h3{font:800 16px Manrope;color:var(--navy);margin:0 0 10px}
+.why-card p{font-size:12px;line-height:1.8;color:#718097;margin:0}
+.faq-section{background:#fff}
+.faq-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:70px;align-items:start}
+.faq-layout h2{font-size:42px;letter-spacing:-1.8px;margin:16px 0}
+.faq-intro{color:#718097;font-size:14px;line-height:1.8;margin:0 0 24px;max-width:330px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:19px 0}
+.faq-list summary{cursor:pointer;list-style:none;position:relative;padding-right:32px;font:700 14px Manrope;color:var(--navy)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:'+';position:absolute;right:3px;top:-3px;color:var(--gold-deep);font:500 23px 'DM Sans',sans-serif}
+.faq-list details[open] summary:after{content:'−'}
+.faq-list details p{margin:12px 32px 0 0;color:#718097;font-size:13px;line-height:1.8}
+.floating-whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;background:#0b1f3a;color:#fff;border:1px solid #c49a42;box-shadow:0 10px 28px #07172c35;font-size:12px;font-weight:800;transition:transform .2s ease,background .2s ease}
+.floating-whatsapp:hover{transform:translateY(-3px);background:#102c50}
+.floating-whatsapp span{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#d9bd79;color:#102440;font-size:17px}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-layout{gap:36px}}
+@media(max-width:680px){.why-grid{grid-template-columns:1fr 1fr;gap:11px}.why-card{min-height:205px;padding:21px 16px}.faq-layout{grid-template-columns:1fr;gap:30px}.faq-layout h2{font-size:34px}.floating-whatsapp{right:13px;bottom:13px;padding:10px 13px}.floating-whatsapp b{display:none}.floating-whatsapp span{width:29px;height:29px}}
+@media(max-width:420px){.why-grid{grid-template-columns:1fr}.why-card{min-height:0}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
