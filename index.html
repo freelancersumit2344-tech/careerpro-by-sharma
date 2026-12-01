@@ -25,37 +25,50 @@
   </header>
 
   <main id="home">
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER TOOLKIT · MADE FOR INDIA</div>
-          <h1>Make your next<br>career move feel<br><em>more confident.</em></h1>
-          <p class="hero-lead">Create a resume that feels like you. Build it step by step, explore professional templates, check ATS readiness and prepare for your next opportunity — all in one place.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="resume-builder.html">Build Your Resume <span>↗</span></a><a class="text-link" href="templates.html">Explore resume templates <span>↗</span></a></div>
-          <div class="hero-note"><span class="check">✓</span> Free resume creation &amp; live preview <span class="hero-note-sep">·</span> Built for every career stage</div>
+    <section class="portal-hero" id="home">
+      <div class="wrap portal-hero-inner">
+        <div class="portal-heading">
+          <span class="portal-eyebrow">CAREERPRO BY SHARMA · YOUR CAREER, YOUR NEXT MOVE</span>
+          <h1>Build a stronger profile.<br><em>Move forward with confidence.</em></h1>
+          <p>Everything you need to present your best professional self — resume creation, ATS checks, profile support and interview preparation.</p>
         </div>
-        <div class="hero-visual">
-          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-          <div class="profile-card">
-            <div class="profile-top"><span class="mini-label">CAREER PROFILE</span><span class="live-dot">●</span></div>
-            <div class="avatar">CP</div>
-            <div class="skeleton name-line"></div><div class="skeleton role-line"></div>
-            <div class="profile-divider"></div>
-            <div class="skill-heading">CORE STRENGTHS</div>
-            <div class="skill-pills"><span>Leadership</span><span>Communication</span><span>Problem solving</span></div>
-            <div class="profile-divider"></div>
-            <div class="progress-label"><span>Profile presentation</span><b>Professional</b></div>
-            <div class="progress-track"><i></i></div>
-            <div class="profile-footer"><span>Clear · Relevant · ATS-aware</span><span>✦</span></div>
-          </div>
-          <div class="float-tag tag-top"><span>✦</span> Make your first impression count</div>
-          <div class="float-tag tag-bottom"><span class="tag-check">✓</span> Career-ready documents</div>
-          <div class="hero-stamp">CAREER<br><b>GROWTH</b><span>BEGINS WITH YOU</span></div>
+        <form class="career-search" id="careerSearch" role="search">
+          <label class="career-search-field"><span>WHAT ARE YOU LOOKING FOR?</span><input id="careerSearchQuery" type="search" placeholder="Resume builder, ATS checker, LinkedIn, interview prep..." autocomplete="off"></label>
+          <label class="career-search-field career-search-stage"><span>YOUR CAREER STAGE</span><select id="careerStage"><option value="all">All career stages</option><option value="fresher">Fresher</option><option value="experienced">Experienced</option><option value="manager">Manager / Leader</option><option value="career-change">Career change</option></select></label>
+          <button type="submit">Explore <span>→</span></button>
+        </form>
+        <div class="popular-searches"><b>Popular:</b><a href="resume-builder.html">Resume Builder</a><a href="templates.html">ATS-friendly templates</a><a href="resume-builder.html#basic-ats-checker">ATS Score</a><a href="interview-prep.html">Interview Prep</a></div>
+        <div class="portal-quick-grid">
+          <a href="resume-builder.html" class="portal-quick-card"><span class="quick-icon">▤</span><span><b>Create a resume</b><small>Build and preview for free</small></span><i>↗</i></a>
+          <a href="templates.html" class="portal-quick-card"><span class="quick-icon">▧</span><span><b>Explore templates</b><small>Find a layout for your career</small></span><i>↗</i></a>
+          <a href="resume-builder.html#basic-ats-checker" class="portal-quick-card"><span class="quick-icon">◎</span><span><b>Check ATS readiness</b><small>Review your resume score</small></span><i>↗</i></a>
+          <a href="auth.html" class="portal-quick-card"><span class="quick-icon">♙</span><span><b>My CareerPro</b><small>Access your account and work</small></span><i>↗</i></a>
         </div>
       </div>
-      <div class="wrap trust-strip"><span>YOUR CAREER TOOLKIT</span><div><b>01</b> Resume Studio</div><div><b>02</b> ATS Checker</div><div><b>03</b> Expert Services</div></div>
     </section>
+    <script>
+      (function () {
+        const form = document.getElementById('careerSearch');
+        if (!form) return;
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const q = (document.getElementById('careerSearchQuery').value || '').toLowerCase();
+          const stage = document.getElementById('careerStage').value;
+          let target = 'templates.html';
+          if (/ats|score|checker|keyword/.test(q)) target = 'resume-builder.html#basic-ats-checker';
+          else if (/interview|mock|question/.test(q)) target = 'interview-prep.html';
+          else if (/cover|letter/.test(q)) target = 'cover-letter.html';
+          else if (/account|login|dashboard/.test(q)) target = 'auth.html';
+          else if (/resume|cv|builder|create|download/.test(q)) target = 'resume-builder.html';
+          else if (/linkedin|naukri|profile|optim/.test(q)) target = 'https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform';
+          const params = new URLSearchParams();
+          if (stage !== 'all') params.set('career_stage', stage);
+          if (q) params.set('q', q);
+          if (target.startsWith('http')) window.open(target, '_blank', 'noopener');
+          else window.location.href = target + (params.toString() ? (target.includes('#') ? '&' : '?') + params.toString() : '');
+        });
+      })();
+    </script>
 
     <section class="section services" id="services">
       <div class="wrap">
