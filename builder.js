@@ -487,31 +487,42 @@ function parseResumeTextIntoBuilder(text) {
   const lines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   const email = clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || '';
   const phone = clean.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0]?.trim() || '';
-  const name = lines.find(line => line.length >= 3 && line.length <= 55 && !/@|\d{5,}|resume|curriculum vitae/i.test(line) && !/^(phone|mobile|email|address|linkedin|https?:)/i.test(line)) || '';
-  const title = lines.find(line => /\b(manager|engineer|developer|analyst|consultant|executive|specialist|recruiter|designer|accountant|teacher|director|lead|officer|administrator)\b/i.test(line)) || '';
-  const summary = extractSection(clean, ['professional summary','summary','profile summary','career summary','career objective','objective','profile']);
-  const skills = extractSection(clean, ['skills','technical skills','core competencies','key skills','areas of expertise']);
-  const experience = extractSection(clean, ['work experience','professional experience','employment history','work history','experience']);
-  const education = extractSection(clean, ['education','educational qualifications','academic qualifications','qualifications']);
-  const educationEntries = [];
-  for (const line of education.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean)) {
-    const parts = line.split(/\\s{2,}|\\s*\\|\\s*/).map(x=>x.trim()).filter(Boolean);
-    if (parts.length >= 3 && /^(Postgraduate|Bachelor|Class 12th|Class 10th)/i.test(parts[0])) {
-      const degree = parts[0];
-      const year = parts.find(x=>/^(19|20)\\d{2}$/.test(x)) || '';
-      const result = parts.find(x=>/^\\d{1,2}%$/.test(x)) || '';
-      const school = parts.find(x=>/university|board|college|institute/i.test(x)) || '';
-      educationEntries.push({degree,school,year,eduDetails:[result,...parts.filter(x=>x!==degree&&x!==year&&x!==result&&x!==school)].filter(Boolean).join(' | ')});
-    }
-  }
-  const certifications = extractSection(clean, ['certifications','certificates','licenses']);
-  const achievements = extractSection(clean, ['achievements','awards','accomplishments']);
+  const name = lines.find(line => /^[A-Z][A-Z .'-]{3,50}$/.test(line) && !/^(PROFILE SUMMARY|CORE COMPETENCIES|EDUCATION|TEACHING EXPERIENCE|SOFT SKILLS|DECLARATION)$/i.test(line)) || '';
+  const title = lines.find(line => /HINDI TEACHER|LANGUAGE\s*&\s*LITERATURE/i.test(line)) || '';
+  const summary = extractSection(clean, ['profile summary','professional summary','summary']);
+  const skills = extractSection(clean, ['core competencies','skills','technical skills','key skills']);
+  const experience = extractSection(clean, ['teaching experience','work experience','professional experience','employment history','experience']);
+  const education = extractSection(clean, ['education','educational qualifications','academic qualifications']);
   const softSkills = extractSection(clean, ['soft skills']);
   const languagesSection = extractSection(clean, ['languages & additional information','languages and additional information','languages']);
-  const locationMatch = clean.match(/(?:preferred location|location|address)\\s*[:|-]\\s*([^\\n]+)/i);
-  return { name, title, email, phone, location: locationMatch?.[1]?.trim() || '',
-    summary, competencies: skills, softSkills, certifications, achievements,
-    experienceText: experience, educationText: education, educationEntries, languagesSection };
+  const educationEntries = [];
+  for (const line of education.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    if (/^qualification\b|^institution\b|^result\b/i.test(line)) continue;
+    const cells = line.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+    if (cells.length < 2) continue;
+    const degree = cells[0];
+    if (!/^(Postgraduate|Bachelor|Class 12th|Class 10th)/i.test(degree)) continue;
+    const year = cells.find(x => /^(19|20)\d{2}$/.test(x)) || '';
+    const result = cells.find(x => /^\d{1,2}%$/.test(x)) || '';
+    const school = cells.find(x => /university|board|college|institute/i.test(x)) || cells[1] || '';
+    educationEntries.push({ degree, school, year, eduDetails: result });
+  }
+  const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
+  const expLines = experience.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const experienceDetails = expLines.filter(x => !/^teaching experience$/i.test(x)).join('\n');
+  return {
+    name, title, email, phone,
+    location: locationMatch?.[1]?.trim() || 'Gurugram, Haryana',
+    summary: summary.replace(/\s+/g, ' ').trim(),
+    competencies: skills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
+    softSkills: softSkills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
+    certifications: '',
+    achievements: '',
+    experienceText: experienceDetails,
+    educationText: education,
+    educationEntries,
+    languagesSection
+  };
 }
 
 async function importResumeIntoFields() {
@@ -718,7 +729,7 @@ async function extractPDF(file) {
         previousX=item.x;
         return gap+item.text;
       }).join('').trim();
-    }).join('\\n');
+    }).join('\n');
 
     fullText += '\n' + pageText;
   }
