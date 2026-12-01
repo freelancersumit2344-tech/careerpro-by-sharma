@@ -291,3 +291,29 @@ body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
 .hero-stamp{background:#d8bd7d;color:#102b49;border:7px solid #102b49;box-shadow:0 0 0 1px #d8bd7d}
 .btn-light{background:#f7f0df;color:#17314b}
 @media(max-width:680px){.nav-links{border-top:1px solid #eee6d6}.nav-cta{color:#102440}}
+
+
+/* Header CTA contrast fix — keep the primary action readable on every screen */
+.nav-links > a.nav-cta,
+.nav-links > a.nav-cta:link,
+.nav-links > a.nav-cta:visited {
+  background: linear-gradient(110deg, #e0c27b, #bd9142) !important;
+  color: #10243d !important;
+  -webkit-text-fill-color: #10243d !important;
+  border: 1px solid #a77d35;
+  border-radius: 9px;
+  font-weight: 800;
+  text-shadow: none;
+}
+.nav-links > a.nav-cta span {
+  color: #10243d !important;
+  -webkit-text-fill-color: #10243d !important;
+}
+.nav-links > a.nav-cta:hover,
+.nav-links > a.nav-cta:focus-visible {
+  background: linear-gradient(110deg, #ead49e, #caa45f) !important;
+  color: #10243d !important;
+  -webkit-text-fill-color: #10243d !important;
+  outline: 2px solid #a77d35;
+  outline-offset: 3px;
+}
