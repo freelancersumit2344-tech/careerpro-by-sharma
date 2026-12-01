@@ -39,6 +39,13 @@ function applyCareerEntitlements() {
     button.title = button.disabled ? 'Available with Standard or Premium plan' : '';
     button.style.opacity = button.disabled ? '.45' : '';
   });
+  const fullViewButton = $('fullViewButton');
+  if (fullViewButton) {
+    const allowed = ['career_plus','career_pro'].includes(careerEntitlements?.planCode);
+    fullViewButton.disabled = !allowed;
+    fullViewButton.title = allowed ? 'Open an expanded live resume preview' : 'Full view is available with Standard and Premium plans';
+    fullViewButton.textContent = allowed ? '⛶ Full View' : '⛶ Full View · Paid';
+  }
   const download = $('download');
   if (download) {
     const allowed = !!careerEntitlements?.pdf_word_download;
@@ -1299,6 +1306,29 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('buyCareerPro')?.addEventListener('click', () =>
     startCareerProPayment('career_pro')
   );
+
+  // PAID CUSTOMER FULL VIEW
+  const fullViewButton = $('fullViewButton');
+  fullViewButton?.addEventListener('click', () => {
+    if (!['career_plus','career_pro'].includes(careerEntitlements?.planCode)) {
+      alert('Full View is available with Standard and Premium plans. Please upgrade to access it.');
+      return;
+    }
+    const isOpen = document.body.classList.toggle('resume-full-view');
+    fullViewButton.setAttribute('aria-pressed', String(isOpen));
+    fullViewButton.textContent = isOpen ? '✕ Exit Full View' : '⛶ Full View';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('resume-full-view')) {
+      document.body.classList.remove('resume-full-view');
+      document.body.style.overflow = '';
+      if (fullViewButton) {
+        fullViewButton.setAttribute('aria-pressed', 'false');
+        fullViewButton.textContent = '⛶ Full View';
+      }
+    }
+  });
 
   // BUTTONS
   $('download')?.addEventListener('click', () => {
