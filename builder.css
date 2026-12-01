@@ -178,3 +178,50 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .ai-consent::before{background:#1767b1;color:#fff}
 .ai-consent label::after{border-color:#e3ebf3;color:#276cae}
 @media(max-width:600px){.intro{padding:22px 17px;margin:16px 0}.workspace{gap:14px}}
+
+
+/* Additional original CareerPro resume designs — batch 1 */
+.paper.template-minimal{padding:44px 48px;border:0;box-shadow:0 4px 22px #0b1f3a14}
+.paper.template-minimal .resume-header{border-bottom:1px solid #cbd6e2;padding-bottom:22px}
+.paper.template-minimal .resume-header h1{font-size:29px;letter-spacing:-.7px}
+.paper.template-minimal .resume-section h3{color:#4b6178;border:0;letter-spacing:1.7px;font-size:9px}
+.paper.template-minimal .resume-section{margin:22px 0}
+.paper.template-compact{padding:28px 34px}
+.paper.template-compact .resume-header{padding-bottom:12px;margin-bottom:12px}
+.paper.template-compact .resume-header h1{font-size:22px}
+.paper.template-compact .resume-section{margin:12px 0}
+.paper.template-compact .resume-section h3{font-size:9px;padding-bottom:4px}
+.paper.template-compact .resume-section p,.paper.template-compact .entry p{font-size:8.5px;line-height:1.45}
+.paper.template-compact .entry{margin-bottom:7px}
+.paper.template-tech{border-top:9px solid #167c80;padding-top:31px}
+.paper.template-tech .resume-header{border-color:#167c80}
+.paper.template-tech .resume-header h1,.paper.template-tech .resume-section h3{color:#12666b}
+.paper.template-tech .pTitle{color:#167c80}
+.paper.template-tech .resume-section h3{border-bottom:2px solid #d2e8e7}
+.paper.template-creative{border-top:9px solid #7254a5}
+.paper.template-creative .resume-header{border:0;background:#f3effa;margin:-40px -42px 22px;padding:28px 42px}
+.paper.template-creative .resume-header h1,.paper.template-creative .resume-section h3{color:#63468f}
+.paper.template-creative .pTitle{color:#8a6ab7}
+.paper.template-creative .resume-section h3{border-bottom:1px solid #ded3ed}
+.paper.template-elegant{font-family:Georgia,serif;border:1px solid #d9cdb7;padding:44px 46px}
+.paper.template-elegant .resume-header{display:block;text-align:center;border-bottom:1px solid #bda77f;padding-bottom:22px}
+.paper.template-elegant .resume-header h1{font:700 27px Georgia,serif;letter-spacing:.5px;color:#5d4b35}
+.paper.template-elegant .pTitle{color:#9b7b4d;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.paper.template-elegant .contact{font-family:Arial,sans-serif}
+.paper.template-elegant .resume-section h3{font:700 11px Georgia,serif;letter-spacing:1px;color:#80633c;border-bottom:1px solid #d9cdb7}
+.paper.template-graduate{border-left:9px solid #2e8a73;padding-left:34px}
+.paper.template-graduate .resume-header{border-color:#b9ddd2}
+.paper.template-graduate .resume-header h1,.paper.template-graduate .resume-section h3{color:#24765f}
+.paper.template-graduate .pTitle{color:#2e8a73}
+.paper.template-graduate .resume-section h3{border-bottom:1px solid #cfe5de}
+.paper.template-bold{border-top:15px solid #183b63}
+.paper.template-bold .resume-header{background:#edf2f8;margin:-40px -42px 22px;padding:28px 42px;border:0;border-left:7px solid #c49a42}
+.paper.template-bold .resume-header h1{font-size:30px;color:#15385d}
+.paper.template-bold .resume-section h3{color:#173f68;border-bottom:2px solid #c49a42}
+@media(max-width:560px){
+ .paper.template-minimal,.paper.template-elegant{padding:25px 20px}
+ .paper.template-compact{padding:22px 18px}
+ .paper.template-creative .resume-header,.paper.template-bold .resume-header{margin:-22px -18px 16px;padding:20px 18px}
+ .paper.template-creative,.paper.template-bold{padding-top:25px}
+ .paper.template-graduate{padding-left:22px}
+}
