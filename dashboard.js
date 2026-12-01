@@ -17,10 +17,13 @@ if (!session) {
   location.href = 'auth.html?next=' + encodeURIComponent('dashboard.html');
 } else {
   const metadata = session.user.user_metadata || {};
+  const identity = session.user.identities?.[0]?.identity_data || {};
   const customerName = metadata.full_name || metadata.name || metadata.display_name ||
     [metadata.first_name, metadata.last_name].filter(Boolean).join(' ') ||
+    identity.full_name || identity.name ||
     (session.user.email || 'Customer').split('@')[0];
-  const photoUrl = metadata.avatar_url || metadata.picture || metadata.photo_url || '';
+  const photoUrl = metadata.avatar_url || metadata.picture || metadata.photo_url ||
+    identity.avatar_url || identity.picture || identity.photo_url || '';
   $('customerName').textContent = customerName;
   $('welcome').textContent = session.user.email || '';
   const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
