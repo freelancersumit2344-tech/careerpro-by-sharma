@@ -508,11 +508,17 @@ function parseResumeTextIntoBuilder(text) {
   const competencyBlock = extractSection(clean, ['core competencies']);
   const skillsBlock = extractSection(clean, ['skills','technical skills','key skills']);
   const skills = competencyBlock || skillsBlock;
-  const certifications = extractSection(clean, ['certifications','certificates','licenses']);
+  const certificationRaw = extractSection(clean, ['certifications','certificates','licenses']);
+  const certifications = certificationRaw.split(/\r?\n|\s{2,}/).map(x => x.trim()).filter(Boolean)
+    .filter(x => /\b(certification|certified|certificate|POSH|SAP|SuccessFactors|GreytHR|Tally|Excel|Train.?the.?Trainer|TTT)\b/i.test(x))
+    .join('\n');
   const achievements = extractSection(clean, ['executive contributions & operational milestones across the career','achievements','accomplishments']);
   const experienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history']);
   const educationBlock = extractSection(clean, ['education','educational qualifications','academic qualifications']);
-  const softSkills = extractSection(clean, ['soft skills']);
+  const softSkillsRaw = extractSection(clean, ['soft skills']);
+  const softSkills = softSkillsRaw.split(/\r?\n|\s{2,}/).map(x => x.trim()).filter(Boolean)
+    .filter(x => !/\b(bachelor|commerce|university|higher secondary|state board|school|education|20\d{2}|certificate|certification|operational milestones|streamlined HR operations)\b/i.test(x))
+    .join(', ');
 
   // Identify role headings that contain an employer and a date range.
   const datePattern = /(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|\d{4})\s*[,/-]?\s*\d{0,4}\s*(?:–|-|to)\s*(?:Present|Current|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|\d{4}))?/i;
@@ -563,7 +569,8 @@ function parseResumeTextIntoBuilder(text) {
   );
 
   const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
-  const title = lines.find(line => /\b(Senior HR Manager|HR Manager|HR Business Partner|HRBP|Recruitment Manager)\b/i.test(line)) || '';
+  const titleLine = lines.find(line => /\b(Senior HR Manager|HR Manager|HR Business Partner|HRBP|Recruitment Manager|Payroll Manager|Talent Acquisition Manager|HR Operations Manager)\b/i.test(line));
+  const title = titleLine ? (titleLine.match(/\b(?:Senior HR Manager|HR Manager|HR Business Partner|HRBP|Recruitment Manager|Payroll Manager|Talent Acquisition Manager|HR Operations Manager)\b/i) || [])[0] : '';
   return {
     name, title, email, phone,
     location: locationMatch?.[1]?.trim() || '',
