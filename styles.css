@@ -207,3 +207,45 @@
 @media(max-width:680px){.why-grid{grid-template-columns:1fr 1fr;gap:11px}.why-card{min-height:205px;padding:21px 16px}.faq-layout{grid-template-columns:1fr;gap:30px}.faq-layout h2{font-size:34px}.floating-whatsapp{right:13px;bottom:13px;padding:10px 13px}.floating-whatsapp b{display:none}.floating-whatsapp span{width:29px;height:29px}}
 @media(max-width:420px){.why-grid{grid-template-columns:1fr}.why-card{min-height:0}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* ===== CareerPro Signature Experience — homepage refresh ===== */
+:root{--ink:#10243d;--navy:#0b1f3a;--gold:#c7a45d;--gold2:#e7d5a9;--cream:#faf8f2;--muted:#66758a}
+body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
+.topbar{background:#07182c;color:#d7dfeb}.topbar-inner{height:34px;font-size:11px;letter-spacing:.04em}
+.header{height:78px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #e9e2d4}
+.brand{font-size:19px;letter-spacing:-.8px}.brand-icon{background:linear-gradient(145deg,#d9bd79,#9a7434);color:#10243d;box-shadow:0 7px 18px #9a74342c;border-radius:13px}
+.nav-links{gap:25px;color:#40516a}.nav-links>a:not(.nav-cta):hover{color:#a17a32}.nav-cta{background:#102b49;border:1px solid #c6a45f;border-radius:8px;padding:12px 18px}
+.hero{background:radial-gradient(ellipse at 82% 26%,#28496a 0,#102b49 35%,#081a30 78%);color:#fff;padding:70px 0 0;min-height:650px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#d8bb7920 100%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;grid-template-columns:1.02fr .98fr;gap:50px;align-items:center;padding-bottom:54px}
+.hero-copy{max-width:600px}.eyebrow{letter-spacing:2.3px;font-size:10px;color:#d9bd79}.eyebrow-dot{background:#e2c985;box-shadow:0 0 0 5px #e2c98520}
+.hero h1{font:800 clamp(43px,5.4vw,70px)/1.04 Manrope,sans-serif;letter-spacing:-3.4px;color:#fff;margin:23px 0}
+.hero h1 em{font-style:normal;color:#e6cf99}
+.hero-lead{max-width:520px;color:#d3deea;font-size:16px;line-height:1.85}
+.btn{border-radius:9px;font-weight:800;letter-spacing:.01em}.btn-primary{background:linear-gradient(110deg,#e5cf9d,#bc964d);color:#122943;box-shadow:0 12px 28px #020d1b55}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px #020d1b66}
+.text-link{color:#f3e7cb}.hero-note{color:#cbd6e3;font-size:12px}.hero-note .check{color:#e2c985}.hero-note-sep{padding:0 7px;color:#9caec0}
+.hero-visual{min-height:420px}.profile-card{width:min(380px,84%);padding:28px;border-radius:22px;background:linear-gradient(155deg,#fff,#f7f3e9);box-shadow:0 28px 80px #0007;border:1px solid #e4d4ad;transform:rotate(2deg);color:#122943}
+.profile-top{color:#9b7a3c}.avatar{background:linear-gradient(140deg,#e5d3a7,#a78340);color:#102b49;border-radius:16px}
+.skill-pills span{background:#f2ead8;color:#6d5528;border:1px solid #e7d8b8}.progress-track{background:#e7e0d2}.progress-track i{background:linear-gradient(90deg,#b48b42,#e2c987)}
+.float-tag{border:1px solid #d7c18e;box-shadow:0 14px 35px #0004;color:#18314b}.tag-top{background:#fff}.tag-bottom{background:#f8f2e4}
+.hero-stamp{background:#d8bd7d;color:#102b49;border:7px solid #102b49;box-shadow:0 0 0 1px #d8bd7d}
+.trust-strip{border-top:1px solid #ffffff25;color:#dce5ef;padding:22px 0 25px}.trust-strip>span{color:#d6bd83}.trust-strip b{color:#e5ce98}
+.section{padding:100px 0}.services,.process,.why-section,.faq-section{background:#fbfaf7}
+.section-heading h2,.center-heading h2,.faq-layout h2{font:800 clamp(32px,4vw,48px)/1.13 Manrope;letter-spacing:-1.8px;color:#102b49}
+.section-heading h2 em,.center-heading h2 em,.faq-layout h2 em{color:#a6813c;font-style:normal}
+.service-grid{gap:17px}.service-card{background:#fff;border:1px solid #e8e0d1;border-radius:16px;padding:27px;box-shadow:0 10px 28px #102b4908;transition:transform .22s,box-shadow .22s,border-color .22s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px #102b4914;border-color:#c8aa6b}
+.service-icon{background:#f5efdf;color:#89682e;border:1px solid #e8d9b7;border-radius:12px}.card-number{color:#a17b39}
+.service-card h3{color:#102b49}.service-card p{color:#6c7888}.service-card>a{color:#94702f}
+.audience.section{background:#102b49;color:#fff}.audience h2{color:#fff}.audience h2 em{color:#e3ca91}.audience-intro{color:#c5d1df}.btn-light{background:#f7f0df;color:#17314b}
+.audience-item{border-color:#ffffff25}.audience-item>span{color:#d9bd79}.audience-item h3{color:#fff}.audience-item p{color:#c2cfdd}
+.step{background:#fff;border:1px solid #e8e0d1;border-radius:15px;box-shadow:0 12px 30px #102b4908}.step>span{color:#a27d3c}.step-icon{background:#f5efdf;color:#8c6b32}
+.why-card{background:#fff;border:1px solid #e8e0d1;border-radius:16px;box-shadow:0 10px 28px #102b4908}.why-number{color:#b08b4a}.why-icon{background:#f5efdf;color:#92703a}
+.faq-list details{background:#fff;border:1px solid #e8e0d1;border-radius:12px;padding:19px 22px;margin-bottom:11px}.faq-list summary{color:#17314b}.faq-list details p{color:#66758a}
+.cta-section{background:#102b49}.cta-box{border:1px solid #c6a45f;border-radius:22px;background:linear-gradient(115deg,#173957,#0b2039);padding:52px}.cta-box h2{color:#fff}.cta-box h2 em{color:#e3ca91}.cta-box p{color:#c7d3df}
+.footer{background:#07182c;color:#c6d1df}.footer-brand{color:#fff}.footer-contact a,.footer-bottom a{color:#e1c98f}
+.floating-whatsapp{background:#102b49;border-color:#d1b36f}.floating-whatsapp span{background:#d9bd79}
+@media(max-width:900px){.hero{padding-top:50px}.hero-grid{gap:22px}.hero h1{letter-spacing:-2.2px}.section{padding:76px 0}}
+@media(max-width:680px){.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr;padding-bottom:36px}.hero-visual{min-height:340px;margin-top:12px}.profile-card{width:82%;padding:22px}.hero-stamp{right:0}.trust-strip{gap:14px}.trust-strip>span{width:100%}.section{padding:64px 0}.cta-box{padding:30px 23px}.hero-note{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.service-card,.btn-primary{transition:none}}
