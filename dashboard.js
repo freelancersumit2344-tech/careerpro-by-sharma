@@ -26,8 +26,6 @@ if (!session) {
     identity.avatar_url || identity.picture || identity.photo_url || '';
   $('customerName').textContent = customerName;
   $('headerCustomerName').textContent = customerName;
-  $('accountCustomerName').textContent = customerName;
-  $('accountCustomerEmail').textContent = session.user.email || 'Not provided';
   $('welcome').textContent = session.user.email || '';
   const initials = customerName.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('') || 'CP';
   $('customerInitials').textContent = initials;
