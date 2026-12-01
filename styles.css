@@ -352,3 +352,23 @@ body{background:#fbfaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
 .portal-quick-card i{font-style:normal;color:#b17f2c;margin-left:auto}
 @media(max-width:800px){.portal-quick-grid{grid-template-columns:repeat(2,1fr)}.career-search{grid-template-columns:1fr 190px}.career-search button{grid-column:1/-1}.career-search-field:nth-child(2){border-right:0}}
 @media(max-width:560px){.portal-hero{padding:45px 0 36px}.portal-heading{margin-bottom:23px}.portal-heading h1{font-size:34px;letter-spacing:-1.2px}.portal-heading p{font-size:14px}.career-search{grid-template-columns:1fr;padding:8px}.career-search-field{border-right:0;border-bottom:1px solid #e5eaf0;padding:12px 10px}.career-search-field:nth-child(2){border-bottom:0}.career-search button{grid-column:auto;padding:13px}.popular-searches{justify-content:flex-start;margin:13px 0 22px}.portal-quick-grid{gap:9px}.portal-quick-card{padding:12px 10px;gap:8px}.quick-icon{flex-basis:34px;width:34px;height:34px}.portal-quick-card b{font-size:11px}.portal-quick-card small{font-size:9px}}
+
+
+/* Unified career-platform visual language across the full homepage */
+.nav-links{gap:clamp(13px,1.55vw,23px);font-size:12px}
+.nav-links>a:not(.nav-cta){white-space:nowrap}
+.nav-cta,.nav-links>a.nav-cta,.nav-links>a.nav-cta:link,.nav-links>a.nav-cta:visited{background:#1767b1!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #1767b1;border-radius:8px;padding:12px 17px;box-shadow:0 7px 16px #1767b124}
+.nav-links>a.nav-cta span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.nav-links>a.nav-cta:hover,.nav-links>a.nav-cta:focus-visible{background:#105493!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.section-heading h2 em,.template-teaser h2 em{color:#2765a5}
+.service-card,.platform-card,.why-card,.step{border-color:#e1e9f2;box-shadow:0 10px 28px #18395b09}
+.service-card:hover,.platform-card:hover{border-color:#bfd3e8;box-shadow:0 16px 32px #18395b12}
+.service-icon,.platform-symbol,.why-icon,.step-icon{background:#edf4fc;color:#2166a5;border-color:#dce8f5}
+.service-card>a,.platform-card>b,.text-link span{color:#2166a5}
+.card-number,.platform-kicker,.why-number{color:#4779aa}
+.platform-section{background:#f3f7fb}
+.audience.section{background:#153e66}
+.faq-list details{border-color:#e2eaf3}
+.cta-box{background:linear-gradient(120deg,#153e66,#1767a9)}
+@media(max-width:900px){.nav-links{gap:12px}.nav-links>a{font-size:11px}}
+@media(max-width:680px){.nav-links{background:#fff;border-top:1px solid #e5ebf3;box-shadow:0 12px 22px #17395d10}.nav-links>a.nav-cta{margin:8px 0}}
