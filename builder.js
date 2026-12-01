@@ -958,13 +958,15 @@ async function runAIAnalysis() {
 
     resultBox.textContent = 'Extracting resume text...';
 
-    const resumeText = await extractDocumentText(resumeFile);
+    const resumeExtracted = await extractDocumentText(resumeFile);
+    const resumeText = resumeExtracted.text;
 
     let jobDescription = jdTextInput;
 
     if (jdFile) {
       resultBox.textContent = 'Extracting job description...';
-      jobDescription = await extractDocumentText(jdFile);
+      const jdExtracted = await extractDocumentText(jdFile);
+      jobDescription = jdExtracted.text;
     }
 
     if (jobDescription.length < 50) {
@@ -1015,7 +1017,7 @@ async function runAIAnalysis() {
     const privacyNote = document.createElement('p');
     privacyNote.className = 'ai-help';
     privacyNote.textContent =
-      'Privacy notice: the extracted text from your resume and job description was sent to the configured AI service for analysis. This browser code does not redact personal details. Avoid uploading information you do not want processed, and review the site privacy policy.';
+      'Privacy notice: the extracted text from your resume and job description was sent to the configured AI service for analysis. The analysis service applies server-side personal-data redaction before AI processing. Please still review the site privacy policy before uploading documents.';
     resultBox.appendChild(privacyNote);
 
   } catch (error) {
