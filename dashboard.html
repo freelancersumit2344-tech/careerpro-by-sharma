@@ -131,80 +131,69 @@ body{background:#f3f6fa}
 @media(max-width:850px){.career-hero{grid-template-columns:1fr;gap:18px}.hero-actions{grid-template-columns:1fr 1fr}.hero-profile-link{grid-column:1/-1;justify-self:start}}
 @media(max-width:600px){.career-hero{padding:22px 18px;gap:18px}.hero-main{gap:13px;align-items:flex-start}.customer-avatar{width:66px;height:66px;flex-basis:66px;font-size:18px}.welcome-copy h1{font-size:24px}.hero-actions{grid-template-columns:1fr}.hero-profile-link{grid-column:auto}}
 
-/* CareerPro AI personalised hero — live dashboard */
-.career-hero{--photo-deep:#103a62;--photo-primary:#15558a;--photo-accent:#0877bd;--photo-light:#c8e4f7;position:relative;display:grid;grid-template-columns:minmax(220px,280px) minmax(280px,1fr) minmax(270px,330px);align-items:center;gap:24px;min-height:285px;padding:27px 30px;overflow:hidden;background:radial-gradient(ellipse at 12% 20%,var(--photo-accent) 0%,transparent 36%),linear-gradient(112deg,var(--photo-deep) 0%,var(--photo-primary) 54%,var(--photo-accent) 100%);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 18px 42px #123e6928}
-.career-hero:after{content:"";position:absolute;width:410px;height:410px;right:26%;top:-290px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
-.career-scene{height:228px;position:relative;z-index:1;align-self:end}
-.scene-glow{position:absolute;left:8px;right:8px;top:8px;bottom:0;border-radius:48% 48% 12px 12px;background:linear-gradient(150deg,var(--photo-light),color-mix(in srgb,var(--photo-light) 58%,white) 58%,var(--photo-primary));opacity:.42;filter:blur(1px)}
-.scene-photo-frame{position:absolute;z-index:2;left:24px;bottom:44px;width:154px;height:180px;overflow:hidden;border:4px solid #ffffffed;border-radius:78px 78px 20px 20px;background:#e4f1fa;box-shadow:0 15px 30px #06294b55;color:#1a5b91;display:grid;place-items:center;font-size:30px}
-.scene-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.scene-photo-frame img[hidden]{display:none}
-.scene-desk{position:absolute;z-index:3;left:112px;right:0;bottom:0;height:105px}
-.scene-laptop{position:absolute;left:0;right:5px;bottom:0;filter:drop-shadow(0 10px 10px #05284855)}
-.laptop-screen{height:78px;width:154px;margin:auto;padding:10px 12px;border:4px solid #263b54;border-bottom:0;border-radius:10px 10px 2px 2px;background:linear-gradient(145deg,#f7fbff,#dcecf8);color:#173b61;text-align:left;display:flex;flex-direction:column;gap:3px}
-.laptop-brand{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:var(--photo-primary);color:#fff;font-size:8px;font-weight:800}
-.laptop-screen strong{font:800 10px Manrope}.laptop-screen em{color:var(--photo-accent);font-style:normal}.laptop-screen small{font-size:6px;color:#6b8198}.laptop-progress{height:4px;margin-top:3px;border-radius:9px;background:#c8d9e8;overflow:hidden}.laptop-progress i{display:block;width:72%;height:100%;background:var(--photo-accent)}
-.laptop-base{height:8px;width:190px;margin:auto;background:linear-gradient(#dce7f0,#8298ad);border-radius:2px 2px 12px 12px}
-.scene-note{position:absolute;right:0;top:0;padding:7px 10px;border:1px solid #ffffff65;border-radius:20px;background:#ffffffeb;color:#155184;font-size:8px;font-weight:800;box-shadow:0 8px 18px #05284820}
-.scene-note span{color:var(--photo-accent);margin-right:4px}
-.hero-main{min-width:0;position:relative;z-index:1}
-.welcome-copy .eyebrow{color:#bde3ff;font-size:9px;letter-spacing:1.8px;font-weight:800}
-.welcome-copy h1{font:800 clamp(26px,3vw,37px) Manrope;line-height:1.15;letter-spacing:-1.1px;margin:11px 0;color:#fff}
-.welcome-copy p{font-size:11px;color:#d9ecfb;overflow-wrap:anywhere}
-.hero-promise{margin-top:13px;color:#eff8ff;font-size:13px;line-height:1.55;max-width:440px}
-.hero-trust{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:15px;color:#c8e8ff;font-size:8px;font-weight:700}
-.hero-actions{display:grid;gap:9px;position:relative;z-index:1}
-.hero-action{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border:1px solid #ffffff40;border-radius:11px;background:#ffffff12;color:#fff;text-decoration:none;transition:transform .18s,background .18s}
-.hero-action:hover{transform:translateY(-2px);background:#ffffff24}
-.hero-action.primary{background:#fff;color:#174c79;border-color:#fff}
-.hero-action.ai{background:#0b3157b8;border-color:#73b8e8}
-.hero-action.match{background:#ffffffed;color:#174c79;border-color:#fff}
-.hero-action-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#eaf3fb;color:#1767a9;font-size:17px}
-.hero-action.ai .hero-action-icon{background:#d5edff;color:#12588f}
+/* CareerPro personalised split-scene dashboard */
+.career-hero{--photo-deep:#553545;--photo-primary:#9b6077;--photo-accent:#d58fa7;--photo-light:#f7dfe7;--photo-ink:#532b3b;position:relative;display:grid;grid-template-columns:minmax(360px,48%) minmax(0,1fr);gap:0;min-height:390px;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--photo-primary) 30%,white);border-radius:20px;background:linear-gradient(110deg,var(--photo-deep),var(--photo-primary) 48%,var(--photo-light) 48%,#fff 100%);box-shadow:0 18px 42px #3b23301c}
+.career-visual{position:relative;min-height:390px;padding:22px;background:linear-gradient(145deg,var(--photo-deep),var(--photo-primary));overflow:hidden}
+.visual-room{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 75% 18%,var(--photo-light),transparent 40%),linear-gradient(135deg,var(--photo-primary),var(--photo-deep))}
+.visual-room:before{content:"";position:absolute;inset:0 0 36% 0;background:linear-gradient(90deg,#ffffff08,transparent 70%);border-bottom:8px solid #ffffff22}
+.visual-shelf{position:absolute;left:0;top:8%;width:33%;height:11%;border-bottom:8px solid #e8c7b7;background:#ffffff16;box-shadow:0 7px 12px #1c102522}
+.visual-shelf span,.visual-shelf i,.visual-shelf b{position:absolute;bottom:8px;width:10px;height:34px;border-radius:8px 8px 2px 2px;background:#f3e4d6;left:14%}
+.visual-shelf i{left:35%;height:25px;background:#b6c9a0}.visual-shelf b{left:59%;height:40px;background:#f0d7b9}
+.visual-plant{position:absolute;right:5%;top:12%;width:55px;height:85px}
+.visual-plant i{position:absolute;bottom:24px;left:24px;width:16px;height:43px;border-radius:100% 0 100% 0;background:#809b75;transform:rotate(-35deg)}
+.visual-plant i:nth-child(2){left:7px;transform:rotate(-65deg);height:35px}.visual-plant i:nth-child(3){left:35px;transform:rotate(25deg);height:32px}
+.visual-plant span{position:absolute;bottom:0;left:12px;width:39px;height:28px;border-radius:4px 4px 10px 10px;background:#e5c7b5}
+.visual-brand-sign{position:absolute;right:10%;top:9%;width:125px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(145deg,#fff8f5,var(--photo-light));border:6px solid #d7b9aa;box-shadow:0 8px 20px #24152233;color:var(--photo-ink)}
+.visual-brand-sign span{font-size:13px}.visual-brand-sign strong{font:800 13px Manrope}.visual-brand-sign small{font-size:8px;letter-spacing:1.2px}
+.visual-photo{position:absolute;z-index:2;left:12%;top:17%;width:43%;height:62%;min-width:155px;max-width:230px;border:5px solid #fff;border-radius:110px 110px 18px 18px;overflow:hidden;background:linear-gradient(145deg,var(--photo-light),#fff);box-shadow:0 16px 30px #26132245;display:grid;place-items:center;color:var(--photo-primary);font:800 34px Manrope}
+.visual-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.visual-photo img[hidden]{display:none}
+.visual-desk{position:absolute;z-index:4;left:20%;right:2%;bottom:0;height:42%;background:linear-gradient(180deg,#b77d68,#74483f 78%,#4b302f);border-top:8px solid #e0b59e;box-shadow:0 -8px 18px #321e2430}
+.visual-laptop{position:absolute;left:13%;bottom:8%;width:72%;filter:drop-shadow(0 9px 10px #1c102255)}
+.visual-screen{height:150px;max-height:34vw;padding:10px;border:7px solid #283849;border-bottom:0;border-radius:12px 12px 2px 2px;background:#f7fbff;color:#203a53;overflow:hidden}
+.visual-screen-head{display:flex;align-items:center;gap:6px;border-bottom:1px solid #dce6ef;padding-bottom:6px}
+.visual-screen-head b{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--photo-primary);color:white;font-size:8px}
+.visual-screen-head strong{font:800 9px Manrope}.visual-screen-head em{color:var(--photo-accent);font-style:normal}.visual-screen-head small{margin-left:auto;font-size:6px;color:#7b8da0;font-weight:800}
+.visual-screen-body{display:flex;gap:8px;padding-top:8px}
+.visual-steps{width:23%;display:flex;flex-direction:column;gap:6px;color:#fff;font-size:7px}
+.visual-steps i{font-style:normal;width:14px;height:14px;display:grid;place-items:center;border-radius:50%;background:#299b68}
+.visual-steps small{color:#617b91;font-size:6px}
+.visual-resume{flex:1;padding:3px 5px;border-radius:5px;background:white;box-shadow:0 1px 5px #18344a12}
+.visual-resume b{display:block;font:800 8px Manrope;margin-bottom:5px}.visual-resume small{display:block;color:var(--photo-primary);font-size:5px;font-weight:800;margin:4px 0}
+.visual-resume i{display:block;width:95%;height:3px;border-radius:4px;background:#cbd8e3;margin:3px 0}.visual-resume i:nth-of-type(2){width:74%}.visual-resume i:nth-of-type(3){width:84%}
+.visual-resume span{display:block;margin-top:5px;padding:4px;border-radius:3px;background:color-mix(in srgb,var(--photo-light) 65%,white);color:var(--photo-ink);font-size:5px;font-weight:800}
+.visual-keyboard{position:relative;height:17px;width:calc(72% + 25px);margin-left:calc(13% - 12px);background:linear-gradient(#e8edf2,#8796a4);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
+.visual-keyboard i{position:absolute;left:28%;top:3px;width:43%;height:4px;background:repeating-linear-gradient(90deg,#667887 0 4px,transparent 4px 7px)}
+.visual-keyboard span{position:absolute;left:42%;bottom:2px;width:20%;height:4px;border:1px solid #6c7e8b;border-radius:2px}
+.visual-cup{position:absolute;right:5%;bottom:4%;width:37px;height:35px;border-radius:3px 3px 10px 10px;background:#fff3e9;color:var(--photo-primary);display:grid;place-items:center;font:800 8px Manrope;box-shadow:0 5px 9px #281a1933}
+.visual-cup:after{content:"";position:absolute;right:-9px;top:7px;width:12px;height:14px;border:3px solid #fff3e9;border-left:0;border-radius:0 10px 10px 0}
+.visual-caption{position:absolute;z-index:5;left:8%;top:5%;padding:7px 11px;border-radius:22px;background:#fff;color:var(--photo-ink);font-size:8px;font-weight:800;box-shadow:0 5px 15px #24152220}
+.visual-caption span{color:var(--photo-primary);margin-right:5px}
+.career-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px clamp(22px,3.2vw,52px);background:linear-gradient(145deg,#fffafc,#fff 60%,var(--photo-light))}
+.welcome-copy .eyebrow{font-size:9px;letter-spacing:1.7px;color:var(--photo-primary);font-weight:800}
+.welcome-copy h1{font:800 clamp(27px,3vw,42px) Manrope;line-height:1.1;letter-spacing:-1px;margin:8px 0;color:var(--photo-ink)}
+.welcome-copy h1 span{display:block}
+.welcome-copy h2{font:700 clamp(15px,1.8vw,23px) Manrope;color:var(--photo-ink);margin:8px 0}
+.welcome-copy p{font-size:10px;color:#718094;overflow-wrap:anywhere}
+.hero-promise{margin-top:8px;padding-left:13px;border-left:4px solid var(--photo-primary);color:#4f4050;font-size:13px;line-height:1.55;max-width:520px}
+.hero-actions{display:grid;gap:9px}
+.hero-action{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--photo-primary) 38%,white);border-radius:12px;background:#fff;color:var(--photo-ink);text-decoration:none;box-shadow:0 4px 13px #3d23300a;transition:transform .18s,box-shadow .18s}
+.hero-action:hover{transform:translateY(-2px);box-shadow:0 8px 20px #3d233018}
+.hero-action.primary{background:linear-gradient(110deg,var(--photo-primary),var(--photo-deep));color:#fff;border-color:var(--photo-primary)}
+.hero-action.ai{background:color-mix(in srgb,var(--photo-light) 35%,white);color:var(--photo-ink)}
+.hero-action.match{background:#fff;color:var(--photo-ink)}
+.hero-action-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--photo-light) 70%,white);color:var(--photo-primary);font-size:18px}
+.hero-action.primary .hero-action-icon{background:#ffffff25;color:#fff}
 .hero-action>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}
-.hero-action strong{font:800 10px Manrope,sans-serif}
-.hero-action small{font-size:8px;opacity:.8;line-height:1.35}
-.hero-action>b{margin-left:auto;font-size:14px}
-.hero-profile-link{justify-self:end;color:#d9ecfb;font-size:9px;font-weight:700;padding:3px 4px;text-decoration:none}
+.hero-action strong{font:800 11px Manrope}.hero-action small{font-size:8px;opacity:.78;line-height:1.35}
+.hero-action>b{margin-left:auto;font-size:20px;color:var(--photo-primary)}.hero-action.primary>b{color:#fff}
+.hero-feature-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--photo-primary);font-size:8px;font-weight:800;flex-wrap:wrap}
+.hero-feature-row i{height:20px;width:1px;background:color-mix(in srgb,var(--photo-primary) 35%,white)}
+.hero-profile-link{align-self:flex-end;color:var(--photo-primary);font-size:9px;font-weight:800;text-decoration:none}
 .hero-profile-link span{margin-left:5px}
-.career-hero.has-profile-photo{--photo-deep:#563747;--photo-primary:#9b6178;--photo-accent:#d99aae;--photo-light:#f4dce5}
-.career-hero.has-profile-photo .scene-photo-frame{box-shadow:0 15px 32px #05284866,0 0 0 5px #ffffff22}
-@media(max-width:1050px){.career-hero{grid-template-columns:210px minmax(240px,1fr);gap:20px}.career-scene{grid-row:1/3;grid-column:1;height:220px}.hero-main{grid-column:2}.hero-actions{grid-column:2;grid-template-columns:1fr 1fr}.hero-profile-link{grid-column:1/-1;justify-self:start}}
-@media(max-width:650px){.career-hero{grid-template-columns:1fr;padding:20px 17px;gap:15px}.career-scene{grid-column:1;grid-row:auto;height:185px;width:100%;max-width:280px;margin:auto}.scene-photo-frame{width:126px;height:148px;left:18px;bottom:35px}.scene-desk{left:90px;height:90px}.laptop-screen{width:135px;height:68px}.laptop-base{width:165px}.hero-main,.hero-actions{grid-column:1}.welcome-copy h1{font-size:25px}.hero-promise{font-size:11px}.hero-actions{grid-template-columns:1fr}.hero-trust{font-size:8px}}
-
-/* Make the customer appear to be actively working at their laptop */
-.career-scene{height:245px;isolation:isolate}
-.scene-photo-frame{left:14px;bottom:40px;width:164px;height:194px;border-radius:82px 82px 18px 18px;object-position:center top;z-index:2}
-.scene-desk{left:82px;right:-4px;height:132px;bottom:-2px;z-index:4}
-.scene-arms{position:absolute;inset:0;z-index:1;pointer-events:none}
-.arm-left,.arm-right{position:absolute;top:49px;width:105px;height:27px;border-radius:22px;background:linear-gradient(180deg,#f1c9ad,#d99f82);box-shadow:inset 0 2px 3px #ffffff70,0 4px 7px #233c5730}
-.arm-left{left:3px;transform:rotate(-17deg);transform-origin:right center}
-.arm-right{right:3px;transform:rotate(17deg);transform-origin:left center}
-.hand-left,.hand-right{position:absolute;top:48px;width:34px;height:22px;border-radius:15px;background:linear-gradient(180deg,#f4d4bd,#d9a184);z-index:3}
-.hand-left{left:71px;transform:rotate(12deg)}.hand-right{right:71px;transform:rotate(-12deg)}
-.scene-laptop{z-index:4;left:24px;right:0;bottom:0;filter:drop-shadow(0 10px 10px #05284855)}
-.laptop-screen{position:relative;width:178px;height:104px;margin:auto;padding:7px 9px;border:5px solid #263b54;border-bottom:0;border-radius:10px 10px 2px 2px;background:linear-gradient(145deg,#fbfdff,#e5eff8);color:#173b61;display:block;text-align:left;overflow:hidden}
-.screen-topbar{display:flex;align-items:center;gap:5px;height:17px;border-bottom:1px solid #d9e5ef;padding-bottom:4px}
-.laptop-brand{width:14px;height:14px;flex:none;border-radius:4px;font-size:7px}
-.screen-topbar strong{font:800 8px Manrope}.screen-topbar em{color:var(--photo-accent);font-style:normal}
-.screen-topbar small{margin-left:auto;font-size:5px;color:#7b8da0;font-weight:800;letter-spacing:.4px}
-.screen-workspace{display:flex;gap:6px;padding-top:6px;height:73px}
-.screen-sidebar{width:22px;flex:none;border-radius:3px;background:#dce8f2;padding:5px 3px;display:flex;flex-direction:column;gap:5px}
-.screen-sidebar i{height:3px;border-radius:4px;background:#8ca8c0}
-.screen-sidebar i:first-child{background:var(--photo-primary)}
-.screen-document{flex:1;min-width:0;padding:2px 3px}
-.screen-document b{display:block;font:800 6px Manrope;color:#234765;margin-bottom:4px}
-.screen-line{display:block;height:3px;width:76%;margin:3px 0;border-radius:4px;background:#cbd9e6}
-.screen-line.long{width:96%}.screen-line.medium{width:58%}
-.screen-section{display:block;margin-top:5px;font-size:4px;font-weight:800;letter-spacing:.5px;color:#54728e}
-.screen-ai-tip{margin-top:5px;padding:3px 4px;border-radius:3px;background:#f6e8ee;color:#7c4b60;font-size:4px;font-weight:800}
-.laptop-hinge{width:178px;height:3px;margin:auto;background:#8b9eb1}
-.laptop-base{position:relative;width:218px;height:12px;margin:auto;background:linear-gradient(#dce7f0,#8298ad);border-radius:1px 1px 12px 12px;display:flex;justify-content:center}
-.keyboard-grid{position:absolute;top:2px;width:75px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#6e8295 0 3px,transparent 3px 5px)}
-.trackpad{position:absolute;top:2px;left:calc(50% + 43px);width:24px;height:5px;border:1px solid #8298ad;border-radius:2px}
-.scene-note{z-index:5;right:0;top:3px}
-@media(max-width:1050px){.career-scene{height:235px}.scene-photo-frame{width:143px;height:174px;left:7px}.scene-desk{left:65px}.scene-laptop{left:16px}.laptop-screen{width:160px}.laptop-hinge{width:160px}.laptop-base{width:195px}.screen-workspace{height:73px}}
-@media(max-width:650px){.career-scene{height:205px;max-width:290px}.scene-photo-frame{width:126px;height:148px;left:8px;bottom:35px}.scene-desk{left:72px;height:108px}.scene-laptop{left:13px}.laptop-screen{width:140px;height:84px}.laptop-hinge{width:140px}.laptop-base{width:170px}.scene-arms .arm-left,.scene-arms .arm-right{top:40px;width:78px;height:21px}.hand-left,.hand-right{top:40px}.screen-workspace{height:55px}.screen-ai-tip{display:none}}
+.career-hero.has-profile-photo .visual-photo{box-shadow:0 16px 30px #26132245,0 0 0 5px color-mix(in srgb,var(--photo-light) 55%,white)}
+@media(max-width:1000px){.career-hero{grid-template-columns:42% 58%}.career-visual{min-height:360px}.visual-photo{left:7%;width:52%;height:57%}.visual-brand-sign{right:5%;width:105px}.career-content{padding:25px 22px}.visual-screen{height:130px}}
+@media(max-width:700px){.career-hero{grid-template-columns:1fr}.career-visual{min-height:310px}.visual-photo{left:12%;top:12%;width:40%;height:60%;max-width:190px}.visual-brand-sign{right:10%;top:8%}.visual-desk{left:19%;height:43%}.visual-screen{height:125px;max-height:none}.career-content{padding:24px 18px}.welcome-copy h1{font-size:29px}.hero-feature-row{justify-content:flex-start}.hero-feature-row i{margin:0 4px}}
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -228,36 +217,44 @@ body{background:#f3f6fa}
 </div></header>
 <main class="dash">
 <section class="welcome career-hero" id="customer-profile">
-  <div class="career-scene">
-    <div class="scene-glow"></div>
-    <div class="scene-photo-frame" id="customerAvatar" aria-label="Customer profile photo">
-      <span id="customerInitials">CP</span><img id="customerPhoto" alt="Your profile photo" hidden>
-    </div>
-    <div class="scene-desk">
-      <div class="scene-arms" aria-hidden="true"><span class="arm-left"></span><span class="arm-right"></span><span class="hand-left"></span><span class="hand-right"></span></div>
-      <div class="scene-laptop">
-        <div class="laptop-screen">
-          <div class="screen-topbar"><span class="laptop-brand">CP</span><strong>CareerPro <em>AI</em></strong><small>RESUME STUDIO</small></div>
-          <div class="screen-workspace"><div class="screen-sidebar"><i></i><i></i><i></i><i></i></div><div class="screen-document"><b>My Professional Resume</b><span class="screen-line long"></span><span class="screen-line"></span><span class="screen-section">PROFILE SUMMARY</span><span class="screen-line long"></span><span class="screen-line medium"></span><div class="screen-ai-tip">✦ AI suggestion: Strengthen your profile</div></div></div>
-        </div>
-        <div class="laptop-hinge"></div><div class="laptop-base"><span class="keyboard-grid"></span><span class="trackpad"></span></div>
+  <div class="career-visual">
+    <div class="visual-room">
+      <div class="visual-shelf"><span></span><i></i><b></b></div>
+      <div class="visual-plant"><i></i><i></i><i></i><span></span></div>
+      <div class="visual-brand-sign"><span>✦</span><strong>CareerPro</strong><small>by Sharma</small></div>
+      <div class="visual-photo" id="customerAvatar" aria-label="Customer profile photo">
+        <span id="customerInitials">CP</span><img id="customerPhoto" alt="Your profile photo" hidden>
       </div>
-      <div class="scene-note"><span>✦</span> Your AI career partner</div>
+      <div class="visual-desk">
+        <div class="visual-laptop">
+          <div class="visual-screen">
+            <div class="visual-screen-head"><b>CP</b><strong>CareerPro <em>AI</em></strong><small>RESUME STUDIO</small></div>
+            <div class="visual-screen-body">
+              <div class="visual-steps"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><small>Preview</small></div>
+              <div class="visual-resume"><b>My Professional Resume</b><small>PROFILE SUMMARY</small><i></i><i></i><i></i><small>WORK EXPERIENCE</small><i></i><i></i><span>✦ AI suggestion: Improve your profile summary</span></div>
+            </div>
+          </div>
+          <div class="visual-keyboard"><i></i><span></span></div>
+        </div>
+        <div class="visual-cup">CP</div>
+      </div>
+      <div class="visual-caption"><span>✦</span> Your personal AI career workspace</div>
     </div>
   </div>
-  <div class="hero-main">
+  <div class="career-content">
     <div class="welcome-copy">
-      <div class="eyebrow" id="heroEyebrow">YOUR PERSONAL CAREER SPACE</div>
-      <h1 id="heroTitle">Welcome, <span id="customerName">Customer</span></h1>
+      <div class="eyebrow" id="heroEyebrow">YOUR CAREER JOURNEY, PERSONALISED</div>
+      <h1 id="heroTitle">Welcome back, <span id="customerName">Customer</span></h1>
+      <h2>Your Personal AI Career Assistant</h2>
       <p id="welcome">Loading your account…</p>
-      <div class="hero-promise" id="heroPromise">Build a stronger resume, prepare for interviews and move forward with confidence.</div>
-      <div class="hero-trust"><span>✓ AI-powered resume support</span><span>✓ Personalised interview practice</span></div>
+      <div class="hero-promise" id="heroPromise">Build a job-ready resume, practise for interviews and take the next step in your career with CareerPro AI.</div>
     </div>
-  </div>
-  <div class="hero-actions">
-    <a class="hero-action primary" href="resume-builder.html"><span class="hero-action-icon">▤</span><span><strong>Build / Update My Resume</strong><small>Create a stronger professional profile</small></span><b>↗</b></a>
-    <a class="hero-action ai" href="interview-prep.html"><span class="hero-action-icon">✦</span><span><strong>Practice with CareerPro AI</strong><small>Prepare for your next interview</small></span><b>↗</b></a>
-    <a class="hero-action match" href="ats-pricing.html"><span class="hero-action-icon">◎</span><span><strong>Check ATS Readiness</strong><small>Improve your resume match</small></span><b>↗</b></a>
+    <div class="hero-actions">
+      <a class="hero-action primary" href="resume-builder.html"><span class="hero-action-icon">▤</span><span><strong>Build / Update My Resume</strong><small>Create a professional, ATS-friendly resume</small></span><b>›</b></a>
+      <a class="hero-action ai" href="interview-prep.html"><span class="hero-action-icon">✦</span><span><strong>Practice with CareerPro AI</strong><small>Get role-based interview questions & answers</small></span><b>›</b></a>
+      <a class="hero-action match" href="ats-pricing.html"><span class="hero-action-icon">◎</span><span><strong>Check ATS Readiness</strong><small>See how well your resume matches jobs</small></span><b>›</b></a>
+    </div>
+    <div class="hero-feature-row"><span>✦ AI-Powered Resume</span><i></i><span>▣ Interview Preparation</span><i></i><span>▥ Job Match & Guidance</span></div>
     <a class="hero-profile-link" href="account.html">Edit my profile <span>→</span></a>
   </div>
 </section>
@@ -286,5 +283,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=18"></script>
+<script type="module" src="dashboard.js?v=19"></script>
 </body></html>
