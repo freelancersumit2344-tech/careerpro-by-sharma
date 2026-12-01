@@ -338,6 +338,90 @@ body{background:#f3f6fa}
  .hero-feature-row i{display:none}
 }
 
+
+/* Reference-match refinement: compact editorial banner, not tall dashboard tiles */
+.career-hero{
+  --photo-deep:#3f164d;--photo-primary:#b51d79;--photo-accent:#ee65b7;
+  --photo-light:#fde7f4;--photo-ink:#32103f;
+  grid-template-columns:minmax(310px,34%) minmax(0,1fr);
+  height:396px;min-height:396px;max-height:396px;
+  background:linear-gradient(105deg,var(--photo-deep) 0%,var(--photo-primary) 34%,#fff 34%,#fff8fc 100%);
+  border:1px solid #edc7df;border-radius:16px;box-shadow:0 12px 32px #56143c16;
+}
+.career-visual{height:396px;min-height:396px;background:linear-gradient(145deg,#63305f,#b66e9d)}
+.visual-room{background:radial-gradient(ellipse at 78% 12%,#ffe5f4,transparent 42%),linear-gradient(135deg,#c58eae,#4d2a53)}
+.visual-room:before{border-bottom-color:#ffffff35}
+.visual-brand-sign{background:linear-gradient(145deg,#fff,#ffe8f4);border-color:#dfb6cf;color:#672454}
+.visual-photo{border-radius:110px 110px 18px 18px;border:5px solid #fff;box-shadow:0 12px 28px #2d123b40}
+.visual-desk{background:linear-gradient(180deg,#c28b7d,#704b50 78%,#4b303d);border-top-color:#f0c4d8}
+.visual-screen-head b{background:#b51d79}
+.visual-resume small{color:#b51d79}
+.visual-resume span{background:#fde7f4;color:#63214f}
+.visual-caption{background:#fff8fd;color:#532044}
+.visual-caption span{color:#c51b80}
+.career-content{
+  height:396px;min-height:396px;max-height:396px;
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  gap:12px;padding:22px clamp(20px,2.3vw,38px);
+  background:linear-gradient(120deg,#fff 0%,#fffafd 65%,#fdebf5 100%);
+}
+.welcome-copy{flex:0 0 auto}
+.welcome-copy .eyebrow{font-size:8px;letter-spacing:1.8px;color:#9b5c88}
+.welcome-copy h1{font-size:clamp(28px,2.9vw,42px);line-height:1.04;margin:5px 0;color:#32103f}
+.welcome-copy h1 span{display:inline;color:#c41475}
+.welcome-copy h2{font-size:clamp(15px,1.45vw,21px);margin:5px 0;color:#572044}
+.welcome-copy p{font-size:9px;margin:3px 0;color:#8a7184}
+.hero-promise{font-size:11px;line-height:1.35;margin-top:6px;padding-left:12px;border-left:4px solid #d51b87;color:#65445d;max-width:900px}
+.hero-actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+  gap:10px;flex:0 0 auto;height:auto;min-height:0;
+}
+.hero-action{
+  display:flex;flex-direction:row;align-items:center;align-self:stretch;
+  min-height:82px;height:auto;padding:11px 10px;gap:8px;
+  border:1px solid #e8c4dd;border-radius:12px;background:#fff;
+  color:#45163d;box-shadow:0 5px 14px #7424510c;
+}
+.hero-action.primary{background:linear-gradient(145deg,#ed319a,#a90061);border-color:#bc176f;color:#fff}
+.hero-action.ai{background:linear-gradient(145deg,#fff,#f6e8ff);border-color:#d7b7ec;color:#42164f}
+.hero-action.match{background:linear-gradient(145deg,#fff,#fff0f7);border-color:#f0bfd9;color:#551b43}
+.hero-action-icon{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#fff0f8;color:#b51d79;font-size:16px}
+.hero-action.primary .hero-action-icon{background:#ffffff2a;color:#fff}
+.hero-action.ai .hero-action-icon{background:#eadbff;color:#682b87}
+.hero-action>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.hero-action strong{font:800 10px Manrope,sans-serif;line-height:1.25}
+.hero-action small{font-size:8px;line-height:1.35;opacity:.88}
+.hero-action>b{margin-left:auto;font-size:17px}
+.hero-feature-row{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;
+  gap:5px;margin-top:0;color:#5a3151;font-size:8px;text-align:center;
+}
+.hero-feature-row span{padding:4px 2px;border-right:1px solid #e9c5dc;line-height:1.35}
+.hero-feature-row span:last-child{border-right:0}
+.hero-feature-row i{display:none}
+.hero-profile-link{align-self:flex-end;color:#9b477b;font-size:8px;margin-top:-8px}
+@media(max-width:1050px){
+ .career-hero{grid-template-columns:31% minmax(0,1fr)}
+ .career-content{padding:16px 14px;gap:9px}
+ .hero-actions{gap:6px}
+ .hero-action{padding:8px 6px;min-height:76px;gap:5px}
+ .hero-action-icon{width:29px;height:29px;flex-basis:29px}
+ .hero-action strong{font-size:9px}
+ .hero-action small{font-size:7px}
+ .hero-feature-row{font-size:7px}
+}
+@media(max-width:760px){
+ .career-hero{height:auto;max-height:none;min-height:0;grid-template-columns:1fr}
+ .career-visual{height:245px;min-height:245px}
+ .career-content{height:auto;min-height:0;max-height:none;padding:20px 16px}
+ .hero-actions{grid-template-columns:1fr}
+ .hero-action{min-height:60px;padding:10px}
+ .hero-action strong{font-size:11px}
+ .hero-action small{font-size:9px}
+ .hero-feature-row{grid-template-columns:repeat(2,minmax(0,1fr));font-size:8px}
+ .hero-feature-row span{border-right:0;border-bottom:1px solid #e9c5dc}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -398,7 +482,7 @@ body{background:#f3f6fa}
       <a class="hero-action ai" href="interview-prep.html"><span class="hero-action-icon">✦</span><span><strong>Practice with CareerPro AI</strong><small>Get role-based interview questions & answers</small></span><b>›</b></a>
       <a class="hero-action match" href="ats-pricing.html"><span class="hero-action-icon">◎</span><span><strong>Check ATS Readiness</strong><small>See how well your resume matches jobs</small></span><b>›</b></a>
     </div>
-    <div class="hero-feature-row"><span>✦ AI-Powered Resume</span><i></i><span>▣ Interview Preparation</span><i></i><span>▥ Job Match & Guidance</span></div>
+    <div class="hero-feature-row"><span>⚡ AI-Powered Resume</span><span>▣ Interview Preparation</span><span>▥ Job Match & Guidance</span><span>▤ Premium Templates</span><span>♢ Secure & Private</span></div>
     <a class="hero-profile-link" href="account.html">Edit my profile <span>→</span></a>
   </div>
 </section>
@@ -427,5 +511,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=24"></script>
+<script type="module" src="dashboard.js?v=25"></script>
 </body></html>
