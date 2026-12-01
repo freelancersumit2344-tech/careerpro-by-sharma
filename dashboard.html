@@ -249,6 +249,30 @@ body{background:#f3f6fa}
  .hero-action{min-height:0}
 }
 
+
+/* Further reduce hero height while retaining the wide split layout */
+.career-hero{min-height:250px}
+.career-visual{min-height:250px}
+.visual-screen{height:92px}
+.career-content{padding-top:16px;padding-bottom:16px;gap:9px}
+.welcome-copy h1{margin:5px 0}
+.welcome-copy h2{margin:4px 0}
+.hero-promise{margin-top:5px;font-size:11px;line-height:1.4}
+.hero-action{min-height:68px;padding:9px 10px;gap:8px}
+.hero-action-icon{width:32px;height:32px;flex-basis:32px}
+.hero-feature-row{font-size:9px}
+@media(max-width:1100px){
+ .career-hero{min-height:260px}
+ .career-visual{min-height:260px}
+ .visual-screen{height:88px}
+ .hero-action{min-height:0}
+}
+@media(max-width:700px){
+ .career-hero{min-height:0}
+ .career-visual{min-height:240px}
+ .career-content{padding:18px 15px}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -338,5 +362,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=22"></script>
+<script type="module" src="dashboard.js?v=23"></script>
 </body></html>
