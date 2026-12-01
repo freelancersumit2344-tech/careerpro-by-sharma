@@ -229,6 +229,26 @@ body{background:#f3f6fa}
  .hero-feature-row{justify-content:flex-start}
 }
 
+
+/* Compact-height wide hero: keep the horizontal layout without excess vertical space */
+.career-hero{min-height:320px}
+.career-visual{min-height:320px}
+.visual-screen{height:118px}
+.career-content{padding-top:22px;padding-bottom:22px;gap:12px}
+.hero-action{min-height:88px;padding:12px}
+.hero-feature-row{margin-top:0}
+@media(max-width:1100px){
+ .career-hero{min-height:320px}
+ .career-visual{min-height:320px}
+ .visual-screen{height:112px}
+}
+@media(max-width:700px){
+ .career-hero{min-height:0}
+ .career-visual{min-height:280px}
+ .career-content{padding:20px 16px}
+ .hero-action{min-height:0}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -318,5 +338,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=21"></script>
+<script type="module" src="dashboard.js?v=22"></script>
 </body></html>
