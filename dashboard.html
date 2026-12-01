@@ -171,6 +171,40 @@ body{background:#f3f6fa}
 .career-hero.has-profile-photo .scene-photo-frame{box-shadow:0 15px 32px #05284866,0 0 0 5px #ffffff22}
 @media(max-width:1050px){.career-hero{grid-template-columns:210px minmax(240px,1fr);gap:20px}.career-scene{grid-row:1/3;grid-column:1;height:220px}.hero-main{grid-column:2}.hero-actions{grid-column:2;grid-template-columns:1fr 1fr}.hero-profile-link{grid-column:1/-1;justify-self:start}}
 @media(max-width:650px){.career-hero{grid-template-columns:1fr;padding:20px 17px;gap:15px}.career-scene{grid-column:1;grid-row:auto;height:185px;width:100%;max-width:280px;margin:auto}.scene-photo-frame{width:126px;height:148px;left:18px;bottom:35px}.scene-desk{left:90px;height:90px}.laptop-screen{width:135px;height:68px}.laptop-base{width:165px}.hero-main,.hero-actions{grid-column:1}.welcome-copy h1{font-size:25px}.hero-promise{font-size:11px}.hero-actions{grid-template-columns:1fr}.hero-trust{font-size:8px}}
+
+/* Make the customer appear to be actively working at their laptop */
+.career-scene{height:245px;isolation:isolate}
+.scene-photo-frame{left:14px;bottom:40px;width:164px;height:194px;border-radius:82px 82px 18px 18px;object-position:center top;z-index:2}
+.scene-desk{left:82px;right:-4px;height:132px;bottom:-2px;z-index:4}
+.scene-arms{position:absolute;inset:0;z-index:1;pointer-events:none}
+.arm-left,.arm-right{position:absolute;top:49px;width:105px;height:27px;border-radius:22px;background:linear-gradient(180deg,#f1c9ad,#d99f82);box-shadow:inset 0 2px 3px #ffffff70,0 4px 7px #233c5730}
+.arm-left{left:3px;transform:rotate(-17deg);transform-origin:right center}
+.arm-right{right:3px;transform:rotate(17deg);transform-origin:left center}
+.hand-left,.hand-right{position:absolute;top:48px;width:34px;height:22px;border-radius:15px;background:linear-gradient(180deg,#f4d4bd,#d9a184);z-index:3}
+.hand-left{left:71px;transform:rotate(12deg)}.hand-right{right:71px;transform:rotate(-12deg)}
+.scene-laptop{z-index:4;left:24px;right:0;bottom:0;filter:drop-shadow(0 10px 10px #05284855)}
+.laptop-screen{position:relative;width:178px;height:104px;margin:auto;padding:7px 9px;border:5px solid #263b54;border-bottom:0;border-radius:10px 10px 2px 2px;background:linear-gradient(145deg,#fbfdff,#e5eff8);color:#173b61;display:block;text-align:left;overflow:hidden}
+.screen-topbar{display:flex;align-items:center;gap:5px;height:17px;border-bottom:1px solid #d9e5ef;padding-bottom:4px}
+.laptop-brand{width:14px;height:14px;flex:none;border-radius:4px;font-size:7px}
+.screen-topbar strong{font:800 8px Manrope}.screen-topbar em{color:var(--photo-accent);font-style:normal}
+.screen-topbar small{margin-left:auto;font-size:5px;color:#7b8da0;font-weight:800;letter-spacing:.4px}
+.screen-workspace{display:flex;gap:6px;padding-top:6px;height:73px}
+.screen-sidebar{width:22px;flex:none;border-radius:3px;background:#dce8f2;padding:5px 3px;display:flex;flex-direction:column;gap:5px}
+.screen-sidebar i{height:3px;border-radius:4px;background:#8ca8c0}
+.screen-sidebar i:first-child{background:var(--photo-primary)}
+.screen-document{flex:1;min-width:0;padding:2px 3px}
+.screen-document b{display:block;font:800 6px Manrope;color:#234765;margin-bottom:4px}
+.screen-line{display:block;height:3px;width:76%;margin:3px 0;border-radius:4px;background:#cbd9e6}
+.screen-line.long{width:96%}.screen-line.medium{width:58%}
+.screen-section{display:block;margin-top:5px;font-size:4px;font-weight:800;letter-spacing:.5px;color:#54728e}
+.screen-ai-tip{margin-top:5px;padding:3px 4px;border-radius:3px;background:#f6e8ee;color:#7c4b60;font-size:4px;font-weight:800}
+.laptop-hinge{width:178px;height:3px;margin:auto;background:#8b9eb1}
+.laptop-base{position:relative;width:218px;height:12px;margin:auto;background:linear-gradient(#dce7f0,#8298ad);border-radius:1px 1px 12px 12px;display:flex;justify-content:center}
+.keyboard-grid{position:absolute;top:2px;width:75px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#6e8295 0 3px,transparent 3px 5px)}
+.trackpad{position:absolute;top:2px;left:calc(50% + 43px);width:24px;height:5px;border:1px solid #8298ad;border-radius:2px}
+.scene-note{z-index:5;right:0;top:3px}
+@media(max-width:1050px){.career-scene{height:235px}.scene-photo-frame{width:143px;height:174px;left:7px}.scene-desk{left:65px}.scene-laptop{left:16px}.laptop-screen{width:160px}.laptop-hinge{width:160px}.laptop-base{width:195px}.screen-workspace{height:73px}}
+@media(max-width:650px){.career-scene{height:205px;max-width:290px}.scene-photo-frame{width:126px;height:148px;left:8px;bottom:35px}.scene-desk{left:72px;height:108px}.scene-laptop{left:13px}.laptop-screen{width:140px;height:84px}.laptop-hinge{width:140px}.laptop-base{width:170px}.scene-arms .arm-left,.scene-arms .arm-right{top:40px;width:78px;height:21px}.hand-left,.hand-right{top:40px}.screen-workspace{height:55px}.screen-ai-tip{display:none}}
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -200,7 +234,14 @@ body{background:#f3f6fa}
       <span id="customerInitials">CP</span><img id="customerPhoto" alt="Your profile photo" hidden>
     </div>
     <div class="scene-desk">
-      <div class="scene-laptop"><div class="laptop-screen"><span class="laptop-brand">CP</span><strong>CareerPro <em>AI</em></strong><small>Your next career move starts here</small><div class="laptop-progress"><i></i></div></div><div class="laptop-base"></div></div>
+      <div class="scene-arms" aria-hidden="true"><span class="arm-left"></span><span class="arm-right"></span><span class="hand-left"></span><span class="hand-right"></span></div>
+      <div class="scene-laptop">
+        <div class="laptop-screen">
+          <div class="screen-topbar"><span class="laptop-brand">CP</span><strong>CareerPro <em>AI</em></strong><small>RESUME STUDIO</small></div>
+          <div class="screen-workspace"><div class="screen-sidebar"><i></i><i></i><i></i><i></i></div><div class="screen-document"><b>My Professional Resume</b><span class="screen-line long"></span><span class="screen-line"></span><span class="screen-section">PROFILE SUMMARY</span><span class="screen-line long"></span><span class="screen-line medium"></span><div class="screen-ai-tip">✦ AI suggestion: Strengthen your profile</div></div></div>
+        </div>
+        <div class="laptop-hinge"></div><div class="laptop-base"><span class="keyboard-grid"></span><span class="trackpad"></span></div>
+      </div>
       <div class="scene-note"><span>✦</span> Your AI career partner</div>
     </div>
   </div>
@@ -245,5 +286,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=17"></script>
+<script type="module" src="dashboard.js?v=18"></script>
 </body></html>
