@@ -1274,14 +1274,14 @@ async function rewriteAIField(field,target,status,button){
  finally{button.disabled=false;}
 }
 function wireAIFieldButtons(){
- document.querySelectorAll('[data-ai-field]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-ai-field]').forEach(button=>{if(button.dataset.aiWired)return;button.dataset.aiWired='true';button.addEventListener('click',()=>{
   const field=button.dataset.aiField,target=field==='skills'?(button.id==='writeSoftSkillsWithAI'?$('softSkills'):$('competencies')):$(field);
   rewriteAIField(field,target,button.parentElement.nextElementSibling,button);
- }));
- document.querySelectorAll('[data-ai-experience]').forEach(button=>button.addEventListener('click',()=>{
+ });});
+ document.querySelectorAll('[data-ai-experience]').forEach(button=>{if(button.dataset.aiWired)return;button.dataset.aiWired='true';button.addEventListener('click',()=>{
   const card=button.closest('.repeat-card');
   rewriteAIField('experience',card?.querySelector('[data-key="details"]'),button.parentElement.nextElementSibling,button);
- }));
+ });});
 }
 
 async function writeSummaryWithAI(){
