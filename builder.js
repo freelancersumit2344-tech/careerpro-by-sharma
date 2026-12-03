@@ -15,8 +15,19 @@ let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
-const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']);
-const paidTemplatePlanCodes = new Set(['career_plus', 'career_pro', 'professional_monthly', 'professional_quarterly', 'professional_yearly', 'premium_monthly', 'premium_quarterly', 'premium_yearly']);
+const templateTier = {
+  classic: 0,
+  fresher: 1, graduate: 1, compact: 1, minimal: 1,
+  modern: 2, photo: 2, sidebar: 2, executive: 2, tech: 2,
+  'executive-photo': 3, creative: 3, elegant: 3, bold: 3, 'executive-teal': 3
+};
+const planTier = code => {
+  if (!code) return 0;
+  if (code.startsWith('starter_')) return 1;
+  if (code.startsWith('professional_') || code === 'career_plus') return 2;
+  if (code.startsWith('premium_') || code === 'career_pro') return 3;
+  return 0;
+};
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -34,24 +45,29 @@ async function loadCareerEntitlements() {
 }
 
 function applyCareerEntitlements() {
+  const tier = planTier(careerEntitlements?.planCode);
   document.querySelectorAll('.template').forEach(button => {
-    const premium = premiumTemplateNames.has(button.dataset.template);
-    button.disabled = premium && !paidTemplatePlanCodes.has(careerEntitlements?.planCode);
-    button.title = button.disabled ? 'Available with Standard or Premium plan' : '';
-    button.style.opacity = button.disabled ? '.45' : '';
+    const requiredTier = templateTier[button.dataset.template] ?? 3;
+    const locked = requiredTier > tier;
+    button.disabled = locked;
+    button.title = locked
+      ? (requiredTier === 1 ? 'Included with Starter, Professional and Premium' : requiredTier === 2 ? 'Included with Professional and Premium' : 'Included with Premium')
+      : 'Available with your plan';
+    button.style.opacity = locked ? '.48' : '';
+    button.dataset.requiredPlan = requiredTier === 1 ? 'Starter' : requiredTier === 2 ? 'Professional' : requiredTier === 3 ? 'Premium' : 'Free';
   });
   const fullViewButton = $('fullViewButton');
   if (fullViewButton) {
-    const allowed = paidTemplatePlanCodes.has(careerEntitlements?.planCode);
+    const allowed = tier >= 1;
     fullViewButton.disabled = !allowed;
-    fullViewButton.title = allowed ? 'Open an expanded live resume preview' : 'Full view is available with Standard and Premium plans';
+    fullViewButton.title = allowed ? 'Open an expanded live resume preview' : 'Full view is available with an active membership';
     fullViewButton.textContent = allowed ? '⛶ Full View' : '⛶ Full View · Paid';
   }
   const download = $('download');
   if (download) {
-    const allowed = !!careerEntitlements?.pdf_word_download;
+    const allowed = tier >= 1 && careerEntitlements?.pdf_word_download === true;
     download.disabled = !allowed;
-    download.textContent = allowed ? 'Download resume · Print / Save as PDF' : 'PDF / Word download · Standard plan';
+    download.textContent = allowed ? 'Download resume · PDF / Word' : 'PDF / Word download · Membership required';
   }
 }
 
@@ -1444,8 +1460,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // BUTTONS
   $('download')?.addEventListener('click', () => {
-    if (!careerEntitlements?.pdf_word_download) {
-      alert('PDF and Word downloads are available on Standard and Premium plans. Please upgrade from the pricing page.');
+    const tier = planTier(careerEntitlements?.planCode);
+    if (tier < 1 || careerEntitlements?.pdf_word_download !== true) {
+      alert('PDF and Word downloads are included with active Starter, Professional and Premium memberships. Please sign in and check your active subscription.');
       return;
     }
     window.print();
