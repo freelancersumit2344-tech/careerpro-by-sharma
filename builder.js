@@ -522,18 +522,23 @@ function parseResumeTextIntoBuilder(text) {
     .filter(x => /\b(certification|certified|certificate|POSH|SAP|SuccessFactors|GreytHR|Tally|Excel|Train.?the.?Trainer|TTT)\b/i.test(x))
     .join('\n');
   const achievements = extractSection(clean, ['executive contributions & operational milestones across the career','achievements','accomplishments']);
-  // Some two-column PDFs serialize the final Soft Skills and Education
-  // columns as one block headed "Soft Skills | Education". Keep that block
-  // out of Work Experience and read the left column as soft skills.
-  const combinedColumnsMatch = clean.match(/(?:^|\n)\s*Soft\s*Skills\s*\|\s*Education\s*(?:\n|$)/i);
+  // Handle two-column PDFs even when the heading is omitted or merged into
+  // neighbouring text by PDF.js. The qualification row is a reliable boundary.
+  const combinedColumnsMatch = clean.match(/Soft\s*Skills\s*\|\s*Education/i);
   const combinedColumnsText = combinedColumnsMatch
     ? clean.slice(combinedColumnsMatch.index + combinedColumnsMatch[0].length)
     : '';
-  const experienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history'])
-    .split(/(?:^|\n)\s*Soft\s*Skills\s*\|\s*Education\s*(?:\n|$)/i)[0];
+  const rawExperienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history']);
+  const educationRowPattern = /(?:bachelor|b\.\s?com|higher\s+secondary|secondary\s+(?:school\s+)?certificate|class\s*(?:10|12)|master|post.?graduate|diploma|degree|certificate)[^\n|]{0,100}\|[^\n|]{2,120}\|\s*(?:19|20)\d{2}/i;
+  const experienceBoundary = rawExperienceBlock.search(/Soft\s*Skills\s*\|\s*Education/i);
+  const qualificationBoundary = rawExperienceBlock.search(educationRowPattern);
+  const cutAt = experienceBoundary >= 0 ? experienceBoundary : qualificationBoundary;
+  const experienceBlock = cutAt >= 0 ? rawExperienceBlock.slice(0, cutAt).trim() : rawExperienceBlock;
   const educationBlock = extractSection(clean, ['education','educational qualifications','academic qualifications']);
   const softSkillsRaw = combinedColumnsText
-    ? combinedColumnsText.split(/\r?\n/).map(line => line.split('|')[0].trim()).filter(Boolean).join('\n')
+    ? combinedColumnsText.split(/\r?\n/).map(line => line.split('|')[0].trim()).filter(Boolean)
+        .filter(line => !/\b(bachelor|commerce|higher secondary|secondary certificate|university|state board|school|education|19\d{2}|20\d{2}|certificate|diploma|degree)\b/i.test(line))
+        .join('\n')
     : extractSection(clean, ['soft skills']);
   const softSkills = softSkillsRaw.split(/\r?\n|\s{2,}/).map(x => x.trim()).filter(Boolean)
     .filter(x => !/\b(bachelor|commerce|university|higher secondary|state board|school|education|20\d{2}|certificate|certification|operational milestones|streamlined HR operations)\b/i.test(x))
