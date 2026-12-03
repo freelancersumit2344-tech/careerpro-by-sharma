@@ -79,22 +79,33 @@ if (!session) {
   $('customerInitials').textContent = initials;
   $('headerCustomerInitials').textContent = initials;
   const workspacePhoto = $('customerPhoto');
-  workspacePhoto.addEventListener('load', () => applyPhotoTheme(workspacePhoto, $('customer-profile')), { once:true });
-  if (workspacePhoto.complete && workspacePhoto.naturalWidth) applyPhotoTheme(workspacePhoto, $('customer-profile'));
+  const hero = $('customer-profile');
+  const setPhoto = (photo, initialsEl, url, isHero = false) => {
+    if (!photo || !url) return;
+    photo.addEventListener('error', () => {
+      photo.hidden = true;
+      if (initialsEl) initialsEl.hidden = false;
+      if (isHero) hero.classList.remove('has-profile-photo');
+    }, { once:true });
+    if (isHero) {
+      // Set CORS before src so the image can also drive the banner's colour theme.
+      photo.crossOrigin = 'anonymous';
+      photo.addEventListener('load', () => applyPhotoTheme(photo, hero), { once:true });
+    }
+    photo.src = url;
+    photo.hidden = false;
+    if (initialsEl) initialsEl.hidden = true;
+    if (isHero) hero.classList.add('has-profile-photo');
+    if (isHero && photo.complete && photo.naturalWidth) applyPhotoTheme(photo, hero);
+  };
   if (photoUrl) {
-    [['headerCustomerPhoto','headerCustomerInitials']].forEach(([photoId,initialsId]) => {
-      const photo = $(photoId);
-      photo.addEventListener('error', () => { photo.hidden = true; $(initialsId).hidden = false; }, { once:true });
-      if (photoId === 'customerPhoto') {
-        // Enable CORS before setting src so canvas can sample the customer's hosted photo.
-        photo.crossOrigin = 'anonymous';
-        photo.addEventListener('load', () => applyPhotoTheme(photo, $('customer-profile')), { once:true });
-      }
-      photo.src = photoUrl;
-      photo.hidden = false;
-      $(initialsId).hidden = true;
-      if (photoId === 'customerPhoto' && photo.complete && photo.naturalWidth) applyPhotoTheme(photo, $('customer-profile'));
-    });
+    // The storage object is overwritten at the same public URL; bust browser/CDN cache after profile changes.
+    const freshPhotoUrl = photoUrl + (photoUrl.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(session.user.updated_at || Date.now());
+    setPhoto(workspacePhoto, $('customerInitials'), freshPhotoUrl, true);
+    setPhoto($('headerCustomerPhoto'), $('headerCustomerInitials'), freshPhotoUrl);
+  } else {
+    workspacePhoto.addEventListener('load', () => applyPhotoTheme(workspacePhoto, hero), { once:true });
+    if (workspacePhoto.complete && workspacePhoto.naturalWidth) applyPhotoTheme(workspacePhoto, hero);
   }
   await loadResumes();
   // Render the saved subscription immediately; remote sync must not block the dashboard.
