@@ -78,7 +78,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
 <article class="paper" id="letter" contenteditable="true" aria-label="Editable cover letter preview"><div class="letter-accent"></div><div class="letter-inner"><div class="letter-topline"><div class="letter-identity"><div class="letter-brandmark">CP</div><div><div class="letter-name">Your Name</div><div class="letter-contact">Your email or phone</div></div></div><div class="letter-tag">COVER LETTER</div></div><div class="letter-meta"><div class="letter-recipient"><strong>APPLICATION TO</strong>Hiring Manager<br>Company Name</div><div class="letter-date" id="letterDate"></div></div><div class="letter-subject"><small>RE: APPLICATION FOR</small>Your Target Role</div><p class="salutation">Dear Hiring Manager,</p><p class="placeholder">Your professionally formatted cover letter will appear here after you complete the details and select “Prepare cover letter”. You can edit the draft directly in this preview.</p><div class="letter-signoff"><span>Sincerely,</span><strong>Your Name</strong></div></div><div class="letter-footer">CAREERPRO BY SHARMA · PROFESSIONAL APPLICATION DOCUMENT</div></article>
 <p class="note">Tip: Select “Print / Save PDF” and choose “Save as PDF” in your browser's print window.</p></section>
 </main>
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const supabase=createClient("https://jmqkwxufvjvxwzankldy.supabase.co","sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt");
 (function(){
  const $=id=>document.getElementById(id);
  const fields=["fullName","email","jobTitle","company","hiringManager","jobDescription","experience","strengths","tone"];
@@ -153,10 +155,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
    status.textContent="Text extracted from "+file.name+". Please review it and correct any formatting before continuing.";
   }catch(err){status.textContent=err.message||"Could not extract this file. Please paste the JD text instead.";}
  });
- $("generate").addEventListener("click",()=>{
+ $("generate").addEventListener("click",async()=>{
   const name=$("fullName").value.trim()||"Your Name", title=$("jobTitle").value.trim()||"the advertised position", company=$("company").value.trim()||"your organisation", manager=$("hiringManager").value.trim()||"Hiring Manager", exp=$("experience").value.trim(), skills=$("strengths").value.trim(), tone=$("tone").value;
   const jd=$("jobDescription").value.trim();
   if(!exp&&!skills){$("recommendations").scrollIntoView({behavior:"smooth",block:"center"});$("experience").focus();return;}
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){alert("Please sign in to use your CareerPro Cover Letter allowance.");location.href="auth.html?next="+encodeURIComponent("cover-letter.html");return;}
+  const {data:usageRows,error:usageError}=await supabase.rpc("careerpro_consume_feature",{p_feature_code:"cover_letter"});
+  const usage=Array.isArray(usageRows)?usageRows[0]:usageRows;
+  if(usageError||!usage?.allowed){alert(usage?.reason||"Your Cover Letter allowance is unavailable or has been used for this month.");return;}
   const opening=tone==="warm"?"I was pleased to learn about this opportunity and would welcome the chance to contribute to your team.":tone==="concise"?"I am applying for this opportunity and believe my relevant experience aligns with the role.":tone==="leadership"?"I am interested in bringing my experience, ownership and leadership approach to this opportunity.":"I am writing to express my interest in this opportunity. My experience and strengths align with the needs of the role.";
   const expText=exp||"My relevant strengths include "+skills+".";
   const skillText=skills?" The strengths I would bring include "+skills+".":"";
