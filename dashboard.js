@@ -67,7 +67,8 @@ if (!session) {
     identity.avatar_url || identity.picture || identity.photo_url || '';
   $('customerName').textContent = customerName;
   $('headerCustomerName').textContent = customerName;
-  $('welcome').textContent = session.user.email || '';
+  $('welcome').textContent = '';
+  $('welcome').hidden = true;
   const hasProfilePhoto = Boolean(photoUrl);
   $('customer-profile').classList.toggle('has-profile-photo', hasProfilePhoto);
   $('heroTitle').innerHTML = hasProfilePhoto
