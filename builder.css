@@ -666,3 +666,38 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   .paper.template-executive-teal .resume-header{margin:0 -17mm 7mm!important;padding:7mm 17mm!important}
   .paper.template-executive-teal .resume-photo{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
 }
+
+
+/* Optional profile photo support for every resume design.
+   Existing dedicated photo layouts (Professional Photo, Executive Photo,
+   Executive Teal) retain their own sizing and positioning. */
+.paper:not(.template-photo):not(.template-executive-photo):not(.template-executive-teal) .resume-photo.visible{
+  display:block!important;
+  width:76px!important;height:86px!important;flex:0 0 76px!important;
+  object-fit:cover!important;border:2px solid #e2e9f0!important;
+  border-radius:7px!important;margin:0 15px 0 0!important;
+  align-self:center!important;grid-column:auto!important;grid-row:auto!important;
+}
+.paper.template-executive .resume-header:has(.resume-photo.visible),
+.paper.template-elegant .resume-header:has(.resume-photo.visible){
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+}
+.paper.template-executive .resume-photo.visible,
+.paper.template-elegant .resume-photo.visible{
+  width:78px!important;height:78px!important;border-radius:50%!important;
+  margin:0 auto 12px!important;border:3px solid var(--resume-rule,#dbe3ea)!important;
+}
+.paper.template-modern .resume-photo.visible,
+.paper.template-sidebar .resume-photo.visible,
+.paper.template-fresher .resume-photo.visible,
+.paper.template-creative .resume-photo.visible,
+.paper.template-bold .resume-photo.visible{
+  border-color:rgba(255,255,255,.8)!important;
+}
+.paper.template-minimal .resume-photo.visible,
+.paper.template-compact .resume-photo.visible,
+.paper.template-classic .resume-photo.visible,
+.paper.template-tech .resume-photo.visible,
+.paper.template-graduate .resume-photo.visible{
+  border-radius:4px!important;
+}

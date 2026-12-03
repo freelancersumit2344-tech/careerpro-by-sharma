@@ -32,7 +32,7 @@
         return '<div class="resume-sheet-mini layout-compact"><header class="rs-head"><div class="rs-name">ALEX MORGAN</div>'+role+contact+'</header><main>'+summary+experience+skills+education+credentials+'</main></div>';
       }
       var cls = ({modern:'modern',photo:'photo',sidebar:'sidebar',executive:'executive',fresher:'fresher',classic:'classic',tech:'tech',creative:'creative',elegant:'elegant',graduate:'graduate',bold:'bold'})[id] || 'classic';
-      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+((cls==='photo')?'<span class="rs-photo"><i></i></span>':'')+'<div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div>'+summary+experience+education+skills+credentials+'</div>';
+      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+'<span class="rs-photo"><i></i></span>'+'<div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div>'+summary+experience+education+skills+credentials+'</div>';
     }
     var dialog = document.createElement('div');
     dialog.id = 'templatePreviewDialog';

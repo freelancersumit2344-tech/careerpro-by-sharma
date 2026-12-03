@@ -182,6 +182,41 @@ body{background:#f3f6fa;color:#183653}
   margin:2px 0!important;
 }
 
+
+/* Sample portrait placeholder on all gallery designs except layouts that already have one */
+#templateGrid .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo{
+  display:block;float:right;width:25px;height:29px;margin:0 0 4px 6px;
+  border:1px solid #9aafbd;border-radius:4px;position:relative;
+  background:linear-gradient(145deg,#dce7ed,#a9bdca);
+}
+#templateGrid .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo:before{
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;
+  background:#7892a2;left:8px;top:4px;
+}
+#templateGrid .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo:after{
+  content:"";position:absolute;width:17px;height:10px;border-radius:9px 9px 2px 2px;
+  background:#7892a2;left:3px;bottom:2px;
+}
+#templateGrid .resume-sheet-mini.layout-executive .rs-photo,
+#templateGrid .resume-sheet-mini.layout-elegant .rs-photo{
+  float:none;width:28px;height:28px;border-radius:50%;margin:0 auto 5px;
+}
+#templatePreviewDialog .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo{
+  display:block;float:right;width:76px;height:86px;margin:0 0 12px 16px;
+  border:2px solid #dce5ec;border-radius:5px;position:relative;
+  background:linear-gradient(145deg,#dce7ed,#a9bdca);
+}
+#templatePreviewDialog .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo:before{
+  content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#7892a2;left:24px;top:12px;
+}
+#templatePreviewDialog .resume-sheet-mini:not(.layout-photo):not(.layout-executive-photo):not(.layout-executive-teal) .rs-photo:after{
+  content:"";position:absolute;width:48px;height:28px;border-radius:24px 24px 4px 4px;background:#7892a2;left:12px;bottom:6px;
+}
+#templatePreviewDialog .resume-sheet-mini.layout-executive .rs-photo,
+#templatePreviewDialog .resume-sheet-mini.layout-elegant .rs-photo{
+  float:none;width:78px;height:78px;border-radius:50%;margin:0 auto 14px;
+}
+
 </style><title>Resume Templates | CareerPro by Sharma</title><meta name="description" content="Explore professional and ATS-conscious resume templates at CareerPro by Sharma."><link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=2" defer></script>
 </head><body>
@@ -286,5 +321,5 @@ body{background:#f3f6fa;color:#183653}
  q?.addEventListener('input',filter);cat?.addEventListener('change',filter);filter();
 })();
 </script>
-<script src="template-gallery.js?v=executive-teal-fontfix-20261203" defer></script>
+<script src="template-gallery.js?v=photo-all-templates-20261203" defer></script>
 </body></html>
