@@ -457,3 +457,115 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   .paper.template-modern .resume-header,.paper.template-sidebar .resume-header,.paper.template-fresher .resume-header,.paper.template-creative .resume-header,.paper.template-bold .resume-header,.paper.template-executive-photo .resume-header{margin:-16mm -17mm 7mm!important;padding:10mm 17mm 7mm!important}
   .paper.template-sidebar{border-left:3mm solid #1d456c!important}
 }
+
+
+/* ==========================================================
+   CAREERPRO — DISTINCT EDITORIAL LAYOUTS FOR EACH RESUME
+   Applies to the actual live resume sheet and print preview.
+   ========================================================== */
+.paper{position:relative;isolation:isolate}
+.paper .resume-section{position:relative}
+.paper .resume-section h3{display:flex;align-items:center;gap:9px}
+.paper .resume-section h3:after{content:"";height:1px;flex:1;background:var(--resume-rule,#d7e0e8)}
+/* 01 — ATS Classic: strict single-column, no decorative distractions */
+.paper.template-classic{font-family:Arial,Helvetica,sans-serif!important}
+.paper.template-classic .resume-header{border-bottom:2px solid #234d72!important}
+.paper.template-classic .resume-section h3:after{display:none}
+/* 02 — Modern Professional: full-width dark masthead and crisp hierarchy */
+.paper.template-modern .resume-header{min-height:142px;display:flex;align-items:flex-end!important}
+.paper.template-modern .header-copy{padding-bottom:2px}
+.paper.template-modern .resume-section{padding-left:2px}
+.paper.template-modern .resume-section h3{font-size:10px!important;letter-spacing:1.25px!important}
+/* 03 — Photo: balanced two-side header with portrait anchoring */
+.paper.template-photo .resume-header{display:grid!important;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:22px}
+.paper.template-photo .resume-photo{grid-column:1;grid-row:1;width:104px!important;height:118px!important;object-fit:cover;border-radius:5px!important}
+.paper.template-photo .header-copy{grid-column:2;grid-row:1}
+.paper.template-photo .resume-section h3{color:#285b87!important}
+/* 04 — Sidebar: actual two-column information architecture */
+.paper.template-sidebar{display:grid!important;grid-template-columns:minmax(0,1.62fr) minmax(150px,.88fr);column-gap:26px;align-content:start}
+.paper.template-sidebar .resume-header{grid-column:1/-1}
+.paper.template-sidebar .resume-header .header-copy{max-width:75%}
+.paper.template-sidebar .resume-section:nth-of-type(1),
+.paper.template-sidebar .resume-section:nth-of-type(4),
+.paper.template-sidebar .resume-section:nth-of-type(5),
+.paper.template-sidebar .resume-section:nth-of-type(6){grid-column:1}
+.paper.template-sidebar .resume-section:nth-of-type(2),
+.paper.template-sidebar .resume-section:nth-of-type(3),
+.paper.template-sidebar .resume-section:nth-of-type(7),
+.paper.template-sidebar .resume-section:nth-of-type(8){grid-column:2}
+.paper.template-sidebar .resume-section:nth-of-type(2),
+.paper.template-sidebar .resume-section:nth-of-type(3),
+.paper.template-sidebar .resume-section:nth-of-type(7),
+.paper.template-sidebar .resume-section:nth-of-type(8){background:#f4f7fa;padding:10px 11px;border-radius:3px}
+.paper.template-sidebar .resume-section h3:after{display:none}
+/* 05 — Executive: editorial serif masthead, restrained gold rules */
+.paper.template-executive{font-family:Georgia,"Times New Roman",serif!important}
+.paper.template-executive .resume-header{padding:8px 25px 24px!important}
+.paper.template-executive .resume-header h1{font-size:31px!important;letter-spacing:.4px!important}
+.paper.template-executive .resume-section h3{font-family:Arial,sans-serif!important;color:#856637!important}
+.paper.template-executive .resume-section h3:after{background:#e4dac8}
+/* 06 — Fresher: education/skills-forward visual order */
+.paper.template-fresher .resume-header{border-bottom:0!important;border-left:5px solid #28746d!important}
+.paper.template-fresher .resume-section:nth-of-type(8){order:1}
+.paper.template-fresher .resume-section:nth-of-type(2){order:2}
+.paper.template-fresher .resume-section:nth-of-type(1){order:3}
+/* 07 — Executive Photo: strong corporate masthead with photo at right */
+.paper.template-executive-photo .resume-header{min-height:132px;display:flex!important;align-items:center!important}
+.paper.template-executive-photo .header-copy{flex:1}
+.paper.template-executive-photo .resume-header h1{font-size:24px!important;letter-spacing:.5px!important}
+.paper.template-executive-photo .resume-photo.visible{width:90px!important;height:90px!important;object-fit:cover;border-radius:50%!important}
+/* 08 — Minimal Clean: typography-led editorial layout */
+.paper.template-minimal .resume-header{display:block!important;padding-bottom:26px!important}
+.paper.template-minimal .resume-header h1{font-size:34px!important;letter-spacing:-1.1px!important}
+.paper.template-minimal .pTitle{font-size:10px!important;letter-spacing:1.2px!important}
+.paper.template-minimal .resume-section{margin:22px 0!important}
+.paper.template-minimal .resume-section h3{font-size:9px!important}
+.paper.template-minimal .resume-section h3:after{background:#d9dee4}
+/* 09 — Compact ATS: dense but legible single-column */
+.paper.template-compact{padding:40px 46px!important}
+.paper.template-compact .resume-header{padding-bottom:11px!important;margin-bottom:14px!important}
+.paper.template-compact .resume-header h1{font-size:23px!important}
+.paper.template-compact .resume-section{margin:11px 0!important}
+.paper.template-compact .resume-section h3{font-size:9px!important;letter-spacing:.8px!important}
+.paper.template-compact .resume-section p,.paper.template-compact .entry p{font-size:9px!important;line-height:1.42!important}
+.paper.template-compact .entry{margin-bottom:7px!important}
+/* 10 — Technology: skill-led, technical accent and structured modules */
+.paper.template-tech .resume-header{border-bottom:3px solid #087b80!important}
+.paper.template-tech .resume-section:nth-of-type(2){background:#eef7f7;padding:12px 14px;border-radius:4px}
+.paper.template-tech .resume-section:nth-of-type(2) h3:after{display:none}
+.paper.template-tech .resume-section h3{font-family:Arial,sans-serif!important}
+/* 11 — Creative: asymmetric accent masthead and expressive section labels */
+.paper.template-creative .resume-header{border-left:7px solid #7054a0!important}
+.paper.template-creative .resume-header h1{font-size:30px!important}
+.paper.template-creative .resume-section h3{letter-spacing:1.5px!important}
+.paper.template-creative .resume-section h3:before{content:"";width:5px;height:5px;background:#8064ac;border-radius:50%}
+/* 12 — Elegant Serif: refined centered masthead and classic editorial type */
+.paper.template-elegant .resume-header{display:block!important;text-align:center!important;padding:10px 25px 24px!important}
+.paper.template-elegant .resume-header h1{font:700 31px Georgia,serif!important}
+.paper.template-elegant .resume-section h3{font:700 11px Georgia,serif!important;text-transform:none!important;letter-spacing:.4px!important}
+.paper.template-elegant .resume-section h3:after{background:#d9cbb5}
+/* 13 — Graduate Plus: clear academic profile and achievements */
+.paper.template-graduate .resume-header{border-bottom:0!important;padding-bottom:22px!important}
+.paper.template-graduate .resume-section:nth-of-type(8),
+.paper.template-graduate .resume-section:nth-of-type(3),
+.paper.template-graduate .resume-section:nth-of-type(4){background:#f1f7f4;padding:10px 13px;border-radius:3px}
+.paper.template-graduate .resume-section h3:after{background:#cfe5dc}
+/* 14 — Bold Professional: confident masthead and strong section rules */
+.paper.template-bold .resume-header{border-left:8px solid #b88c43!important}
+.paper.template-bold .resume-header h1{font-size:32px!important;font-weight:800!important}
+.paper.template-bold .resume-section h3{font-size:10px!important;border-bottom:2px solid #c49a52!important}
+.paper.template-bold .resume-section h3:after{display:none}
+/* Ensure each layout adapts to narrow screens and print without clipping */
+@media(max-width:700px){
+ .paper.template-sidebar{display:block!important}
+ .paper.template-sidebar .resume-section{background:transparent!important;padding:0!important}
+ .paper.template-photo .resume-header{grid-template-columns:78px minmax(0,1fr);gap:13px}
+ .paper.template-photo .resume-photo{width:76px!important;height:88px!important}
+}
+@media print{
+ .paper.template-sidebar{display:grid!important;grid-template-columns:minmax(0,1.62fr) minmax(42mm,.88fr)!important;column-gap:7mm!important}
+ .paper.template-sidebar .resume-section:nth-of-type(2),
+ .paper.template-sidebar .resume-section:nth-of-type(3),
+ .paper.template-sidebar .resume-section:nth-of-type(7),
+ .paper.template-sidebar .resume-section:nth-of-type(8){background:#f4f7fa!important}
+}
