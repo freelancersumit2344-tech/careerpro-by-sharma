@@ -31,7 +31,7 @@ const planTier = code => {
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { careerEntitlements = null; return; }
+  if (!session) { careerEntitlements = null; applyCareerEntitlements(); return; }
   const { data: sub, error } = await supabase.from('careerpro_subscriptions')
     .select('plan_code,status').eq('user_id', session.user.id).eq('status', 'active')
     .order('created_at', { ascending: false }).limit(1).maybeSingle();
