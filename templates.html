@@ -40,6 +40,75 @@ body{background:#f3f6fa;color:#183653}
 .card[hidden]{display:none!important}
 .gallery-count{font-size:11px;color:#73859a;font-weight:700}
 @media(max-width:520px){.gallery-tools input,.gallery-tools select{width:100%;min-width:0}}
+
+/* Three structurally different gallery resume compositions */
+#templateGrid .resume-sheet-mini.layout-executive-photo{width:190px;height:269px;padding:0;background:#fff;border:1px solid #d9e1e8;display:block;overflow:hidden}
+#templateGrid .layout-executive-photo .rs-head{height:75px;background:#194c60;color:#fff;padding:13px 11px;display:flex;align-items:center;justify-content:space-between;gap:7px;border:0;margin:0}
+#templateGrid .layout-executive-photo .rs-head-copy{min-width:0;flex:1}
+#templateGrid .layout-executive-photo .rs-name{font-size:11px;color:#fff;letter-spacing:.4px}
+#templateGrid .layout-executive-photo .rs-role,#templateGrid .layout-executive-photo .rs-contact{font-size:4.5px;color:#edf5f8;line-height:1.4}
+#templateGrid .layout-executive-photo .rs-photo{float:none;flex:0 0 38px;width:38px;height:43px;margin:0;border:2px solid #fff;border-radius:3px;background:linear-gradient(#d9e4ec,#9eb3c4);position:relative}
+#templateGrid .layout-executive-photo .rs-photo:before{content:"";position:absolute;left:12px;top:5px;width:11px;height:11px;border-radius:50%;background:#70899d}
+#templateGrid .layout-executive-photo .rs-photo:after{content:"";position:absolute;left:7px;bottom:3px;width:21px;height:15px;border-radius:11px 11px 2px 2px;background:#70899d}
+#templateGrid .layout-executive-photo .rs-exec-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:9px;padding:10px 10px}
+#templateGrid .layout-executive-photo .rs-exec-grid aside{background:#f0f4f6;padding:6px;border-left:2px solid #b58b4d}
+#templateGrid .layout-executive-photo .rs-section{margin:5px 0 8px}
+#templateGrid .layout-executive-photo .rs-section b{font-size:5px;color:#194c60;border-bottom:1px solid #d6e0e6;padding-bottom:3px}
+#templateGrid .layout-executive-photo .rs-section p{font-size:4.4px;line-height:1.4}
+#templateGrid .layout-executive-photo .rs-job{font-size:4.8px}
+#templateGrid .layout-executive-photo .rs-date{font-size:4.2px}
+#templateGrid .resume-sheet-mini.layout-minimal{width:190px;height:269px;padding:23px 19px;background:#fff;border:0;border-top:4px solid #7c8995;display:block;font-family:Georgia,serif}
+#templateGrid .layout-minimal .rs-head{display:block;border-bottom:1px solid #d9dfe5;padding:0 0 13px;margin-bottom:13px}
+#templateGrid .layout-minimal .rs-name{font:700 17px Georgia,serif;letter-spacing:-.2px;color:#344454;margin-bottom:5px}
+#templateGrid .layout-minimal .rs-role{font:6px Arial,sans-serif;letter-spacing:1px;color:#75818c;margin-bottom:5px}
+#templateGrid .layout-minimal .rs-contact{font:5px Arial,sans-serif;color:#75818c}
+#templateGrid .layout-minimal .rs-section{margin:10px 0}
+#templateGrid .layout-minimal .rs-section b{font:700 6px Georgia,serif;letter-spacing:.3px;color:#536273;border:0;padding:0;margin-bottom:4px}
+#templateGrid .layout-minimal .rs-section b:after{content:"";display:block;height:1px;background:#e1e5e9;margin-top:4px}
+#templateGrid .layout-minimal .rs-section p{font:5px/1.55 Georgia,serif;color:#596675}
+#templateGrid .layout-minimal .rs-job{font:700 5.2px Georgia,serif;color:#384858}
+#templateGrid .layout-minimal .rs-date{font:4.5px Arial,sans-serif;color:#8a949e}
+#templateGrid .resume-sheet-mini.layout-compact{width:190px;height:269px;padding:13px 14px;background:#fff;border:1px solid #dfe5eb;border-top:7px solid #244b70;display:block;font-family:Arial,sans-serif}
+#templateGrid .layout-compact .rs-head{display:block;border-bottom:1px solid #d5dde5;padding:0 0 7px;margin-bottom:7px}
+#templateGrid .layout-compact .rs-name{font:800 11px Arial,sans-serif;color:#203b56;letter-spacing:.2px;margin-bottom:3px}
+#templateGrid .layout-compact .rs-role{font:5px Arial,sans-serif;color:#536b82;margin-bottom:3px}
+#templateGrid .layout-compact .rs-contact{font:4.4px Arial,sans-serif;color:#778594}
+#templateGrid .layout-compact .rs-section{margin:6px 0}
+#templateGrid .layout-compact .rs-section b{font:700 5px Arial,sans-serif;letter-spacing:.5px;color:#244b70;border-bottom:1px solid #dce3e9;padding:0 0 2px;margin-bottom:3px}
+#templateGrid .layout-compact .rs-section p{font:4.6px/1.35 Arial,sans-serif;color:#465464;margin:2px 0}
+#templateGrid .layout-compact .rs-job{font:700 4.8px Arial,sans-serif;color:#293b4d;margin-top:3px}
+#templateGrid .layout-compact .rs-date{font:4.2px Arial,sans-serif;color:#82909e}
+#templatePreviewDialog .resume-sheet-mini.layout-executive-photo{width:595px;height:842px;padding:0}
+#templatePreviewDialog .layout-executive-photo .rs-head{height:170px;padding:35px 40px}
+#templatePreviewDialog .layout-executive-photo .rs-name{font-size:26px}
+#templatePreviewDialog .layout-executive-photo .rs-role{font-size:11px}
+#templatePreviewDialog .layout-executive-photo .rs-contact{font-size:9px}
+#templatePreviewDialog .layout-executive-photo .rs-photo{flex-basis:100px;width:100px;height:115px}
+#templatePreviewDialog .layout-executive-photo .rs-exec-grid{padding:30px 38px;gap:28px;grid-template-columns:1.55fr .85fr}
+#templatePreviewDialog .layout-executive-photo .rs-section{margin:18px 0 25px}
+#templatePreviewDialog .layout-executive-photo .rs-section b{font-size:11px}
+#templatePreviewDialog .layout-executive-photo .rs-section p{font-size:10px}
+#templatePreviewDialog .layout-executive-photo .rs-job{font-size:10px}
+#templatePreviewDialog .layout-executive-photo .rs-date{font-size:9px}
+#templatePreviewDialog .resume-sheet-mini.layout-minimal{width:595px;height:842px;padding:65px 68px}
+#templatePreviewDialog .layout-minimal .rs-name{font-size:34px}
+#templatePreviewDialog .layout-minimal .rs-role{font-size:11px}
+#templatePreviewDialog .layout-minimal .rs-contact{font-size:9px}
+#templatePreviewDialog .layout-minimal .rs-section{margin:25px 0}
+#templatePreviewDialog .layout-minimal .rs-section b{font-size:12px}
+#templatePreviewDialog .layout-minimal .rs-section p{font-size:10px}
+#templatePreviewDialog .layout-minimal .rs-job{font-size:11px}
+#templatePreviewDialog .layout-minimal .rs-date{font-size:9px}
+#templatePreviewDialog .resume-sheet-mini.layout-compact{width:595px;height:842px;padding:43px 48px;border-top-width:12px}
+#templatePreviewDialog .layout-compact .rs-name{font-size:25px}
+#templatePreviewDialog .layout-compact .rs-role{font-size:11px}
+#templatePreviewDialog .layout-compact .rs-contact{font-size:9px}
+#templatePreviewDialog .layout-compact .rs-section{margin:13px 0}
+#templatePreviewDialog .layout-compact .rs-section b{font-size:10px}
+#templatePreviewDialog .layout-compact .rs-section p{font-size:9px}
+#templatePreviewDialog .layout-compact .rs-job{font-size:10px}
+#templatePreviewDialog .layout-compact .rs-date{font-size:9px}
+
 </style><title>Resume Templates | CareerPro by Sharma</title><meta name="description" content="Explore professional and ATS-conscious resume templates at CareerPro by Sharma."><link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=2" defer></script>
 </head><body>
