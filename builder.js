@@ -551,30 +551,43 @@ function parseResumeTextIntoBuilder(text) {
     experienceEntries.push({ role, company, dates, details });
   }
 
-  // Parse education rows from the whole document because DOCX layouts may place
-  // the Education heading in a separate column from its qualification rows.
+  // Parse qualifications even when PDF text extraction places a second column
+  // (for example Soft Skills) before the degree on the same line.
   const educationEntries = [];
   const educationSourceLines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const qualificationPattern = /((?:bachelor(?:'s)?|b\.\s?com(?:merce)?|higher\s+secondary(?:\s+certificate)?|secondary\s+(?:school\s+)?certificate|class\s*(?:10|12)|master(?:'s)?|post.?graduate|diploma|degree|certificate)[^|\n]{0,100}?)\s*\|\s*([^|\n]{2,120}?)\s*\|\s*((?:19|20)\d{2})(?:\s*\|\s*([^\n]+))?/ig;
   for (const line of educationSourceLines) {
-    if (!line.includes('|')) continue;
-    const cells = line.split('|').map(x => x.trim()).filter(Boolean);
-    if (cells.length < 3) continue;
-    const yearIndex = cells.findIndex(x => /^(?:19|20)\d{2}$/.test(x));
-    if (yearIndex < 1) continue;
-    const degree = cells[0];
-    const school = cells[1];
-    if (!degree || !school || normalizeResumeHeading(degree).length < 3) continue;
-    // Keep only rows that look like academic qualifications; avoid dates in jobs.
-    if (!/(bachelor|commerce|b\.com|higher secondary|secondary|class\s*(?:10|12)|master|post.?graduate|diploma|degree|certificate|school)/i.test(degree)) continue;
-    educationEntries.push({
-      degree,
-      school,
-      year: cells[yearIndex],
-      eduDetails: cells.slice(yearIndex + 1).join(' | ')
-    });
+    qualificationPattern.lastIndex = 0;
+    let match;
+    while ((match = qualificationPattern.exec(line)) !== null) {
+      const degree = match[1].trim().replace(/^[•·\-\s]+/, '');
+      const school = match[2].trim();
+      const year = match[3].trim();
+      const eduDetails = (match[4] || '').trim();
+      if (!degree || !school) continue;
+      educationEntries.push({ degree, school, year, eduDetails });
+    }
+
+    // Fallback for conventional education sections without pipe separators.
+    if (!line.includes('|') && /\b(bachelor|b\.\s?com|higher secondary|secondary certificate|class\s*(?:10|12)|master|post.?graduate|diploma)\b/i.test(line)) {
+      const yearMatch = line.match(/\b(?:19|20)\d{2}\b/);
+      if (yearMatch) {
+        const beforeYear = line.slice(0, yearMatch.index).trim();
+        const parts = beforeYear.split(/\s{2,}|\s+[-–—]\s+/).map(x => x.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          educationEntries.push({
+            degree: parts[0],
+            school: parts.slice(1).join(' '),
+            year: yearMatch[0],
+            eduDetails: line.slice(yearMatch.index + 4).replace(/^\s*[|,;:-]+\s*/, '').trim()
+          });
+        }
+      }
+    }
   }
   const uniqueEducation = educationEntries.filter((entry, index, all) =>
-    all.findIndex(x => x.degree === entry.degree && x.school === entry.school && x.year === entry.year) === index
+    all.findIndex(x => x.degree.toLowerCase() === entry.degree.toLowerCase() &&
+      x.school.toLowerCase() === entry.school.toLowerCase() && x.year === entry.year) === index
   );
 
   const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
