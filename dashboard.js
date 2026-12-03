@@ -24,19 +24,21 @@ function applyPhotoTheme(img, hero) {
     }
     if(!n) return;
     r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
-    // Slightly enrich muted photographs, then create dark and light companion tones.
+    // Keep neutral portraits neutral: add a subtle slate-blue undertone, not an artificial pink cast.
     const max=Math.max(r,g,b), min=Math.min(r,g,b);
-    if(max-min<24){r=Math.min(255,r+24);g=Math.max(0,g-4);b=Math.max(0,b-16);}
+    if(max-min<28){r=Math.max(0,r-7);g=Math.min(255,g+1);b=Math.min(255,b+10);}
     const mix=(a,c,t)=>Math.round(a*(1-t)+c*t);
     const hex=(rr,gg,bb)=>'#'+[rr,gg,bb].map(v=>v.toString(16).padStart(2,'0')).join('');
-    const deep=hex(mix(r,12,.78),mix(g,28,.78),mix(b,48,.78));
-    const primary=hex(mix(r,20,.45),mix(g,45,.45),mix(b,72,.45));
-    const accent=hex(mix(r,255,.12),mix(g,255,.12),mix(b,255,.12));
-    const light=hex(mix(r,255,.78),mix(g,255,.78),mix(b,255,.78));
+    const deep=hex(mix(r,10,.76),mix(g,22,.76),mix(b,40,.76));
+    const primary=hex(mix(r,18,.38),mix(g,42,.38),mix(b,68,.38));
+    const accent=hex(mix(r,255,.10),mix(g,255,.10),mix(b,255,.10));
+    const light=hex(mix(r,255,.86),mix(g,255,.86),mix(b,255,.86));
+    const ink=hex(mix(r,12,.88),mix(g,18,.88),mix(b,28,.88));
     hero.style.setProperty('--photo-deep',deep);
     hero.style.setProperty('--photo-primary',primary);
     hero.style.setProperty('--photo-accent',accent);
     hero.style.setProperty('--photo-light',light);
+    hero.style.setProperty('--photo-ink',ink);
     hero.classList.add('photo-theme-ready');
   } catch (error) {
     // If browser image-security rules block pixel sampling, keep the accessible CareerPro blue theme.
