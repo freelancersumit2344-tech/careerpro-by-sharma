@@ -1236,6 +1236,26 @@ async function startCareerProPayment(planCode) {
 
 
 // PAGE INITIALIZATION
+
+async function runAIResumeSuggestions(){
+ const button=$('getAIResumeSuggestions'),box=$('aiResumeResult');if(!button||!box)return;
+ if(!$('aiResumeConsent')?.checked){box.textContent='Please accept AI processing consent first.';return;}
+ const d=collect();
+ const source=JSON.stringify({name:d.name,title:d.title,summary:d.summary,competencies:d.competencies,certifications:d.certifications,achievements:d.achievements,timeline:d.timeline,softSkills:d.softSkills,experience:d.experience,education:d.education});
+ if(source.replace(/[^a-z0-9]/gi,'').length<80){box.textContent='Please add your resume details before requesting suggestions.';return;}
+ button.disabled=true;box.textContent='Preparing your AI suggestions…';
+ try{
+  const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Please sign in to use Premium AI Resume Suggestions.');
+  const {data,error}=await supabase.functions.invoke('careerpro-ai-writing',{body:{task:'resume_suggestions',source_text:source,job_description:val('aiResumeJd'),consent_to_ai_processing:true}});
+  if(error)throw error;if(!data?.success||!data.result)throw new Error(data?.error||'Could not generate suggestions.');
+  const r=data.result,esc=s=>escapeHTML(String(s||''));
+  box.innerHTML='<h4>Suggested professional summary</h4><p>'+esc(r.summary_suggestion)+'</p><h4>Experience improvements</h4>'+(r.experience_suggestions||[]).map((x,i)=>'<div style="border-top:1px solid #dbe3ec;padding:10px 0"><p><b>Current:</b> '+esc(x.current_text)+'</p><p><b>Suggested:</b> '+esc(x.improved_text)+'</p><p>'+esc(x.reason)+'</p><button type="button" class="small-btn" data-ai-experience="'+i+'">Copy suggestion to experience</button></div>').join('')+'<h4>Skills to highlight</h4><p>'+esc((r.skills_to_highlight||[]).join(', '))+'</p><h4>Information to confirm</h4><ul>'+(r.missing_information_to_confirm||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Wording tips</h4><ul>'+(r.wording_tips||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button type="button" class="small-btn" id="applyAISummary">Apply suggested summary</button>';
+  $('applyAISummary')?.addEventListener('click',()=>{if($('summary')){$('summary').value=r.summary_suggestion||'';render();}});
+  box.querySelectorAll('[data-ai-experience]').forEach(b=>b.addEventListener('click',()=>{const x=r.experience_suggestions[Number(b.dataset.aiExperience)];const t=$('experienceList')?.querySelector('textarea');if(t&&x?.improved_text){t.value=[t.value,x.improved_text].filter(Boolean).join('\n');render();}else if(x?.improved_text)box.insertAdjacentHTML('beforeend','<p>Copy into the relevant experience field: '+esc(x.improved_text)+'</p>');}));
+ }catch(e){box.textContent=e.message||'AI suggestions could not be generated.';}
+ finally{button.disabled=false;}
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
 
   [
@@ -1431,6 +1451,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     message(`Signed in as ${session.user.email}. You can save this resume to your account.`);
   }
 
+  $('getAIResumeSuggestions')?.addEventListener('click', runAIResumeSuggestions);
   await loadCareerEntitlements();
   await loadSavedResumes();
 
