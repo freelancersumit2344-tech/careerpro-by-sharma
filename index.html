@@ -18,7 +18,7 @@
       <a class="brand" href="#home" aria-label="CareerPro by Sharma home"><span class="brand-icon">CP</span><span>CareerPro <small>by Sharma</small></span></a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links">
-        <a href="#services">Services</a><a href="resume-builder.html">Resume Studio</a><a href="#who-we-help">Who We Help</a><a href="pricing.html">Plans</a><a href="#process">How It Works</a><a href="auth.html">My Account</a>
+        <a href="#tools">Online Tools</a><a href="resume-builder.html">Resume Studio</a><a href="#tools">Online Tools</a><a href="pricing.html">Plans</a><a href="#process">How It Works</a><a href="auth.html">My Account</a>
         <a class="nav-cta" href="resume-builder.html">Get Started <span>↗</span></a>
       </nav>
     </div>
@@ -30,10 +30,10 @@
         <div class="portal-heading">
           <span class="portal-eyebrow">CAREERPRO BY SHARMA · YOUR CAREER, YOUR NEXT MOVE</span>
           <h1>Build a stronger profile.<br><em>Move forward with confidence.</em></h1>
-          <p>Everything you need to present your best professional self — resume creation, ATS checks, profile support and interview preparation.</p>
+          <p>Create your resume, check ATS readiness, explore templates and prepare for interviews — all online.</p>
         </div>
         <form class="career-search" id="careerSearch" role="search">
-          <label class="career-search-field"><span>WHAT ARE YOU LOOKING FOR?</span><input id="careerSearchQuery" type="search" placeholder="Resume builder, ATS checker, LinkedIn, interview prep..." autocomplete="off"></label>
+          <label class="career-search-field"><span>WHAT ARE YOU LOOKING FOR?</span><input id="careerSearchQuery" type="search" placeholder="Resume builder, ATS checker, templates, interview prep..." autocomplete="off"></label>
           <label class="career-search-field career-search-stage"><span>YOUR CAREER STAGE</span><select id="careerStage"><option value="all">All career stages</option><option value="fresher">Fresher</option><option value="experienced">Experienced</option><option value="manager">Manager / Leader</option><option value="career-change">Career change</option></select></label>
           <button type="submit">Explore <span>→</span></button>
         </form>
@@ -65,7 +65,7 @@
           else if (/cover|letter/.test(q)) target = 'cover-letter.html';
           else if (/account|login|dashboard/.test(q)) target = 'auth.html';
           else if (/resume|cv|builder|create|download/.test(q)) target = 'resume-builder.html';
-          else if (/linkedin|naukri|profile|optim/.test(q)) target = 'https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform';
+          else if (/linkedin|naukri|profile|optim/.test(q)) target = "resume-builder.html";
           if (!q && stage !== 'all') target = 'examples.html';
           const params = new URLSearchParams();
           if (q) params.set('q', q);
@@ -75,21 +75,7 @@
       })();
     </script>
 
-    <section class="section services" id="services">
-      <div class="wrap">
-        <div class="section-heading"><div><div class="eyebrow dark-eyebrow">WHAT WE CAN DO FOR YOU</div><h2>Make every career detail<br><em>work in your favour.</em></h2></div><p>From your first resume to your next leadership move, get practical support for a stronger professional presence.</p></div>
-        <div class="service-grid">
-          <article class="service-card featured"><div class="service-icon">▤</div><div class="card-number">01 / MOST REQUESTED</div><h3>ATS Resume Writing</h3><p>Clear, structured and role-focused resumes that present your experience and skills effectively.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-          <article class="service-card"><div class="service-icon">in</div><div class="card-number">02</div><h3>LinkedIn Optimization</h3><p>Improve your headline, About section, experience and keywords for a stronger LinkedIn presence.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-          <article class="service-card"><div class="service-icon">N</div><div class="card-number">03</div><h3>Naukri Profile Optimization</h3><p>Make your profile easier for recruiters to understand with relevant skills and search keywords.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-          <article class="service-card"><div class="service-icon">✉</div><div class="card-number">04</div><h3>Cover Letter</h3><p>A tailored introduction that connects your strengths with the opportunity you are applying for.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-          <article class="service-card"><div class="service-icon">◎</div><div class="card-number">05</div><h3>Interview Preparation</h3><p>Prepare stronger answers, communicate your value and approach interviews with more confidence.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-          <article class="service-card"><div class="service-icon">↗</div><div class="card-number">06</div><h3>Career Profile Review</h3><p>Get a focused review of your existing resume and professional profile with practical improvement points.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Request this service <span>↗</span></a></article>
-                 
-
-
-      </div>
-    </section>
+    
 
 
 
@@ -109,7 +95,7 @@
     <section class="resource-section section"><div class="wrap"><div class="center-heading"><div class="eyebrow dark-eyebrow">CAREER KNOW-HOW</div><h2>Learn from <em>clear examples.</em></h2><p>Explore practical resume examples for different career stages.</p></div><div class="resource-grid resource-grid-single"><a href="examples.html"><span>GUIDES &amp; EXAMPLES</span><h3>Resume examples</h3><p>Explore sample structures for freshers and experienced professionals.</p><b>Explore examples ↗</b></a></div></div></section>
 
     <section class="audience section" id="who-we-help"><div class="wrap audience-grid">
-      <div><div class="eyebrow">BUILT AROUND YOUR CAREER STAGE</div><h2>Wherever you are<br>in your journey, <em>begin well.</em></h2><p class="audience-intro">Your resume should reflect where you are today and where you want to go next.</p><a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Tell us what you need <span>↗</span></a></div>
+      <div><div class="eyebrow">BUILT AROUND YOUR CAREER STAGE</div><h2>Wherever you are<br>in your journey, <em>begin well.</em></h2><p class="audience-intro">Your resume should reflect where you are today and where you want to go next.</p><a class="btn btn-light" href="#tools">Explore online tools <span>↗</span></a></div>
       <div class="audience-list">
         <div class="audience-item"><span>01</span><div><h3>Students & Freshers</h3><p>Build a professional first resume, even when your work experience is limited.</p></div><b>↗</b></div>
         <div class="audience-item"><span>02</span><div><h3>Working Professionals</h3><p>Showcase your achievements, responsibilities and career progression clearly.</p></div><b>↗</b></div>
@@ -144,7 +130,7 @@
         <details><summary>Can you guarantee an interview or job?</summary><p>No resume or profile service can guarantee an interview or job. Our goal is to help you present your qualifications clearly and professionally.</p></details>
       </div>
     </div></section>
-    <section class="cta-section"><div class="wrap cta-box"><div><div class="eyebrow">YOUR NEXT MOVE STARTS WITH ONE STEP</div><h2>Ready to present<br><em>your best professional self?</em></h2><p>Share your requirement. We'll take it from there.</p></div><a class="btn btn-primary btn-large" href="https://docs.google.com/forms/d/e/1FAIpQLSfRwCRWgBR1rGpEWQY-atA0trvu8_Zjaj5EXQYMuRfkinOHfA/viewform" target="_blank" rel="noopener">Submit Your Enquiry <span>↗</span></a></div></section>
+    <section class="cta-section"><div class="wrap cta-box"><div><div class="eyebrow">YOUR NEXT MOVE STARTS WITH ONE STEP</div><h2>Ready to present<br><em>your best professional self?</em></h2><p>Share your requirement. We'll take it from there.</p></div><a class="btn btn-primary btn-large" href="#tools" target="_blank" rel="noopener">Open My CareerPro <span>↗</span></a></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-main"><a class="brand footer-brand" href="#home"><span class="brand-icon">CP</span><span>CareerPro <small>by Sharma</small></span></a><p>Helping you present your professional story with clarity and confidence.</p><div class="footer-contact"><a href="mailto:freelancersumit2344@gmail.com">freelancersumit2344@gmail.com</a><a href="https://wa.me/917838873359" target="_blank" rel="noopener">WhatsApp: +91 78388 73359</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> CareerPro by Sharma. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="#faq">FAQs</a></span></div></footer>
   <a class="floating-whatsapp" href="https://wa.me/917838873359" target="_blank" rel="noopener" aria-label="Chat with CareerPro on WhatsApp"><span aria-hidden="true">✆</span><b>Chat with us</b></a>
