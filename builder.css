@@ -631,3 +631,38 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .paper.template-executive-teal .resume-section:last-child h3{
   font-size:10px!important;
 }
+
+
+/* PRINT: output only the resume sheet, never the editor or site chrome */
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body *{visibility:hidden!important}
+  #resume,#resume *{visibility:visible!important}
+  #resume{
+    position:absolute!important;
+    left:0!important;
+    top:0!important;
+    width:210mm!important;
+    max-width:none!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:16mm 17mm!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    background:#fff!important;
+    color:#202d3b!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  #resume .resume-header,
+  #resume .resume-section,
+  #resume .entry{break-inside:avoid!important;page-break-inside:avoid!important}
+  #resume .resume-header{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+  .paper.template-executive-teal{padding:0 17mm 12mm!important}
+  .paper.template-executive-teal .resume-header{margin:0 -17mm 7mm!important;padding:7mm 17mm!important}
+  .paper.template-executive-teal .resume-photo{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
