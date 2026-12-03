@@ -45,9 +45,9 @@ function applyPhotoTheme(img, hero) {
 
 
 const planNames = {
-  career_basic: 'CareerPro Basic',
-  career_plus: 'CareerPro Standard',
-  career_pro: 'CareerPro Premium'
+  starter_monthly: 'Starter · Monthly', starter_quarterly: 'Starter · Quarterly', starter_yearly: 'Starter · Yearly',
+  professional_monthly: 'Professional · Monthly', professional_quarterly: 'Professional · Quarterly', professional_yearly: 'Professional · Yearly',
+  premium_monthly: 'Premium · Monthly', premium_quarterly: 'Premium · Quarterly', premium_yearly: 'Premium · Yearly'
 };
 
 
@@ -129,29 +129,56 @@ async function syncSubscriptionStatus() {
 
 async function loadSubscription() {
   const box = $('subscription-status');
+  const atsBox = $('ats-access-status');
   const { data, error } = await supabase
     .from('careerpro_subscriptions')
-    .select('plan_code,status,current_period_end,next_charge_at')
+    .select('plan_code,status,current_period_start,current_period_end,access_starts_at,access_ends_at')
     .eq('user_id', session.user.id)
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
 
   if (error) {
-    box.textContent = 'Subscription status is temporarily unavailable.';
+    box.textContent = 'Membership status is temporarily unavailable. Please refresh later.';
+    atsBox.textContent = 'Your included score allowance could not be loaded.';
     return;
   }
   if (!data) {
-    box.textContent = 'No active subscription yet. Choose a plan to get started.';
+    box.textContent = 'No paid membership is active. Explore Starter, Professional and Premium plans. One free ATS check may be available to each registered customer.';
+    atsBox.textContent = 'ATS Checker and AI Resume Scorer credits are included with paid memberships. Your one-time free ATS check remains available if not already used.';
     return;
   }
-  const name = planNames[data.plan_code] || data.plan_code;
-  const renewal = data.current_period_end;
-  box.textContent = `${name} · Status: ${data.status}${renewal ? ' · Access ends: ' + new Date(renewal).toLocaleDateString() : ''}`;
+
+  const { data: plan, error: planError } = await supabase
+    .from('careerpro_plans')
+    .select('plan_name,feature_limits')
+    .eq('plan_code', data.plan_code)
+    .maybeSingle();
+
+  const name = (plan && plan.plan_name) || planNames[data.plan_code] || data.plan_code;
+  const endDate = data.access_ends_at || data.current_period_end;
+  const startDate = data.access_starts_at || data.current_period_start;
+  const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '';
+  box.textContent = name + ' · Status: ' + data.status +
+    (startDate ? ' · Started: ' + dateText(startDate) : '') +
+    (endDate ? ' · Access ends: ' + dateText(endDate) : '');
+
   if (data.status === 'active') {
-    box.textContent += ' · Your plan is active. Renew manually when you choose.';
-  } else if (data.status === 'authenticated' || data.status === 'created' || data.status === 'pending') {
+    box.textContent += ' · Your membership is active. Renew manually whenever you choose; automatic renewal is OFF.';
+  } else if (['authenticated','created','pending'].includes(data.status)) {
     box.textContent += ' · Payment confirmation is pending.';
+  } else {
+    box.textContent += ' · This membership is not currently active.';
+  }
+
+  const limits = plan?.feature_limits || {};
+  const credits = Number(limits.ats_checks_per_month || 0);
+  if (data.status === 'active' && !planError) {
+    atsBox.textContent = credits > 0
+      ? name + ' includes ' + credits + ' shared ATS Checker / AI Resume Scorer credits per month. Both tools use the same allowance. Your allowance resets monthly; unused credits do not carry forward.'
+      : 'Your current plan does not show a paid ATS score allowance. Please check the membership plans.';
+  } else {
+    atsBox.textContent = 'Paid ATS Checker and AI Resume Scorer credits are available through an active CareerPro membership. One free ATS check may be available once per registered customer.';
   }
 }
 
