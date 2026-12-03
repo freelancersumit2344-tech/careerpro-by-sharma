@@ -1311,7 +1311,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // PAID CUSTOMER FULL VIEW
   const fullViewButton = $('fullViewButton');
   fullViewButton?.addEventListener('click', () => {
-    if (!['career_plus','career_pro'].includes(careerEntitlements?.planCode)) {
+    if (!paidTemplatePlanCodes.has(careerEntitlements?.planCode)) {
       alert('Full View is available with Standard and Premium plans. Please upgrade to access it.');
       return;
     }
