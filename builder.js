@@ -682,7 +682,7 @@ async function importResumeIntoFields() {
     if (filled < 2) {
       status.textContent = 'The file opened, but CareerPro could not identify the resume sections. This may be a scanned PDF or a complex layout. Try a text-based DOCX or a simpler PDF. No existing fields were cleared.';
     } else {
-      status.textContent = 'CareerPro extracted ' + filled + ' groups of details. Please review every field, correct any errors and fill any missing information before saving.';
+      status.textContent = 'CareerPro extracted ' + filled + ' groups of details' + (extracted.photo ? ' and your profile photo.' : '. No embedded profile photo was detected; please upload your photo separately using the Profile photo field.') + ' Please review every field before saving.';
     }
     render();
   } catch (error) {
@@ -727,19 +727,14 @@ async function chooseBestImageBlob(blobs) {
       const height = bitmap.height;
       const ratio = width / Math.max(height, 1);
       const area = width * height;
-
-      // Exclude full-page artwork/backgrounds and decorative strips.
-      // Profile portraits are usually compact, near-square or modestly landscape.
-      const compactImage = Math.max(width, height) <= 800 && area >= 5000 && area <= 450000;
-      const portraitLike = ratio >= 0.65 && ratio <= 1.65;
-      const score = compactImage && portraitLike
-        ? area * (1.5 - Math.abs(1 - ratio) * 0.35)
+      // Accept high-resolution portraits too; reject page-sized backgrounds,
+      // tiny icons and very wide decorative banners.
+      const usableSize = Math.max(width, height) <= 2600 && area >= 9000 && area <= 4200000;
+      const portraitLike = ratio >= 0.58 && ratio <= 1.8;
+      const score = usableSize && portraitLike
+        ? Math.sqrt(area) * (1.8 - Math.abs(1 - ratio) * 0.5)
         : 0;
-
-      if (score > bestScore) {
-        best = blob;
-        bestScore = score;
-      }
+      if (score > bestScore) { best = blob; bestScore = score; }
       bitmap.close?.();
     } catch {}
   }
@@ -762,54 +757,76 @@ async function extractDOCXPhoto(file) {
 
 async function extractPDFPhoto(pdf) {
   const candidates = [];
+  const imageOps = new Set([
+    pdfjsLib.OPS.paintImageXObject,
+    pdfjsLib.OPS.paintJpegXObject,
+    pdfjsLib.OPS.paintInlineImageXObject,
+    pdfjsLib.OPS.paintImageMaskXObject,
+    pdfjsLib.OPS.paintImageXObjectRepeat
+  ].filter(value => value !== undefined));
+
+  const addImage = async image => {
+    if (!image) return;
+    try {
+      if (image.bitmap) {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.bitmap.width;
+        canvas.height = image.bitmap.height;
+        canvas.getContext('2d').drawImage(image.bitmap, 0, 0);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob) candidates.push(blob);
+      } else if (image.data && image.width && image.height) {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        const pixels = new Uint8ClampedArray(image.width * image.height * 4);
+        const src = image.data;
+        if (src.length === pixels.length) pixels.set(src);
+        else if (src.length === image.width * image.height * 3) {
+          for (let p = 0, q = 0; p < src.length; p += 3, q += 4) {
+            pixels[q] = src[p]; pixels[q + 1] = src[p + 1]; pixels[q + 2] = src[p + 2]; pixels[q + 3] = 255;
+          }
+        } else return;
+        ctx.putImageData(new ImageData(pixels, image.width, image.height), 0, 0);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob) candidates.push(blob);
+      }
+    } catch (error) {
+      console.warn('Could not decode embedded PDF image:', error);
+    }
+  };
+
   for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
     const page = await pdf.getPage(pageNumber);
     const operatorList = await page.getOperatorList();
     for (let i = 0; i < operatorList.fnArray.length; i++) {
-      const fn = operatorList.fnArray[i];
+      if (!imageOps.has(operatorList.fnArray[i])) continue;
       const args = operatorList.argsArray[i] || [];
-      const imageOps = [pdfjsLib.OPS.paintImageXObject, pdfjsLib.OPS.paintJpegXObject];
-      if (!imageOps.includes(fn) || !args[0]) continue;
-      const image = await new Promise(resolve => {
-        try {
-          page.objs.get(args[0], resolve);
-        } catch {
-          resolve(null);
-        }
-      });
-      if (!image) continue;
-      try {
-        if (image.bitmap) {
-          const canvas = document.createElement('canvas');
-          canvas.width = image.bitmap.width;
-          canvas.height = image.bitmap.height;
-          canvas.getContext('2d').drawImage(image.bitmap, 0, 0);
-          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-          if (blob) candidates.push(blob);
-        } else if (image.data && image.width && image.height) {
-          const canvas = document.createElement('canvas');
-          canvas.width = image.width;
-          canvas.height = image.height;
-          const ctx = canvas.getContext('2d');
-          const pixels = new Uint8ClampedArray(image.width * image.height * 4);
-          const src = image.data;
-          if (src.length === pixels.length) pixels.set(src);
-          else if (src.length === image.width * image.height * 3) {
-            for (let p = 0, q = 0; p < src.length; p += 3, q += 4) {
-              pixels[q] = src[p]; pixels[q + 1] = src[p + 1]; pixels[q + 2] = src[p + 2]; pixels[q + 3] = 255;
-            }
-          } else continue;
-          ctx.putImageData(new ImageData(pixels, image.width, image.height), 0, 0);
-          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-          if (blob) candidates.push(blob);
-        }
-      } catch {}
+      const imageArg = args[0];
+      if (!imageArg) continue;
+      // Inline image operators can provide pixel data directly.
+      if (typeof imageArg === 'object') await addImage(imageArg);
+      // Named XObjects are stored by PDF.js on page/common object caches.
+      if (typeof imageArg === 'string') {
+        const image = await new Promise(resolve => {
+          let settled = false;
+          const done = value => { if (!settled) { settled = true; resolve(value); } };
+          try {
+            if (page.objs?.has?.(imageArg)) return done(page.objs.get(imageArg));
+            if (page.commonObjs?.has?.(imageArg)) return done(page.commonObjs.get(imageArg));
+            page.objs?.get?.(imageArg, done);
+            page.commonObjs?.get?.(imageArg, done);
+            setTimeout(() => done(null), 900);
+          } catch { done(null); }
+        });
+        await addImage(image);
+      }
     }
   }
   const best = await chooseBestImageBlob(candidates);
   return best ? await imageBlobToDataURL(best) : '';
 }
-
 async function extractPDF(file) {
   const pdfjs = await import(
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'
