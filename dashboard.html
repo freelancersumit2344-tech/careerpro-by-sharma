@@ -500,6 +500,40 @@ body{background:#f3f6fa}
 @media(max-width:720px){.header{height:70px}.header .nav{padding:0 16px}.header .nav-right{gap:12px}}
 @media(max-width:420px){.header .brand{font-size:17px;gap:8px}.header .brand-icon{width:36px;height:36px;border-radius:11px}.customer-menu-trigger{min-height:40px}}
 
+
+/* Dynamic customer-photo palette: all banner accents follow the uploaded portrait */
+.career-hero.photo-theme-ready{
+  border-color:color-mix(in srgb,var(--photo-primary) 34%,white)!important;
+  background:linear-gradient(105deg,var(--photo-deep) 0%,var(--photo-primary) 34%,var(--photo-light) 34%,#fff 100%)!important;
+  box-shadow:0 12px 32px color-mix(in srgb,var(--photo-deep) 12%,transparent)!important;
+}
+.career-hero.photo-theme-ready .career-visual{background:linear-gradient(145deg,var(--photo-deep),var(--photo-primary))!important}
+.career-hero.photo-theme-ready .visual-room{background:radial-gradient(ellipse at 78% 12%,var(--photo-light),transparent 42%),linear-gradient(135deg,var(--photo-primary),var(--photo-deep))!important}
+.career-hero.photo-theme-ready .visual-shelf{border-bottom-color:var(--photo-accent)!important}
+.career-hero.photo-theme-ready .visual-brand-sign{background:linear-gradient(145deg,#fff,var(--photo-light))!important;border-color:var(--photo-accent)!important;color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .visual-desk{background:linear-gradient(180deg,var(--photo-accent),var(--photo-primary) 78%,var(--photo-deep))!important;border-top-color:var(--photo-light)!important}
+.career-hero.photo-theme-ready .visual-screen-head b{background:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .visual-resume small{color:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .visual-resume span{background:var(--photo-light)!important;color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .visual-caption{background:var(--photo-light)!important;color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .visual-caption span{color:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .career-content{background:linear-gradient(120deg,#fff 0%,var(--photo-light) 100%)!important}
+.career-hero.photo-theme-ready .welcome-copy .eyebrow,
+.career-hero.photo-theme-ready .hero-profile-link{color:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .welcome-copy h1,
+.career-hero.photo-theme-ready .welcome-copy h2{color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .welcome-copy h1 span{color:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .welcome-copy p{color:color-mix(in srgb,var(--photo-ink) 68%,white)!important}
+.career-hero.photo-theme-ready .hero-promise{border-left-color:var(--photo-primary)!important;color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .hero-action{border-color:color-mix(in srgb,var(--photo-primary) 25%,white)!important;color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .hero-action.primary{background:linear-gradient(145deg,var(--photo-primary),var(--photo-deep))!important;border-color:var(--photo-primary)!important;color:#fff!important}
+.career-hero.photo-theme-ready .hero-action.ai,
+.career-hero.photo-theme-ready .hero-action.match{background:linear-gradient(145deg,#fff,var(--photo-light))!important}
+.career-hero.photo-theme-ready .hero-action-icon{background:var(--photo-light)!important;color:var(--photo-primary)!important}
+.career-hero.photo-theme-ready .hero-action.primary .hero-action-icon{background:#ffffff2a!important;color:#fff!important}
+.career-hero.photo-theme-ready .hero-feature-row{color:var(--photo-ink)!important}
+.career-hero.photo-theme-ready .hero-feature-row span{border-color:color-mix(in srgb,var(--photo-primary) 25%,white)!important}
+
 </style><link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=2" defer></script>
 </head>
@@ -595,5 +629,5 @@ body{background:#f3f6fa}
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=30"></script>
+<script type="module" src="dashboard.js?v=31"></script>
 </body></html>
