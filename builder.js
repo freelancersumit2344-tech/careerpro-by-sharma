@@ -107,7 +107,7 @@ function addEntry(type, values = {}) {
     '<button class="remove" type="button">Remove ×</button><div class="field-grid">' +
     fields.map(([k, l, ph]) =>
       k === 'details' || k === 'eduDetails'
-        ? `<label class="wide">${l}<textarea rows="3" data-key="${k}" placeholder="${ph}">${escapeHTML(values[k])}</textarea></label>`
+        ? `<label class="wide">${l}<textarea rows="3" data-key="${k}" placeholder="${ph}">${escapeHTML(values[k])}</textarea>${exp ? `<div style="display:flex;justify-content:flex-end;margin-top:7px"><button class="small-btn" type="button" data-ai-experience>Write with AI ✦</button></div><p class="ai-field-status" role="status" aria-live="polite" style="font-size:12px;color:#64748b;margin:4px 0"></p>` : ""}</label>`
         : `<label>${l}<input data-key="${k}" placeholder="${ph}" value="${escapeHTML(values[k])}"></label>`
     ).join('') +
     '</div>';
@@ -122,6 +122,7 @@ function addEntry(type, values = {}) {
   );
 
   host.appendChild(card);
+  if (exp) wireAIFieldButtons();
   render();
 }
 
@@ -1256,6 +1257,33 @@ async function startCareerProPayment(planCode) {
 // PAGE INITIALIZATION
 
 
+
+async function rewriteAIField(field,target,status,button){
+ if(!target||!status||!button)return;
+ const original=target.value.trim();
+ if(original.length<8){status.textContent='Add some real information first so AI can improve it.';return;}
+ if(!window.confirm('AI processing consent: This field and relevant resume context will be sent to CareerPro AI. Common contact details are redacted first. Continue?')){status.textContent='Cancelled. No text was sent.';return;}
+ const d=collect(),context=JSON.stringify({name:d.name,title:d.title,summary:d.summary,experience:d.experience,achievements:d.achievements,competencies:d.competencies,softSkills:d.softSkills,education:d.education});
+ button.disabled=true;status.textContent='AI is improving this section…';
+ try{
+  const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Please sign in to use AI writing.');
+  const {data,error}=await supabase.functions.invoke('careerpro-ai-writing',{body:{task:'field_rewrite',field,source_text:JSON.stringify({selected_text:original,resume_context:context}),consent_to_ai_processing:true}});
+  if(error)throw error;if(!data?.success||!data.result?.rewritten_text)throw new Error(data?.error||'AI could not improve this field.');
+  target.value=data.result.rewritten_text;target.dispatchEvent(new Event('input',{bubbles:true}));render();status.textContent='AI suggestion inserted. Review and edit before saving.';
+ }catch(e){status.textContent=e.message||'AI writing could not be completed.';}
+ finally{button.disabled=false;}
+}
+function wireAIFieldButtons(){
+ document.querySelectorAll('[data-ai-field]').forEach(button=>button.addEventListener('click',()=>{
+  const field=button.dataset.aiField,target=field==='skills'?(button.id==='writeSoftSkillsWithAI'?$('softSkills'):$('competencies')):$(field);
+  rewriteAIField(field,target,button.parentElement.nextElementSibling,button);
+ }));
+ document.querySelectorAll('[data-ai-experience]').forEach(button=>button.addEventListener('click',()=>{
+  const card=button.closest('.repeat-card');
+  rewriteAIField('experience',card?.querySelector('[data-key="details"]'),button.parentElement.nextElementSibling,button);
+ }));
+}
+
 async function writeSummaryWithAI(){
  const button=$('writeSummaryWithAI'),status=$('summaryAIStatus');if(!button||!status)return;
  if(!window.confirm('AI processing consent: Your resume details will be sent to CareerPro AI to write an improved professional summary. Common contact details are redacted first. Do you agree and want to continue?')){status.textContent='AI writing cancelled. Your resume has not been sent.';return;}
@@ -1487,6 +1515,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   $('writeSummaryWithAI')?.addEventListener('click', writeSummaryWithAI);
+  wireAIFieldButtons();
   await loadCareerEntitlements();
   await loadSavedResumes();
 
