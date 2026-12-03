@@ -302,7 +302,7 @@ Deno.serve(async (req: Request) => {
       missing_keywords: result.missing_keywords,
       suggestions: result.suggestions,
       disclaimer: result.disclaimer,
-      usage
+      usage: entitlement
     });
 
   } catch (error) {
