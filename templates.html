@@ -218,37 +218,7 @@ body{background:#f3f6fa;color:#183653}
 }
 
 
-/* Keep template search and category filters pinned below the global nav while browsing */
-.gallery-tools{
-  position:sticky;
-  top:76px;
-  z-index:950;
-  display:flex;
-  gap:12px;
-  align-items:center;
-  justify-content:space-between;
-  margin:0 0 22px;
-  padding:12px 14px;
-  flex-wrap:nowrap;
-  background:rgba(243,246,250,.97);
-  border:1px solid #e1e9f2;
-  border-radius:12px;
-  box-shadow:0 7px 20px rgba(24,56,91,.08);
-  backdrop-filter:blur(12px);
-}
-.gallery-tools input{flex:1 1 auto;min-width:0}
-.gallery-tools select{flex:0 0 190px;min-width:170px}
-.gallery-count{flex:0 0 auto;white-space:nowrap}
-@media(max-width:850px){
-  .gallery-tools{top:68px;gap:8px;padding:9px 10px}
-  .gallery-tools select{flex-basis:155px;min-width:135px}
-}
-@media(max-width:520px){
-  .gallery-tools{top:68px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  .gallery-tools input{grid-column:1/-1;width:100%}
-  .gallery-tools select{width:100%;min-width:0;grid-column:1}
-  .gallery-count{grid-column:2;grid-row:2;text-align:right}
-}
+/* Gallery toolbar scrolls naturally with the page */
 
 </style><title>Resume Templates | CareerPro by Sharma</title><meta name="description" content="Explore professional and ATS-conscious resume templates at CareerPro by Sharma."><link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=2" defer></script>
