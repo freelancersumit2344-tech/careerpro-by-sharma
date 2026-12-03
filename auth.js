@@ -152,7 +152,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')) {
+  if (session && !new URLSearchParams(window.location.search).has('reset') && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')) {
     // A signed-in visitor opening the login page should go straight to their dashboard.
     if (window.location.pathname.endsWith('/auth.html') || window.location.pathname.endsWith('auth.html')) {
       window.location.assign(new URL(getDashboardUrl(), window.location.href).href);
