@@ -16,6 +16,7 @@ let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
 const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']);
+const paidTemplatePlanCodes = new Set(['career_plus', 'career_pro', 'professional_monthly', 'professional_quarterly', 'professional_yearly', 'premium_monthly', 'premium_quarterly', 'premium_yearly']);
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -35,13 +36,13 @@ async function loadCareerEntitlements() {
 function applyCareerEntitlements() {
   document.querySelectorAll('.template').forEach(button => {
     const premium = premiumTemplateNames.has(button.dataset.template);
-    button.disabled = premium && !['career_plus','career_pro'].includes(careerEntitlements?.planCode);
+    button.disabled = premium && !paidTemplatePlanCodes.has(careerEntitlements?.planCode);
     button.title = button.disabled ? 'Available with Standard or Premium plan' : '';
     button.style.opacity = button.disabled ? '.45' : '';
   });
   const fullViewButton = $('fullViewButton');
   if (fullViewButton) {
-    const allowed = ['career_plus','career_pro'].includes(careerEntitlements?.planCode);
+    const allowed = paidTemplatePlanCodes.has(careerEntitlements?.planCode);
     fullViewButton.disabled = !allowed;
     fullViewButton.title = allowed ? 'Open an expanded live resume preview' : 'Full view is available with Standard and Premium plans';
     fullViewButton.textContent = allowed ? '⛶ Full View' : '⛶ Full View · Paid';
