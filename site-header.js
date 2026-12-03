@@ -4,7 +4,7 @@
   const path=location.pathname.split('/').pop()||'index.html';
   const links=[
     {label:'Resume Studio',href:'resume-builder.html',keys:'resume builder studio cv'},
-    {label:'ATS Score',href:'ats-pricing.html',keys:'ats score checker resume score'},
+    {label:'ATS Score',href:'resume-builder.html#basic-ats-checker',keys:'ats score checker resume score'},
     {label:'Cover Letter',href:'cover-letter.html',keys:'cover letter writing'},
     {label:'Interview Prep',href:'interview-prep.html',keys:'interview preparation questions'},
     {label:'Job Tracker',href:'job-tracker.html',keys:'job tracker applications'},
