@@ -172,7 +172,8 @@ const supabase=createClient("https://jmqkwxufvjvxwzankldy.supabase.co","sb_publi
   }catch(e){status.textContent=e.message||"AI cover letter could not be generated.";}
   finally{button.disabled=false;}
  });
-\n $("generate").addEventListener("click",async()=>{
+
+ $("generate").addEventListener("click",async()=>{
   const name=$("fullName").value.trim()||"Your Name", title=$("jobTitle").value.trim()||"the advertised position", company=$("company").value.trim()||"your organisation", manager=$("hiringManager").value.trim()||"Hiring Manager", exp=$("experience").value.trim(), skills=$("strengths").value.trim(), tone=$("tone").value;
   const jd=$("jobDescription").value.trim();
   if(!exp&&!skills){$("recommendations").scrollIntoView({behavior:"smooth",block:"center"});$("experience").focus();return;}
