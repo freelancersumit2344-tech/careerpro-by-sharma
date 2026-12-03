@@ -306,7 +306,7 @@ async function saveResume() {
 
     currentResumeId = result.data.id;
 
-    message('Resume saved securely to your account.');
+    message('Resume saved to your account. You can reopen and edit it anytime. Downloads require a paid plan.');
 
     history.replaceState(
       {},
