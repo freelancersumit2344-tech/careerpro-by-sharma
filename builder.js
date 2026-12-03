@@ -1240,7 +1240,7 @@ async function startCareerProPayment(planCode) {
 
 async function writeSummaryWithAI(){
  const button=$('writeSummaryWithAI'),status=$('summaryAIStatus');if(!button||!status)return;
- if(!$('aiResumeConsent')?.checked){status.textContent='Please accept AI processing consent in the AI Resume Suggestions panel first.';return;}
+ if(!window.confirm('AI processing consent: Your resume details will be sent to CareerPro AI to write an improved professional summary. Common contact details are redacted first. Do you agree and want to continue?')){status.textContent='AI writing cancelled. Your resume has not been sent.';return;}
  const d=collect();
  const source=JSON.stringify({name:d.name,title:d.title,summary:d.summary,competencies:d.competencies,certifications:d.certifications,achievements:d.achievements,timeline:d.timeline,softSkills:d.softSkills,experience:d.experience,education:d.education});
  if(source.replace(/[^a-z0-9]/gi,'').length<80){status.textContent='Add your job title and some real experience or skills first.';return;}
