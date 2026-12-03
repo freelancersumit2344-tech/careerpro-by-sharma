@@ -20,16 +20,16 @@
       var skills = '<div class="rs-section"><b>CORE SKILLS</b><p>Team Leadership · Planning · Communication · Reporting · Problem Solving</p></div>';
       var credentials = '<div class="rs-section"><b>CERTIFICATIONS</b><p>Professional Development<br>Industry Training</p></div>';
       if (id === 'executive-photo') {
-        return '<div class="resume-sheet-mini layout-executive-photo"><div class="rs-head"><div class="rs-head-copy"><div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div><div class="rs-photo" aria-label="Photo placeholder"><i></i></div></div><div class="rs-exec-grid"><main>'+summary+experience+education+'</main><aside>'+skills+credentials+'<div class="rs-section"><b>LEADERSHIP</b><p>Strategy · Team Development · Stakeholder Relations</p></div></aside></div></div>';
+        return '<div class="resume-sheet-mini layout-executive-photo"><div class="rs-head"><div class="rs-head-copy"><div class="rs-name">SUMIT SHARMA</div>'+role+contact+'</div><div class="rs-photo" aria-label="Photo placeholder"><i></i></div></div><div class="rs-exec-grid"><main>'+summary+experience+education+'</main><aside>'+skills+credentials+'<div class="rs-section"><b>LEADERSHIP</b><p>Strategy · Team Development · Stakeholder Relations</p></div></aside></div></div>';
       }
       if (id === 'minimal') {
-        return '<div class="resume-sheet-mini layout-minimal"><header class="rs-head"><div class="rs-name">Alex Morgan</div>'+role+contact+'</header><main>'+summary+experience+education+skills+credentials+'</main></div>';
+        return '<div class="resume-sheet-mini layout-minimal"><header class="rs-head"><div class="rs-name">Sumit Sharma</div>'+role+contact+'</header><main>'+summary+experience+education+skills+credentials+'</main></div>';
       }
       if (id === 'compact') {
-        return '<div class="resume-sheet-mini layout-compact"><header class="rs-head"><div class="rs-name">ALEX MORGAN</div>'+role+contact+'</header><main>'+summary+experience+skills+education+credentials+'</main></div>';
+        return '<div class="resume-sheet-mini layout-compact"><header class="rs-head"><div class="rs-name">SUMIT SHARMA</div>'+role+contact+'</header><main>'+summary+experience+skills+education+credentials+'</main></div>';
       }
       var cls = ({modern:'modern',photo:'photo',sidebar:'sidebar',executive:'executive',fresher:'fresher',classic:'classic',tech:'tech',creative:'creative',elegant:'elegant',graduate:'graduate',bold:'bold'})[id] || 'classic';
-      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+((cls==='photo')?'<span class="rs-photo"><i></i></span>':'')+'<div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div>'+summary+experience+education+skills+credentials+'</div>';
+      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+((cls==='photo')?'<span class="rs-photo"><i></i></span>':'')+'<div class="rs-name">SUMIT SHARMA</div>'+role+contact+'</div>'+summary+experience+education+skills+credentials+'</div>';
     }
     var dialog = document.createElement('div');
     dialog.id = 'templatePreviewDialog';
