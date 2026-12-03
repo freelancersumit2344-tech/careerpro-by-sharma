@@ -124,16 +124,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
   </article>
 </main>
 
-<section class="tools" id="ats-plans">
-  <h2>Standalone ATS Score Checker subscriptions</h2>
-  <p class="shared">Already have a resume? Purchase ATS credits separately without an all-in-one membership. One free ATS check is available once per registered customer.</p>
-  <div class="plans">
-    <article class="plan"><div class="plan-icon">✓</div><h2>QUARTERLY ATS</h2><p class="plan-sub">For regular resume improvements</p><div class="price">₹299 <small>/ 3 months</small></div><ul><li><span class="yes">✓</span>10 ATS score checks</li><li><span class="yes">✓</span>Job description keyword comparison</li><li><span class="yes">✓</span>Credits valid for 3 months</li></ul><button class="cta ats-subscribe-btn" type="button" data-plan="quarterly">Buy 10 checks</button></article>
-    <article class="plan pro"><div class="plan-icon">★</div><h2>HALF-YEARLY ATS</h2><p class="plan-sub">For active job applicants</p><div class="price">₹599 <small>/ 6 months</small></div><ul><li><span class="yes">✓</span>25 ATS score checks</li><li><span class="yes">✓</span>13 checks in first period + 12 in second</li><li><span class="yes">✓</span>Unused checks carry forward to next period</li></ul><button class="cta ats-subscribe-btn" type="button" data-plan="half_yearly">Buy 25 checks</button></article>
-    <article class="plan"><div class="plan-icon">💎</div><h2>ANNUAL ATS</h2><p class="plan-sub">For ongoing career development</p><div class="price">₹1,099 <small>/ 12 months</small></div><ul><li><span class="yes">✓</span>50 ATS score checks</li><li><span class="yes">✓</span>13 + 13 + 12 + 12 checks by period</li><li><span class="yes">✓</span>Unused checks carry forward to next period</li></ul><button class="cta ats-subscribe-btn" type="button" data-plan="annual">Buy 50 checks</button></article>
-  </div>
-  <p class="note">Standalone ATS credits are separate from all-in-one membership credits. Manual renewal only; no automatic renewal. Checkout remains in Razorpay TEST mode.</p>
-</section>
+
 <section class="tools">
   <h2>Seven tools included in every plan</h2>
   <div class="tool-grid">
@@ -203,28 +194,7 @@ document.querySelectorAll(".subscribe-btn").forEach(button=>{button.dataset.orig
   }catch(error){alert(error.message||"Checkout is not ready yet.");button.disabled=false;button.textContent=button.dataset.originalLabel;}
 });});
 
-document.querySelectorAll(".ats-subscribe-btn").forEach(button=>{
-  button.dataset.originalLabel=button.textContent;
-  button.addEventListener("click",async()=>{
-    button.disabled=true;button.textContent="Opening secure checkout…";
-    try{
-      const {data:{session}}=await supabase.auth.getSession();
-      if(!session){window.location.href="auth.html?next=pricing.html%23ats-plans";return;}
-      const {data:order,error}=await supabase.functions.invoke("create-razorpay-order",{body:{plan_code:button.dataset.plan}});
-      if(error||!order)throw new Error(order?.error||error?.message||"Unable to start ATS checkout.");
-      if(!String(order.key_id||"").startsWith("rzp_test_"))throw new Error("Only Razorpay TEST mode is permitted.");
-      if(typeof window.Razorpay==="undefined")throw new Error("Secure checkout could not be loaded.");
-      const checkout=new window.Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:"CareerPro by Sharma",description:"Standalone ATS subscription · "+button.dataset.plan,prefill:{email:order.customer_email||session.user.email||""},order_id:order.order_id,theme:{color:"#1767b1"},handler:async response=>{
-        const {data:verified,error:verifyError}=await supabase.functions.invoke("verify-razorpay-payment",{body:{razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature}});
-        if(verifyError||!verified?.success){alert(verified?.error||verifyError?.message||"Payment confirmation is pending. Contact support before trying again.");return;}
-        alert("Test payment verified. Your ATS credits have been activated.");
-        window.location.href="billing-usage.html";
-      },modal:{ondismiss:()=>{button.disabled=false;button.textContent=button.dataset.originalLabel;}}});
-      checkout.on("payment.failed",failure=>{alert(failure?.error?.description||"Test payment failed. No ATS credits were activated.");button.disabled=false;button.textContent=button.dataset.originalLabel;});
-      checkout.open();
-    }catch(error){alert(error.message||"ATS checkout is not ready.");button.disabled=false;button.textContent=button.dataset.originalLabel;}
-  });
-});
+
 
 </script>
 </div>
