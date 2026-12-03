@@ -12,8 +12,24 @@
       return match ? decodeURIComponent(match[1]) : 'classic';
     }
     function resume(id) {
-      var cls = ({modern:'modern',photo:'photo',sidebar:'sidebar',executive:'executive',fresher:'fresher',minimal:'minimal',compact:'compact',tech:'tech',creative:'creative',elegant:'elegant',graduate:'graduate',bold:'bold'})[id] || 'classic';
-      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+(cls==='photo'?'<span class="rs-photo"></span>':'')+'<div class="rs-name">ALEX MORGAN</div><div class="rs-role">SENIOR PROFESSIONAL · BUSINESS OPERATIONS</div><div class="rs-contact">New Delhi, India · alex@email.com · +91 98765 43210</div></div><div class="rs-section"><b>PROFESSIONAL SUMMARY</b><p>Results-oriented professional experienced in delivering projects, improving processes and collaborating across teams.</p></div><div class="rs-columns"><div><div class="rs-section"><b>WORK EXPERIENCE</b><div class="rs-job">Senior Manager · Example Company</div><div class="rs-date">2022 – Present</div><p>Lead daily operations, coordinate stakeholders and deliver business priorities.</p><div class="rs-job">Operations Executive · Previous Company</div><div class="rs-date">2019 – 2022</div><p>Managed activities, maintained records and improved processes.</p><div class="rs-section"><b>EDUCATION</b><p>Bachelor’s Degree<br>University / College · 2019</p></div></div><div><div class="rs-section"><b>KEY SKILLS</b><p>Team Leadership<br>Communication<br>Planning<br>Problem Solving<br>Reporting</p></div><div class="rs-section"><b>CERTIFICATIONS</b><p>Professional Development<br>Industry Training</p></div></div></div></div>';
+      var role = '<div class="rs-role">SENIOR PROFESSIONAL · BUSINESS OPERATIONS</div>';
+      var contact = '<div class="rs-contact">New Delhi, India · alex@email.com · +91 98765 43210</div>';
+      var summary = '<div class="rs-section"><b>PROFESSIONAL SUMMARY</b><p>Results-oriented professional with a record of leading teams, improving operations and delivering business priorities.</p></div>';
+      var experience = '<div class="rs-section"><b>PROFESSIONAL EXPERIENCE</b><div class="rs-job">Senior Manager · Example Company</div><div class="rs-date">2022 – Present</div><p>Lead daily operations, coordinate stakeholders and improve service delivery.</p><div class="rs-job">Operations Executive · Previous Company</div><div class="rs-date">2019 – 2022</div><p>Managed workflows, maintained records and supported process improvements.</p></div>';
+      var education = '<div class="rs-section"><b>EDUCATION</b><p><strong>Bachelor’s Degree</strong><br>University / College · 2019</p></div>';
+      var skills = '<div class="rs-section"><b>CORE SKILLS</b><p>Team Leadership · Planning · Communication · Reporting · Problem Solving</p></div>';
+      var credentials = '<div class="rs-section"><b>CERTIFICATIONS</b><p>Professional Development<br>Industry Training</p></div>';
+      if (id === 'executive-photo') {
+        return '<div class="resume-sheet-mini layout-executive-photo"><div class="rs-head"><div class="rs-head-copy"><div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div><div class="rs-photo" aria-label="Photo placeholder"><i></i></div></div><div class="rs-exec-grid"><main>'+summary+experience+education+'</main><aside>'+skills+credentials+'<div class="rs-section"><b>LEADERSHIP</b><p>Strategy · Team Development · Stakeholder Relations</p></div></aside></div></div>';
+      }
+      if (id === 'minimal') {
+        return '<div class="resume-sheet-mini layout-minimal"><header class="rs-head"><div class="rs-name">Alex Morgan</div>'+role+contact+'</header><main>'+summary+experience+education+skills+credentials+'</main></div>';
+      }
+      if (id === 'compact') {
+        return '<div class="resume-sheet-mini layout-compact"><header class="rs-head"><div class="rs-name">ALEX MORGAN</div>'+role+contact+'</header><main>'+summary+experience+skills+education+credentials+'</main></div>';
+      }
+      var cls = ({modern:'modern',photo:'photo',sidebar:'sidebar',executive:'executive',fresher:'fresher',classic:'classic',tech:'tech',creative:'creative',elegant:'elegant',graduate:'graduate',bold:'bold'})[id] || 'classic';
+      return '<div class="resume-sheet-mini layout-'+cls+'"><div class="rs-head">'+((cls==='photo')?'<span class="rs-photo"><i></i></span>':'')+'<div class="rs-name">ALEX MORGAN</div>'+role+contact+'</div>'+summary+experience+education+skills+credentials+'</div>';
     }
     var dialog = document.createElement('div');
     dialog.id = 'templatePreviewDialog';
