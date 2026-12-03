@@ -40,6 +40,54 @@ body{background:#f3f6fa;color:#183653}
 .card[hidden]{display:none!important}
 .gallery-count{font-size:11px;color:#73859a;font-weight:700}
 @media(max-width:520px){.gallery-tools input,.gallery-tools select{width:100%;min-width:0}}
+
+/* Gallery preview polish: distinct designs must be visible at thumbnail size */
+#templateGrid .resume-sheet-mini{width:190px;height:269px;padding:17px 15px;transform:none;display:block;box-sizing:border-box}
+#templateGrid .resume-sheet-mini .rs-head{position:relative;min-height:45px}
+#templateGrid .resume-sheet-mini .rs-name{font-size:12px;line-height:1.2}
+#templateGrid .resume-sheet-mini .rs-role{font-size:5.5px}
+#templateGrid .resume-sheet-mini .rs-contact{font-size:4.8px}
+#templateGrid .resume-sheet-mini .rs-section b{font-size:5.6px}
+#templateGrid .resume-sheet-mini .rs-section p{font-size:5px;line-height:1.45}
+#templateGrid .resume-sheet-mini .rs-photo{display:block;float:right;width:31px;height:37px;margin:0 0 4px 7px;background:linear-gradient(145deg,#d6e2ed,#9fb6ca);border:1px solid #8da7bd;border-radius:3px;position:relative}
+#templateGrid .resume-sheet-mini .rs-photo:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#7892aa;left:9px;top:5px}
+#templateGrid .resume-sheet-mini .rs-photo:after{content:"";position:absolute;width:20px;height:12px;border-radius:10px 10px 3px 3px;background:#7892aa;left:5px;bottom:3px}
+#templateGrid .resume-sheet-mini.layout-executive-photo{background:linear-gradient(#194c60 0 66px,#fff 66px);padding-top:17px}
+#templateGrid .resume-sheet-mini.layout-executive-photo .rs-head{min-height:52px;border:0}
+#templateGrid .resume-sheet-mini.layout-executive-photo .rs-name,
+#templateGrid .resume-sheet-mini.layout-executive-photo .rs-role,
+#templateGrid .resume-sheet-mini.layout-executive-photo .rs-contact{color:#fff}
+#templateGrid .resume-sheet-mini.layout-executive-photo .rs-photo{width:35px;height:40px;border-radius:50%;border:2px solid #fff}
+#templateGrid .resume-sheet-mini.layout-minimal{font-family:Georgia,serif;padding:21px 17px;border:0;border-top:3px solid #64748b}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-head{border-bottom:1px solid #d8dee5;padding-bottom:12px}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-name{font:700 14px Georgia,serif;color:#344454;letter-spacing:.1px}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-role{font-size:5px;letter-spacing:1px;color:#7a8794}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-section{margin:12px 0}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-section b{font:700 6px Georgia,serif;letter-spacing:.4px;color:#536273;border:0}
+#templateGrid .resume-sheet-mini.layout-minimal .rs-section b:after{content:"";display:block;height:1px;background:#e4e8ed;margin-top:3px}
+#templateGrid .resume-sheet-mini.layout-compact{padding:12px 12px;border-top:6px solid #244b70}
+#templateGrid .resume-sheet-mini.layout-compact .rs-head{min-height:36px;padding-bottom:6px}
+#templateGrid .resume-sheet-mini.layout-compact .rs-name{font-size:10px}
+#templateGrid .resume-sheet-mini.layout-compact .rs-role{font-size:4.7px}
+#templateGrid .resume-sheet-mini.layout-compact .rs-contact{font-size:4.2px}
+#templateGrid .resume-sheet-mini.layout-compact .rs-section{margin:6px 0}
+#templateGrid .resume-sheet-mini.layout-compact .rs-section b{font-size:5px;padding-bottom:2px;margin-bottom:3px}
+#templateGrid .resume-sheet-mini.layout-compact .rs-section p{font-size:4.5px;line-height:1.35}
+#templateGrid .resume-sheet-mini.layout-sidebar{border-left:9px solid #1d456c;padding-left:10px}
+#templateGrid .resume-sheet-mini.layout-tech{border-top:7px solid #087b80}
+#templateGrid .resume-sheet-mini.layout-tech .rs-name,#templateGrid .resume-sheet-mini.layout-tech .rs-section b{color:#087b80}
+#templateGrid .resume-sheet-mini.layout-creative{border-top:7px solid #7054a0}
+#templateGrid .resume-sheet-mini.layout-creative .rs-name,#templateGrid .resume-sheet-mini.layout-creative .rs-section b{color:#7054a0}
+#templateGrid .resume-sheet-mini.layout-elegant{font-family:Georgia,serif;text-align:center;border:1px solid #cbb995}
+#templateGrid .resume-sheet-mini.layout-elegant .rs-name{font:700 13px Georgia,serif;color:#80633c}
+#templateGrid .resume-sheet-mini.layout-executive{font-family:Georgia,serif;text-align:center;border-top:4px double #b99a63}
+#templateGrid .resume-sheet-mini.layout-executive .rs-name{font:700 14px Georgia,serif;color:#80633c}
+#templateGrid .resume-sheet-mini.layout-graduate{border-left:8px solid #28765f}
+#templateGrid .resume-sheet-mini.layout-graduate .rs-name,#templateGrid .resume-sheet-mini.layout-graduate .rs-section b{color:#28765f}
+#templateGrid .resume-sheet-mini.layout-bold{border-top:9px solid #173d63}
+#templateGrid .resume-sheet-mini.layout-bold .rs-name{font-size:14px}
+#templatePreviewDialog .resume-sheet-mini.layout-executive-photo .rs-photo{width:82px;height:92px}
+
 </style><title>Resume Templates | CareerPro by Sharma</title><meta name="description" content="Explore professional and ATS-conscious resume templates at CareerPro by Sharma."><link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=2" defer></script>
 </head><body>
@@ -144,5 +192,5 @@ body{background:#f3f6fa;color:#183653}
  q?.addEventListener('input',filter);cat?.addEventListener('change',filter);filter();
 })();
 </script>
-<script src="template-gallery.js?v=1" defer></script>
+<script src="template-gallery.js?v=2" defer></script>
 </body></html>
