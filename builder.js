@@ -1247,7 +1247,7 @@ async function writeSummaryWithAI(){
  button.disabled=true;status.textContent='AI is writing your professional summary…';
  try{
   const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Please sign in to use Premium AI writing.');
-  const {data,error}=await supabase.functions.invoke('careerpro-ai-writing',{body:{task:'resume_suggestions',source_text:source,job_description:val('aiResumeJd'),consent_to_ai_processing:true}});
+  const {data,error}=await supabase.functions.invoke('careerpro-ai-writing',{body:{task:'resume_suggestions',source_text:source,job_description:'',consent_to_ai_processing:true}});
   if(error)throw error;if(!data?.success||!data.result?.summary_suggestion)throw new Error(data?.error||'AI could not prepare a summary.');
   $('summary').value=data.result.summary_suggestion;render();status.textContent='AI suggestion added. Please review and edit it before saving.';
  }catch(e){status.textContent=e.message||'AI writing could not be completed.';}
@@ -1468,7 +1468,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     message(`Signed in as ${session.user.email}. You can save this resume to your account.`);
   }
 
-  $('getAIResumeSuggestions')?.addEventListener('click', runAIResumeSuggestions);
   $('writeSummaryWithAI')?.addEventListener('click', writeSummaryWithAI);
   await loadCareerEntitlements();
   await loadSavedResumes();
