@@ -55,7 +55,6 @@ begin
     where p.subscription_id = v_ats_subscription_id
       and p.user_id = p_user_id
       and p.starts_at <= now()
-      and p.ends_at > now()
       and p.checks_used < p.checks_allocated
     order by p.period_number, p.starts_at
     limit 1
@@ -75,8 +74,7 @@ begin
       where subscription_id = v_ats_subscription_id
         and user_id = p_user_id
         and starts_at <= now()
-        and ends_at > now();
-
+    ;
       return jsonb_build_object('success', true, 'check_source', 'standalone_subscription',
         'remaining_checks', v_remaining, 'subscription_id', v_ats_subscription_id);
     end if;
