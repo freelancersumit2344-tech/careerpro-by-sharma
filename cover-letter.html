@@ -71,8 +71,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
 <div class="field"><label for="strengths">KEY SKILLS TO HIGHLIGHT</label><input id="strengths" placeholder="e.g. payroll, employee relations, stakeholder management"></div>
 <div class="field"><label for="tone">WRITING TONE</label><select id="tone"><option value="professional">Professional and confident</option><option value="warm">Warm and personable</option><option value="concise">Concise and direct</option><option value="leadership">Leadership-focused</option></select></div>
 <div class="recommend" id="recommendations"><h3>SMART WRITING RECOMMENDATIONS</h3><ul id="recommendationList"><li>Add a job title and company name to personalise the opening.</li><li>Paste the job description to identify relevant requirements.</li><li>Add two or three real achievements to strengthen your evidence.</li></ul></div>
-<div class="actions"><button class="btn" id="generate" type="button">Prepare cover letter</button><button class="btn secondary" id="clear" type="button">Clear form</button></div>
-<p class="note">CareerPro uses your supplied information to create an editable draft and rule-based recommendations in this version. It does not yet connect to an AI model or send your information to an AI service. Review all details before using the letter.</p>
+<div class="actions"><button class="btn" id="generateAICoverLetter" type="button">Generate with AI</button><button class="btn" id="generate" type="button">Prepare cover letter</button><button class="btn secondary" id="clear" type="button">Clear form</button></div>
+<p class="note">AI generation sends the details you provide to CareerPro’s AI service after consent. Common contact details are redacted first. Review all details before using the letter.</p>
 </section>
 <section class="panel preview-panel"><div class="preview-head"><div><h2>Your cover letter preview</h2><span>Editable draft · Changes appear here</span></div><div class="actions"><button class="btn secondary" id="copy" type="button">Copy text</button><button class="btn" id="print" type="button">Print / Save PDF</button></div></div>
 <article class="paper" id="letter" contenteditable="true" aria-label="Editable cover letter preview"><div class="letter-accent"></div><div class="letter-inner"><div class="letter-topline"><div class="letter-identity"><div class="letter-brandmark">CP</div><div><div class="letter-name">Your Name</div><div class="letter-contact">Your email or phone</div></div></div><div class="letter-tag">COVER LETTER</div></div><div class="letter-meta"><div class="letter-recipient"><strong>APPLICATION TO</strong>Hiring Manager<br>Company Name</div><div class="letter-date" id="letterDate"></div></div><div class="letter-subject"><small>RE: APPLICATION FOR</small>Your Target Role</div><p class="salutation">Dear Hiring Manager,</p><p class="placeholder">Your professionally formatted cover letter will appear here after you complete the details and select “Prepare cover letter”. You can edit the draft directly in this preview.</p><div class="letter-signoff"><span>Sincerely,</span><strong>Your Name</strong></div></div><div class="letter-footer">CAREERPRO BY SHARMA · PROFESSIONAL APPLICATION DOCUMENT</div></article>
@@ -155,7 +155,24 @@ const supabase=createClient("https://jmqkwxufvjvxwzankldy.supabase.co","sb_publi
    status.textContent="Text extracted from "+file.name+". Please review it and correct any formatting before continuing.";
   }catch(err){status.textContent=err.message||"Could not extract this file. Please paste the JD text instead.";}
  });
- $("generate").addEventListener("click",async()=>{
+
+ $("generateAICoverLetter").addEventListener("click",async()=>{
+  const status=$("recommendations"), jd=$("jobDescription").value.trim();
+  const source=JSON.stringify({name:$("fullName").value.trim(),job_title:$("jobTitle").value.trim(),company:$("company").value.trim(),hiring_manager:$("hiringManager").value.trim(),experience:$("experience").value.trim(),skills:$("strengths").value.trim(),job_description:jd});
+  if(source.replace(/[^a-z0-9]/gi,"").length<80){status.textContent="Please add your experience and role details first.";return;}
+  if(!window.confirm("CareerPro AI will process the details you supplied to draft this letter. Common contact details are redacted first. Continue?"))return;
+  const button=$("generateAICoverLetter");button.disabled=true;status.textContent="Generating your tailored cover letter…";
+  try{
+   const {data:{session}}=await supabase.auth.getSession();if(!session){alert("Please sign in to use your Cover Letter allowance.");location.href="auth.html?next="+encodeURIComponent("cover-letter.html");return;}
+   const {data,error}=await supabase.functions.invoke("careerpro-ai-writing",{body:{task:"cover_letter",source_text:source,tone:$("tone").value,consent_to_ai_processing:true}});
+   if(error)throw error;if(!data?.success||!data.result)throw new Error(data?.error||"AI could not generate the letter.");
+   const r=data.result, esc=escapeHtml;
+   $("letter").innerHTML='<div class="letter-accent"></div><div class="letter-inner"><div class="letter-topline"><div class="letter-identity"><div class="letter-brandmark">CP</div><div><div class="letter-name">'+esc($("fullName").value.trim()||"Your Name")+'</div><div class="letter-contact">'+esc($("email").value.trim())+'</div></div></div><div class="letter-tag">COVER LETTER</div></div><div class="letter-meta"><div class="letter-recipient"><strong>APPLICATION TO</strong>'+esc($("hiringManager").value.trim()||"Hiring Manager")+'<br>'+esc($("company").value.trim())+'</div><div class="letter-date">'+esc(today)+'</div></div><div class="letter-subject"><small>RE: APPLICATION FOR</small>'+esc(r.subject||$("jobTitle").value)+'</div><p class="salutation">'+esc(r.greeting||"Dear Hiring Manager,")+'</p>'+ (r.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+'<p>'+esc(r.closing||"Thank you for your consideration.")+'</p><div class="letter-signoff"><span>Sincerely,</span><strong>'+esc($("fullName").value.trim()||"Your Name")+'</strong></div></div><div class="letter-footer">CAREERPRO BY SHARMA · AI-ASSISTED DRAFT · PLEASE REVIEW</div>';
+   status.textContent=(r.facts_to_confirm||[]).length?"Draft created. Please confirm: "+r.facts_to_confirm.join("; "):"AI draft created. Review and edit it before sending.";
+  }catch(e){status.textContent=e.message||"AI cover letter could not be generated.";}
+  finally{button.disabled=false;}
+ });
+\n $("generate").addEventListener("click",async()=>{
   const name=$("fullName").value.trim()||"Your Name", title=$("jobTitle").value.trim()||"the advertised position", company=$("company").value.trim()||"your organisation", manager=$("hiringManager").value.trim()||"Hiring Manager", exp=$("experience").value.trim(), skills=$("strengths").value.trim(), tone=$("tone").value;
   const jd=$("jobDescription").value.trim();
   if(!exp&&!skills){$("recommendations").scrollIntoView({behavior:"smooth",block:"center"});$("experience").focus();return;}
