@@ -94,6 +94,20 @@ googleButton.addEventListener('click', async () => {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
+  if (new URLSearchParams(window.location.search).has('reset')) {
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password: password.value });
+      if (updateError) throw updateError;
+      showMessage('Your password has been updated. Please sign in with your new password.', 'success');
+      window.history.replaceState({}, '', 'auth.html');
+      setMode('login');
+    } catch (updateError) {
+      showMessage(updateError.message || 'Unable to update password.', 'error');
+    } finally {
+      submitButton.disabled = false;
+    }
+    return;
+  }
   message.className = 'auth-message';
   try {
     const cleanEmail = email.value.trim().toLowerCase();
@@ -148,4 +162,14 @@ supabase.auth.onAuthStateChange((event, session) => {
 
 const { data: { session }, error } = await supabase.auth.getSession();
 if (error) showMessage(error.message, 'error');
+else if (session && new URLSearchParams(window.location.search).has('reset')) {
+  document.getElementById('auth-title').textContent = 'Create a new password';
+  document.querySelector('.auth-card-head p').textContent = 'Enter your new password to secure your CareerPro account.';
+  setMode('login');
+  submitButton.textContent = 'Update Password';
+  password.autocomplete = 'new-password';
+  forgotWrap.hidden = true;
+  authDivider.hidden = true;
+  googleButton.hidden = true;
+}
 else if (session) await goToDashboard();
