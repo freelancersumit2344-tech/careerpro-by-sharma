@@ -809,7 +809,16 @@ async function extractPDF(file) {
     fullText += '\n' + pageText;
   }
 
-  let photo = '';\n  try { photo = await Promise.race([extractPDFPhoto(pdf), new Promise(resolve => setTimeout(() => resolve(''), 5000))]); } catch (error) { console.warn('Optional PDF photo extraction skipped:', error); }\n  return { text: fullText.trim(), photo };
+  let photo = '';
+  try {
+    photo = await Promise.race([
+      extractPDFPhoto(pdf),
+      new Promise(resolve => setTimeout(() => resolve(''), 5000))
+    ]);
+  } catch (error) {
+    console.warn('Optional PDF photo extraction skipped:', error);
+  }
+  return { text: fullText.trim(), photo };
 }
 
 // EXTRACT DOCX TEXT IN THE BROWSER
@@ -824,7 +833,16 @@ async function extractDOCX(file) {
     arrayBuffer: buffer
   });
 
-  let photo = '';\n  try { photo = await Promise.race([extractDOCXPhoto(file), new Promise(resolve => setTimeout(() => resolve(''), 5000))]); } catch (error) { console.warn('Optional DOCX photo extraction skipped:', error); }\n  return { text: result.value.trim(), photo };
+  let photo = '';
+  try {
+    photo = await Promise.race([
+      extractDOCXPhoto(file),
+      new Promise(resolve => setTimeout(() => resolve(''), 5000))
+    ]);
+  } catch (error) {
+    console.warn('Optional DOCX photo extraction skipped:', error);
+  }
+  return { text: result.value.trim(), photo };
 }
 
 // EXTRACT DOCUMENT TEXT
