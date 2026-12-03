@@ -3,85 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Create your CareerPro by Sharma account or sign in to manage your career documents.">
-  <meta name="theme-color" content="#0b1f3a">
-  <title>Customer Login | CareerPro by Sharma</title>
+  <meta name="description" content="Sign in or create your CareerPro by Sharma account to manage your career documents and services.">
+  <meta name="theme-color" content="#082f53">
+  <title>Sign In | CareerPro by Sharma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
   <style>
-    .auth-wrap{min-height:72vh;display:grid;place-items:center;padding:64px 20px;background:#f5f7fb}
-    .auth-card{width:min(100%,480px);background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:34px;box-shadow:0 18px 55px rgba(11,31,58,.09)}
-    .auth-card h1{font:800 30px Manrope,sans-serif;color:#0b1f3a;margin:8px 0}
-    .auth-card p{color:#64748b;line-height:1.6}
-    .auth-tabs{display:flex;gap:8px;margin:24px 0}
-    .auth-tabs button{flex:1;border:1px solid #dbe2ec;background:#fff;color:#0b1f3a;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
-    .auth-tabs button.active{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
-    .auth-form label{display:block;font-weight:700;color:#24364b;margin:14px 0 7px}
-    .auth-form input{width:100%;box-sizing:border-box;border:1px solid #d6deea;border-radius:10px;padding:13px 14px;font:inherit;color:#172b45}
-    .auth-form input:focus{outline:2px solid #d6b56d;border-color:#d6b56d}
-    .auth-submit{width:100%;border:0;border-radius:10px;padding:14px;margin-top:20px;background:#0b1f3a;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-    .auth-submit:disabled{opacity:.6;cursor:wait}
-    .auth-message{margin-top:16px;padding:12px;border-radius:10px;display:none;line-height:1.5;font-size:14px}
-    .auth-message.show{display:block}.auth-message.error{background:#fff1f1;color:#9b1c1c}.auth-message.success{background:#effaf3;color:#17643a}
-    .account-panel{display:none}.account-panel.show{display:block}.auth-form.hide{display:none}
-    .account-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.account-actions a,.account-actions button{border:1px solid #dbe2ec;border-radius:10px;padding:12px 16px;text-decoration:none;background:#fff;color:#0b1f3a;font-weight:700;cursor:pointer}
-    .small-note{font-size:12px;margin-top:18px}
-    @media(max-width:520px){.auth-card{padding:24px 20px}}
-  
-/* Premium account experience */
-.auth-wrap{background:radial-gradient(circle at 15% 15%,#f5eddb 0,transparent 32%),#f8f7f3}
-.auth-card{border:1px solid #e4d8bb;border-radius:20px;box-shadow:0 22px 60px rgba(11,31,58,.10)}
-.auth-tabs button.active{background:#102b49;border-color:#c49a42;box-shadow:inset 0 -2px #d6b56d}
-.auth-submit{background:linear-gradient(110deg,#d9b96f,#b88b3c);color:#102440;box-shadow:0 9px 22px #9d742822}
-.auth-submit:hover{filter:brightness(1.03);transform:translateY(-1px)}
-.auth-form input:focus{outline:2px solid #e6d3a6;border-color:#b88b3c}
-.auth-message{border:1px solid transparent}
-.auth-message.success{border-color:#b7dfc5}
-.auth-message.error{border-color:#f1c4c4}
-
-
-/* CareerPro authentication — consistent portal blue interface */
-body{background:linear-gradient(130deg,#eaf2fa,#f5f8fc 60%,#fff8ed);color:#183653}
-.auth-card,.auth-box,.login-card{border-color:#e1e9f2;box-shadow:0 14px 36px #18395b12}
-.auth-submit,button[type=submit]{background:#1767b1!important;color:#fff!important;border-radius:9px}
-.auth-submit:hover,button[type=submit]:hover{background:#105493!important}
-input:focus{border-color:#3982c2!important;box-shadow:0 0 0 3px #3982c21c!important}
-a{color:#1767b1}
-
-</style>
-<link rel="stylesheet" href="site-header.css?v=2">
-<script src="site-header.js?v=2" defer></script>
+    :root{--auth-navy:#082f53;--auth-deep:#062744;--auth-blue:#0874c9;--auth-gold:#f2bd55;--auth-ink:#10243e;--auth-muted:#64748b;--auth-line:#d6e0eb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#edf4fb;color:var(--auth-ink);font-family:"DM Sans",Arial,sans-serif}
+    .auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(390px, .92fr) minmax(520px,1.08fr);background:linear-gradient(110deg,#e8f1fb,#f7faff)}
+    .auth-showcase{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;padding:34px clamp(34px,5vw,78px);display:flex;flex-direction:column;color:#fff;background:radial-gradient(ellipse at 12% 85%,#12669b 0,transparent 38%),linear-gradient(145deg,#0b456c 0%,#082f53 54%,#061f3a 100%)}
+    .auth-showcase:after{content:"";position:absolute;z-index:-1;top:-11%;right:-23%;width:54%;height:125%;border:14px solid var(--auth-gold);border-left:0;border-radius:50%;opacity:.98}
+    .auth-brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;width:max-content}
+    .auth-brand-mark{width:82px;height:78px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#1594ed,#0759a1);font:800 35px Manrope,sans-serif;box-shadow:0 12px 28px #001b344d}
+    .auth-brand-name{font:800 clamp(29px,3.2vw,43px) Manrope,sans-serif;letter-spacing:-1.6px;line-height:1}
+    .auth-brand-name small{display:block;margin-top:8px;color:var(--auth-gold);font:700 17px "DM Sans",sans-serif;letter-spacing:4px}
+    .auth-showcase-copy{max-width:560px;margin-top:44px}
+    .auth-showcase h2{font:800 clamp(34px,3.7vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-1.7px;margin:0 0 14px}
+    .auth-showcase h2 span{color:var(--auth-gold)}
+    .auth-showcase-copy>p{max-width:500px;margin:0 0 24px;color:#e2edf7;font-size:clamp(16px,1.45vw,20px);line-height:1.55}
+    .auth-benefits{display:grid;gap:10px;max-width:530px}
+    .auth-benefit{display:flex;align-items:center;gap:16px;padding:11px 16px;border:1px solid #ffffff55;border-radius:17px;background:linear-gradient(100deg,#ffffff12,#ffffff08);backdrop-filter:blur(5px)}
+    .auth-benefit-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--auth-gold);font-size:27px}
+    .auth-benefit strong{display:block;font:800 16px Manrope,sans-serif}
+    .auth-benefit small{display:block;margin-top:3px;color:#e3edf7;font-size:13px}
+    .auth-desk{position:relative;margin:auto -78px -34px -34px;height:215px;min-height:175px;background:linear-gradient(180deg,transparent,#d7e5ef22 35%,#a8c0d1 100%);display:flex;align-items:flex-end;justify-content:center;gap:20px;padding:0 25px 0}
+    .auth-laptop{width:min(58%,330px);height:175px;border:8px solid #071a2d;border-bottom-width:13px;border-radius:13px 13px 4px 4px;background:linear-gradient(145deg,#0c4c83,#0a2e56);box-shadow:0 12px 25px #00182c70;display:flex;align-items:center;justify-content:center;position:relative}
+    .auth-laptop:after{content:"";position:absolute;bottom:-19px;left:-9%;width:118%;height:12px;border-radius:2px 2px 9px 9px;background:linear-gradient(#dce4ea,#71879a);box-shadow:0 7px 12px #00182c55}
+    .auth-laptop-brand{text-align:center;color:#fff;font:800 25px Manrope,sans-serif}
+    .auth-laptop-brand small{display:block;color:var(--auth-gold);font:700 10px "DM Sans",sans-serif;letter-spacing:2px}
+    .auth-plant{font-size:68px;filter:drop-shadow(0 7px 8px #00182c33);margin-bottom:15px}
+    .auth-book{font-size:44px;margin-bottom:4px}
+    .auth-main{min-height:100vh;display:grid;place-items:center;padding:34px clamp(22px,4.5vw,68px);position:relative}
+    .auth-card{width:min(100%,770px);padding:clamp(28px,4vw,48px);border:1px solid #d7e4f2;border-radius:34px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px #143c6418}
+    .auth-card-head{text-align:center;margin-bottom:28px}
+    .auth-eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:#bd8428;font-size:13px;font-weight:800;letter-spacing:3px}
+    .auth-eyebrow:before,.auth-eyebrow:after{content:"";height:1px;width:58px;background:linear-gradient(90deg,transparent,#d5a34c)}
+    .auth-eyebrow:after{transform:rotate(180deg)}
+    .auth-card h1{font:800 clamp(29px,3.4vw,48px)/1.15 Manrope,sans-serif;letter-spacing:-1.4px;margin:18px 0 12px;color:#10243e}
+    .auth-card h1 span{color:#145b9d}
+    .auth-card-head p{max-width:520px;margin:0 auto;color:#51657d;font-size:17px;line-height:1.5}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d3dce7;border-radius:16px;overflow:hidden;margin:30px 0 24px}
+    .auth-tabs button{min-height:62px;border:0;background:#fff;color:#122641;font:800 16px Manrope,sans-serif;cursor:pointer}
+    .auth-tabs button.active{background:linear-gradient(110deg,#07518d,#063b6c);color:#fff;box-shadow:0 4px 12px #0a477b22}
+    .auth-form label{display:block;margin:16px 0 8px;color:#162b45;font-size:15px;font-weight:800}
+    .auth-field{position:relative}
+    .auth-form input{width:100%;height:54px;border:1px solid #cbd6e3;border-radius:14px;padding:0 17px;background:#fff;color:#172b45;font:500 16px "DM Sans",sans-serif;outline:none;transition:.18s}
+    .auth-form input:focus{border-color:#1c78bd;box-shadow:0 0 0 4px #1c78bd18}
+    .auth-form input::placeholder{color:#718096}
+    .auth-password-toggle{position:absolute;right:8px;top:8px;height:38px;width:40px;border:0;border-radius:9px;background:transparent;color:#52677f;font-size:18px;cursor:pointer}
+    .auth-password-toggle:hover{background:#edf4fb}
+    .auth-forgot{display:flex;justify-content:flex-end;margin-top:12px}
+    .auth-forgot button{border:0;background:none;color:#0867b5;font:700 14px "DM Sans",sans-serif;cursor:pointer;padding:4px 0}
+    .auth-submit{width:100%;min-height:62px;border:0;border-radius:15px;margin-top:25px;background:linear-gradient(110deg,#0878ca,#064c8d);color:#fff;font:800 19px Manrope,sans-serif;box-shadow:0 10px 22px #07558e26;cursor:pointer;transition:.18s}
+    .auth-submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+    .auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .auth-divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:#738399;font-weight:700}
+    .auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#d6dfe9}
+    .auth-divider span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f1f5f9}
+    .auth-google{width:100%;min-height:58px;border:1px solid #cbd6e3;border-radius:14px;background:#fff;color:#122641;font:800 16px Manrope,sans-serif;cursor:pointer}
+    .auth-google:hover{background:#f8fbff;border-color:#9fb5cc}
+    .google-g{display:inline-block;margin-right:12px;font:800 25px Arial;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .auth-security{display:flex;align-items:flex-start;justify-content:center;gap:12px;margin-top:28px;color:#53677f;font-size:14px;line-height:1.55}
+    .auth-security-icon{font-size:26px;color:#075b9e;line-height:1}
+    .auth-message{display:none;margin-top:17px;padding:13px 15px;border:1px solid transparent;border-radius:12px;line-height:1.5;font-size:14px}
+    .auth-message.show{display:block}.auth-message.error{background:#fff1f1;color:#9b1c1c;border-color:#f1c4c4}.auth-message.success{background:#effaf3;color:#17643a;border-color:#b7dfc5}
+    .account-panel{display:none}.account-panel.show{display:block}.account-panel h2{font:800 27px Manrope,sans-serif}.account-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.account-actions a,.account-actions button{border:1px solid #dbe2ec;border-radius:12px;padding:13px 17px;text-decoration:none;background:#fff;color:#0b1f3a;font-weight:700;cursor:pointer}
+    .auth-small-note{margin:20px 0 0;text-align:center;color:#718096;font-size:12px;line-height:1.5}
+    [hidden]{display:none!important}
+    @media(max-width:1050px){.auth-shell{grid-template-columns:minmax(330px,.8fr) minmax(470px,1.2fr)}.auth-showcase{padding:30px}.auth-desk{margin-left:-30px;margin-right:-30px}.auth-benefit{padding:9px 12px}.auth-benefit strong{font-size:14px}.auth-benefit small{font-size:12px}}
+    @media(max-width:760px){.auth-shell{display:flex;flex-direction:column}.auth-showcase{min-height:auto;padding:25px 24px 20px}.auth-showcase:after{right:-35%;width:70%}.auth-brand-mark{width:55px;height:54px;font-size:25px}.auth-brand-name{font-size:27px}.auth-brand-name small{font-size:12px}.auth-showcase-copy{margin-top:25px}.auth-showcase h2{font-size:34px}.auth-showcase-copy>p{font-size:15px;margin-bottom:17px}.auth-benefits{grid-template-columns:1fr 1fr;gap:8px}.auth-benefit{padding:8px;gap:7px}.auth-benefit-icon{width:30px;height:30px;font-size:20px}.auth-benefit strong{font-size:12px}.auth-benefit small{font-size:10px}.auth-desk{display:none}.auth-main{min-height:auto;padding:22px 15px 35px}.auth-card{padding:25px 21px;border-radius:23px}.auth-card h1{font-size:30px}.auth-card-head p{font-size:14px}.auth-tabs{margin:22px 0}.auth-tabs button{min-height:52px;font-size:14px}.auth-submit{min-height:55px}.auth-security{font-size:12px}}
+    @media(max-width:390px){.auth-benefits{grid-template-columns:1fr}.auth-showcase h2{font-size:29px}.auth-brand-name{font-size:24px}}
+  </style>
 </head>
 <body>
-  <div class="topbar"><div class="wrap topbar-inner"><span>Career documents that move you forward</span><a href="mailto:freelancersumit2344@gmail.com">freelancersumit2344@gmail.com</a></div></div>
-  <div id="careerpro-global-header"></div>
-  <main class="auth-wrap">
-    <section class="auth-card" aria-labelledby="auth-title">
-      <div class="eyebrow dark-eyebrow">YOUR CAREERPRO ACCOUNT</div>
-      <h1 id="auth-title">Welcome to CareerPro</h1>
-      <p>Create an account to save your career documents and manage your services.</p>
-      <div id="auth-forms">
-        <div class="auth-tabs"><button type="button" id="login-tab" class="active">Sign in</button><button type="button" id="signup-tab">Create account</button></div>
-        <form id="auth-form" class="auth-form">
-          <div id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" type="text" autocomplete="name" maxlength="100" placeholder="Enter your full name"></div>
-          <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-          <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
-          <button class="auth-submit" id="submit-button" type="submit">Sign in</button>
-        </form>
-        <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+  <main class="auth-shell">
+    <aside class="auth-showcase" aria-label="CareerPro services">
+      <a class="auth-brand" href="index.html" aria-label="CareerPro by Sharma home">
+        <span class="auth-brand-mark">CP</span><span class="auth-brand-name">CareerPro<small>BY SHARMA</small></span>
+      </a>
+      <div class="auth-showcase-copy">
+        <h2>Build Your Career<br>with <span>CareerPro</span></h2>
+        <p>AI-powered tools to create a professional resume, prepare for interviews, and find the right opportunities.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit"><span class="auth-benefit-icon">▤</span><span><strong>ATS Resume Builder</strong><small>Create job-ready, ATS-friendly resumes</small></span></div>
+          <div class="auth-benefit"><span class="auth-benefit-icon">▥</span><span><strong>ATS Resume Score</strong><small>Check and improve your ATS score</small></span></div>
+          <div class="auth-benefit"><span class="auth-benefit-icon">♧</span><span><strong>Interview Preparation</strong><small>Role-based questions, answers &amp; mock practice</small></span></div>
+          <div class="auth-benefit"><span class="auth-benefit-icon">▣</span><span><strong>Job Tracker</strong><small>Track applications and get job insights</small></span></div>
+        </div>
       </div>
-      <div id="account-panel" class="account-panel">
-        <h2>You're signed in</h2><p id="account-email"></p>
-        <div class="account-actions"><a href="resume-builder.html">Open Resume Builder</a><button type="button" id="signout-button">Sign out</button></div>
-        <div id="account-message" class="auth-message" role="status" aria-live="polite"></div>
-      </div>
-      <p class="small-note">Your account is protected by email verification. Never share your password or verification link.</p>
+      <div class="auth-desk" aria-hidden="true"><span class="auth-book">▰</span><div class="auth-laptop"><div class="auth-laptop-brand">CareerPro<small>BY SHARMA</small></div></div><span class="auth-plant">🪴</span></div>
+    </aside>
+    <section class="auth-main">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <header class="auth-card-head">
+          <div class="auth-eyebrow">YOUR CAREERPRO ACCOUNT</div>
+          <h1 id="auth-title">Welcome to <span>CareerPro</span></h1>
+          <p>Create an account to save your career documents and manage your services.</p>
+        </header>
+        <div id="auth-forms">
+          <div class="auth-tabs"><button type="button" id="login-tab" class="active" aria-pressed="true">♟ &nbsp; Sign In</button><button type="button" id="signup-tab" aria-pressed="false">♙ &nbsp; Create Account</button></div>
+          <form id="auth-form" class="auth-form">
+            <div id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" type="text" autocomplete="name" maxlength="100" placeholder="Enter your full name"></div>
+            <label for="email">Email Address</label><div class="auth-field"><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="Enter your email address"></div>
+            <label for="password">Password</label><div class="auth-field"><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"><button class="auth-password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">◉</button></div>
+            <div class="auth-forgot" id="forgot-wrap"><button id="forgot-password" type="button">Forgot password?</button></div>
+            <button class="auth-submit" id="submit-button" type="submit">⇥ &nbsp; Sign In</button>
+          </form>
+          <div class="auth-divider" id="auth-divider"><span>or</span></div>
+          <button class="auth-google" id="google-signin" type="button"><span class="google-g">G</span>Continue with Google</button>
+          <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+        </div>
+        <div id="account-panel" class="account-panel">
+          <h2>You're signed in</h2><p id="account-email"></p>
+          <div class="account-actions"><a href="resume-builder.html">Open Resume Builder</a><button type="button" id="signout-button">Sign out</button></div>
+          <div id="account-message" class="auth-message" role="status" aria-live="polite"></div>
+        </div>
+        <div class="auth-security"><span class="auth-security-icon">♧</span><span>Your account is protected by email verification.<br>Never share your password or verification link.</span></div>
+        <p class="auth-small-note">Secure sign-in to your CareerPro by Sharma account.</p>
+      </section>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-bottom"><span>© <span id="year"></span> CareerPro by Sharma. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></span></div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-  <script type="module" src="auth.js"></script>
+  <script type="module" src="auth.js?v=2"></script>
 </body>
 </html>

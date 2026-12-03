@@ -13,6 +13,11 @@ const email = document.getElementById('email');
 const password = document.getElementById('password');
 const submitButton = document.getElementById('submit-button');
 const message = document.getElementById('auth-message');
+const forgotButton = document.getElementById('forgot-password');
+const googleButton = document.getElementById('google-signin');
+const passwordToggle = document.getElementById('password-toggle');
+const authDivider = document.getElementById('auth-divider');
+const forgotWrap = document.getElementById('forgot-wrap');
 const authForms = document.getElementById('auth-forms');
 let mode = 'login';
 
@@ -28,7 +33,10 @@ function setMode(nextMode) {
   nameField.hidden = mode !== 'signup';
   fullName.required = mode === 'signup';
   password.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
-  submitButton.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+  submitButton.textContent = mode === 'signup' ? 'Create Account' : '⇥  Sign In';
+  forgotWrap.hidden = mode !== 'login';
+  authDivider.hidden = mode !== 'login';
+  googleButton.hidden = mode !== 'login';
   message.className = 'auth-message';
 }
 
@@ -52,9 +60,54 @@ async function goToDashboard() {
 loginTab.addEventListener('click', () => setMode('login'));
 signupTab.addEventListener('click', () => setMode('signup'));
 
+passwordToggle.addEventListener('click', () => {
+  const showing = password.type === 'text';
+  password.type = showing ? 'password' : 'text';
+  passwordToggle.setAttribute('aria-pressed', String(!showing));
+  passwordToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+});
+
+forgotButton.addEventListener('click', async () => {
+  const cleanEmail = email.value.trim().toLowerCase();
+  if (!cleanEmail) { showMessage('Enter your email address first. We will send a password reset link to that address.', 'error'); email.focus(); return; }
+  forgotButton.disabled = true;
+  try {
+    const redirectTo = new URL('auth.html?reset=1', window.location.href).href;
+    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
+    if (error) throw error;
+    showMessage('If an account exists for this email, a password reset link has been sent. Please check your inbox.', 'success');
+  } catch (error) { showMessage(error.message || 'Unable to send the reset email. Please try again.', 'error'); }
+  finally { forgotButton.disabled = false; }
+});
+
+googleButton.addEventListener('click', async () => {
+  googleButton.disabled = true;
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: new URL(getDashboardUrl(), window.location.href).href }
+    });
+    if (error) throw error;
+  } catch (error) { showMessage(error.message || 'Google sign-in is not available right now. Please use email and password.', 'error'); googleButton.disabled = false; }
+});
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
+  if (new URLSearchParams(window.location.search).has('reset')) {
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password: password.value });
+      if (updateError) throw updateError;
+      showMessage('Your password has been updated. Please sign in with your new password.', 'success');
+      window.history.replaceState({}, '', 'auth.html');
+      setMode('login');
+    } catch (updateError) {
+      showMessage(updateError.message || 'Unable to update password.', 'error');
+    } finally {
+      submitButton.disabled = false;
+    }
+    return;
+  }
   message.className = 'auth-message';
   try {
     const cleanEmail = email.value.trim().toLowerCase();
@@ -99,7 +152,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')) {
+  if (session && !new URLSearchParams(window.location.search).has('reset') && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')) {
     // A signed-in visitor opening the login page should go straight to their dashboard.
     if (window.location.pathname.endsWith('/auth.html') || window.location.pathname.endsWith('auth.html')) {
       window.location.assign(new URL(getDashboardUrl(), window.location.href).href);
@@ -109,4 +162,14 @@ supabase.auth.onAuthStateChange((event, session) => {
 
 const { data: { session }, error } = await supabase.auth.getSession();
 if (error) showMessage(error.message, 'error');
+else if (session && new URLSearchParams(window.location.search).has('reset')) {
+  document.getElementById('auth-title').textContent = 'Create a new password';
+  document.querySelector('.auth-card-head p').textContent = 'Enter your new password to secure your CareerPro account.';
+  setMode('login');
+  submitButton.textContent = 'Update Password';
+  password.autocomplete = 'new-password';
+  forgotWrap.hidden = true;
+  authDivider.hidden = true;
+  googleButton.hidden = true;
+}
 else if (session) await goToDashboard();
