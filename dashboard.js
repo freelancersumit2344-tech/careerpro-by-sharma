@@ -128,8 +128,15 @@ async function syncSubscriptionStatus() {
 }
 
 async function loadSubscription() {
-  const box = $('subscription-status');
-  const atsBox = $('ats-access-status');
+  const planName = $('member-plan-name');
+  const statusPill = $('member-status-pill');
+  const startDateEl = $('member-start-date');
+  const endDateEl = $('member-end-date');
+  const creditCount = $('member-credit-count');
+  const creditNote = $('member-credit-note');
+  const renewalNote = $('member-renewal-note');
+  const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
+
   const { data, error } = await supabase
     .from('careerpro_subscriptions')
     .select('plan_code,status,current_period_start,current_period_end,access_starts_at,access_ends_at')
@@ -139,13 +146,22 @@ async function loadSubscription() {
     .maybeSingle();
 
   if (error) {
-    box.textContent = 'Membership status is temporarily unavailable. Please refresh later.';
-    atsBox.textContent = 'Your included score allowance could not be loaded.';
+    planName.textContent = 'Membership unavailable';
+    statusPill.textContent = 'Unable to load';
+    statusPill.classList.add('inactive');
+    creditCount.textContent = '—';
+    creditNote.textContent = 'We could not load your score allowance. Please refresh later.';
     return;
   }
   if (!data) {
-    box.textContent = 'No paid membership is active. Explore Starter, Professional and Premium plans. One free ATS check may be available to each registered customer.';
-    atsBox.textContent = 'ATS Checker and AI Resume Scorer credits are included with paid memberships. Your one-time free ATS check remains available if not already used.';
+    planName.textContent = 'No active membership';
+    statusPill.textContent = 'Free account';
+    statusPill.classList.add('inactive');
+    startDateEl.textContent = '—';
+    endDateEl.textContent = '—';
+    creditCount.textContent = '0';
+    creditNote.textContent = 'Choose a CareerPro plan to access the paid monthly ATS Checker and AI Resume Scorer allowance. One free ATS check may be available once per registered customer.';
+    renewalNote.textContent = 'No paid membership is active. Choose a plan whenever you are ready.';
     return;
   }
 
@@ -156,29 +172,28 @@ async function loadSubscription() {
     .maybeSingle();
 
   const name = (plan && plan.plan_name) || planNames[data.plan_code] || data.plan_code;
-  const endDate = data.access_ends_at || data.current_period_end;
+  const active = data.status === 'active';
   const startDate = data.access_starts_at || data.current_period_start;
-  const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '';
-  box.textContent = name + ' · Status: ' + data.status +
-    (startDate ? ' · Started: ' + dateText(startDate) : '') +
-    (endDate ? ' · Access ends: ' + dateText(endDate) : '');
-
-  if (data.status === 'active') {
-    box.textContent += ' · Your membership is active. Renew manually whenever you choose; automatic renewal is OFF.';
-  } else if (['authenticated','created','pending'].includes(data.status)) {
-    box.textContent += ' · Payment confirmation is pending.';
-  } else {
-    box.textContent += ' · This membership is not currently active.';
-  }
+  const endDate = data.access_ends_at || data.current_period_end;
+  planName.textContent = name;
+  statusPill.textContent = active ? '● Active' : data.status;
+  statusPill.classList.toggle('inactive', !active);
+  startDateEl.textContent = dateText(startDate);
+  endDateEl.textContent = dateText(endDate);
+  renewalNote.textContent = active
+    ? 'Your membership is active. Renew manually whenever you choose — automatic renewal is OFF.'
+    : 'Your membership is not currently active. Any renewal is manual; automatic renewal is OFF.';
 
   const limits = plan?.feature_limits || {};
   const credits = Number(limits.ats_checks_per_month || 0);
-  if (data.status === 'active' && !planError) {
-    atsBox.textContent = credits > 0
-      ? name + ' includes ' + credits + ' shared ATS Checker / AI Resume Scorer credits per month. Both tools use the same allowance. Your allowance resets monthly; unused credits do not carry forward.'
-      : 'Your current plan does not show a paid ATS score allowance. Please check the membership plans.';
+  if (active && !planError) {
+    creditCount.textContent = String(credits);
+    creditNote.textContent = credits > 0
+      ? 'Shared monthly credits for both tools. Your allowance resets monthly; unused credits do not carry forward.'
+      : 'Your current plan does not show a paid monthly score allowance.';
   } else {
-    atsBox.textContent = 'Paid ATS Checker and AI Resume Scorer credits are available through an active CareerPro membership. One free ATS check may be available once per registered customer.';
+    creditCount.textContent = '0';
+    creditNote.textContent = 'Paid monthly score credits are available with an active CareerPro membership. One free ATS check may be available once per registered customer.';
   }
 }
 
