@@ -104,10 +104,10 @@ if (!session) {
     .catch(error => console.warn('Subscription refresh failed', error));
   const { data: orders, error: orderError } = await supabase
     .from('orders').select('id,amount_inr,status,created_at').eq('user_id', session.user.id).order('created_at', { ascending: false });
-  if (orderError) $('orders').textContent = 'No order history is available yet.';
+  if (orderError) $('orders').innerHTML = '<div class="empty-state">Order history is temporarily unavailable. Please try again later.</div>';
   else if (orders?.length) {
     $('orders').innerHTML = orders.map(o => `<div class="item"><div><strong>Order ${safe(o.id.slice(0,8))}</strong><div class="muted">₹${Number(o.amount_inr).toLocaleString('en-IN')} · ${new Date(o.created_at).toLocaleDateString()}</div></div><span>${safe(o.status)}</span></div>`).join('');
-  }
+  } else $('orders').innerHTML = '<div class="empty-state">You have no purchases yet. Your completed orders will appear here.</div>';
 
 }
 
@@ -160,11 +160,11 @@ async function loadResumes() {
   const { data: resumes, error } = await supabase.from('resumes')
     .select('id,title,updated_at').eq('user_id', session.user.id).order('updated_at', { ascending: false });
   if (error) {
-    $('resumeList').textContent = error.message;
+    $('resumeList').innerHTML = '<div class="empty-state">Your saved resumes could not be loaded. Please refresh the page and try again.</div>';
     return;
   }
   if (!resumes?.length) {
-    $('resumeList').textContent = 'No saved resumes yet. Create your first resume to see it here.';
+    $('resumeList').innerHTML = '<div class="empty-state">You have no saved resumes yet. Create your first resume to see it here.</div>';
     return;
   }
   $('resumeList').innerHTML = resumes.map(r => `
