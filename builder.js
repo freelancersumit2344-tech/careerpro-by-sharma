@@ -522,9 +522,19 @@ function parseResumeTextIntoBuilder(text) {
     .filter(x => /\b(certification|certified|certificate|POSH|SAP|SuccessFactors|GreytHR|Tally|Excel|Train.?the.?Trainer|TTT)\b/i.test(x))
     .join('\n');
   const achievements = extractSection(clean, ['executive contributions & operational milestones across the career','achievements','accomplishments']);
-  const experienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history']);
+  // Some two-column PDFs serialize the final Soft Skills and Education
+  // columns as one block headed "Soft Skills | Education". Keep that block
+  // out of Work Experience and read the left column as soft skills.
+  const combinedColumnsMatch = clean.match(/(?:^|\n)\s*Soft\s*Skills\s*\|\s*Education\s*(?:\n|$)/i);
+  const combinedColumnsText = combinedColumnsMatch
+    ? clean.slice(combinedColumnsMatch.index + combinedColumnsMatch[0].length)
+    : '';
+  const experienceBlock = extractSection(clean, ['work experience','professional experience','employment history','work history'])
+    .split(/(?:^|\n)\s*Soft\s*Skills\s*\|\s*Education\s*(?:\n|$)/i)[0];
   const educationBlock = extractSection(clean, ['education','educational qualifications','academic qualifications']);
-  const softSkillsRaw = extractSection(clean, ['soft skills']);
+  const softSkillsRaw = combinedColumnsText
+    ? combinedColumnsText.split(/\r?\n/).map(line => line.split('|')[0].trim()).filter(Boolean).join('\n')
+    : extractSection(clean, ['soft skills']);
   const softSkills = softSkillsRaw.split(/\r?\n|\s{2,}/).map(x => x.trim()).filter(Boolean)
     .filter(x => !/\b(bachelor|commerce|university|higher secondary|state board|school|education|20\d{2}|certificate|certification|operational milestones|streamlined HR operations)\b/i.test(x))
     .join(', ');
