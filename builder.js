@@ -15,7 +15,7 @@ let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
-const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']);
+const premiumTemplateNames = new Set(['modern', 'photo', 'sidebar', 'executive', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']);
 const paidTemplatePlanCodes = new Set(['career_plus', 'career_pro', 'professional_monthly', 'professional_quarterly', 'professional_yearly', 'premium_monthly', 'premium_quarterly', 'premium_yearly']);
 
 async function loadCareerEntitlements() {
@@ -246,7 +246,7 @@ function fill(data = {}) {
 
   const r = $('resume');
 
-  ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']
+  ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']
     .forEach(n => r.classList.remove('template-' + n));
 
   r.classList.add('template-' + t);
@@ -1550,7 +1550,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Honour a design selected from the template library.
   // Existing saved-resume data remains authoritative when an id is present.
   const requestedTemplate = new URLSearchParams(location.search).get('template');
-  const validTemplates = new Set(['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']);
+  const validTemplates = new Set(['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']);
   if (!currentResumeId && validTemplates.has(requestedTemplate)) {
     const selectedButton = document.querySelector(`.template[data-template="${requestedTemplate}"]`);
     if (selectedButton && !selectedButton.disabled) selectedButton.click();

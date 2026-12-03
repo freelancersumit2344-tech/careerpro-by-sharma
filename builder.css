@@ -569,3 +569,28 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
  .paper.template-sidebar .resume-section:nth-of-type(7),
  .paper.template-sidebar .resume-section:nth-of-type(8){background:#f4f7fa!important}
 }
+
+
+/* 15 — Executive Teal: inspired by the user's uploaded two-page CV reference */
+.paper.template-executive-teal{--resume-accent:#174e60;--resume-rule:#c8d8dd;padding:0 30px 32px!important;border-top:0!important;font-family:Arial,Helvetica,sans-serif!important}
+.paper.template-executive-teal .resume-header{display:grid!important;grid-template-columns:minmax(0,1fr) 104px;gap:18px;align-items:center;background:#174e60!important;color:#fff!important;margin:0 -30px 22px!important;padding:22px 30px!important;border:0!important;border-top:8px solid #0f3b4a!important}
+.paper.template-executive-teal .resume-header h1{color:#fff!important;font-size:25px!important;text-transform:uppercase!important;letter-spacing:.3px!important}
+.paper.template-executive-teal .pTitle,.paper.template-executive-teal .contact{color:#f2f6f7!important}
+.paper.template-executive-teal .resume-photo{grid-column:2;grid-row:1;width:96px!important;height:96px!important;object-fit:cover;border:3px solid #dbe8eb!important;border-radius:50%!important}
+.paper.template-executive-teal .header-copy{grid-column:1;grid-row:1}
+.paper.template-executive-teal .resume-section{margin:15px 0!important;padding:0!important;break-inside:avoid}
+.paper.template-executive-teal .resume-section h3{color:#183d4a!important;font-size:10px!important;text-transform:none!important;letter-spacing:.1px!important;border-bottom:1px solid #aebfc4!important;padding-bottom:5px!important}
+.paper.template-executive-teal #competencySection p{column-count:3;column-gap:18px}
+.paper.template-executive-teal #certificationSection p{column-count:2;column-gap:20px}
+.paper.template-executive-teal #achievementSection p{column-count:2;column-gap:22px}
+.paper.template-executive-teal #timelineSection p{background:#eaf1f2;border-left:4px solid #174e60;padding:9px 12px!important}
+.paper.template-executive-teal .resume-section:nth-of-type(6){border-top:2px solid #174e60;padding-top:12px!important}
+.paper.template-executive-teal #softSkillsSection{display:inline-block;vertical-align:top;width:48%;margin-right:3%}
+.paper.template-executive-teal #softSkillsSection p{background:#edf3f4;padding:10px!important}
+.paper.template-executive-teal .resume-section:last-child{display:inline-block;vertical-align:top;width:48%}
+.paper.template-executive-teal .entry{margin-bottom:9px!important}
+.paper.template-executive-teal .entry strong{color:#174e60!important}
+.paper.template-executive-teal .entry .meta{color:#647a81!important}
+.paper.template-executive-teal .resume-section p{font-size:9px!important;line-height:1.5!important}
+@media(max-width:700px){.paper.template-executive-teal{padding:0 18px 24px!important}.paper.template-executive-teal .resume-header{margin:0 -18px 18px!important;padding:18px!important;grid-template-columns:minmax(0,1fr) 76px}.paper.template-executive-teal .resume-photo{width:70px!important;height:70px!important}.paper.template-executive-teal #competencySection p{column-count:2}}
+@media print{.paper.template-executive-teal{padding:0 10mm 10mm!important}.paper.template-executive-teal .resume-header{margin:0 -10mm 7mm!important;padding:7mm 10mm!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

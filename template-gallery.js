@@ -4,7 +4,7 @@
     if (!grid || grid.dataset.previewReady === '1') return;
     grid.dataset.previewReady = '1';
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-    var names = {classic:'ATS Classic',modern:'Modern',photo:'Professional Photo',sidebar:'Modern Sidebar',executive:'Executive',fresher:'Fresher','executive-photo':'Executive Professional Photo',minimal:'Minimal Clean',compact:'Compact ATS',tech:'Technology',creative:'Creative Accent',elegant:'Elegant Serif',graduate:'Graduate Plus',bold:'Bold Professional'};
+    var names = {classic:'ATS Classic',modern:'Modern',photo:'Professional Photo',sidebar:'Modern Sidebar',executive:'Executive',fresher:'Fresher','executive-photo':'Executive Professional Photo',minimal:'Minimal Clean',compact:'Compact ATS',tech:'Technology',creative:'Creative Accent',elegant:'Elegant Serif',graduate:'Graduate Plus',bold:'Bold Professional','executive-teal':'Executive Teal'};
     function getId(card) {
       var link = card.querySelector('a[href*="template="]');
       if (!link) return 'classic';
@@ -19,6 +19,9 @@
       var education = '<div class="rs-section"><b>EDUCATION</b><p><strong>Bachelor’s Degree</strong><br>University / College · 2019</p></div>';
       var skills = '<div class="rs-section"><b>CORE SKILLS</b><p>Team Leadership · Planning · Communication · Reporting · Problem Solving</p></div>';
       var credentials = '<div class="rs-section"><b>CERTIFICATIONS</b><p>Professional Development<br>Industry Training</p></div>';
+      if (id === 'executive-teal') {
+        return '<div class="resume-sheet-mini layout-executive-teal"><header class="rs-head"><div class="rs-head-copy"><div class="rs-name">SUMIT SHARMA</div>'+role+contact+'</div><div class="rs-photo" aria-label="Photo placeholder"><i></i></div></header><section class="rs-teal-summary"><b>PROFILE SUMMARY</b><p>Human resources leader with experience in people operations, workforce planning, payroll and compliance governance.</p></section><section class="rs-teal-competencies"><b>CORE COMPETENCIES</b><div class="rs-teal-pills"><span>HR Business Partnering</span><span>Workforce Planning</span><span>HR Operations</span><span>Compliance</span><span>Payroll</span><span>Talent Acquisition</span></div></section><section class="rs-teal-cert"><b>CERTIFICATIONS</b><p>SAP SuccessFactors · POSH TTT · GreytHR · Advanced Excel</p></section><section class="rs-teal-achieve"><b>CAREER HIGHLIGHTS</b><p>HR operations excellence · Workforce optimization · Compliance governance · HR digitization</p></section><section class="rs-teal-experience"><b>WORK EXPERIENCE</b><p><strong>Senior HR Manager · Vinclo Systems</strong><br>2019 – Present</p><p>Payroll, statutory compliance, HR business partnering and recruitment leadership.</p></section><section class="rs-teal-bottom"><div><b>SOFT SKILLS</b><p>Leadership · Problem solving · Stakeholder communication</p></div><div><b>EDUCATION</b><p>Bachelor of Commerce</p></div></section></div>';
+      }
       if (id === 'executive-photo') {
         return '<div class="resume-sheet-mini layout-executive-photo"><div class="rs-head"><div class="rs-head-copy"><div class="rs-name">SUMIT SHARMA</div>'+role+contact+'</div><div class="rs-photo" aria-label="Photo placeholder"><i></i></div></div><div class="rs-exec-grid"><main>'+summary+experience+education+'</main><aside>'+skills+credentials+'<div class="rs-section"><b>LEADERSHIP</b><p>Strategy · Team Development · Stakeholder Relations</p></div></aside></div></div>';
       }
