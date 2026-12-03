@@ -443,6 +443,41 @@ body{background:#f3f6fa}
  .hero-feature-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
+
+/* Membership hub — compact two-column account overview */
+.membership-hub{margin:0 0 28px;padding:22px;background:#fff;border:1px solid #e0e9f2;border-radius:18px;box-shadow:0 12px 30px #17395d0b}
+.membership-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}
+.membership-kicker{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#6a8db1}
+.membership-heading h2{margin:5px 0 4px;color:#173b61;font:800 19px Manrope,sans-serif}
+.membership-heading p{margin:0;color:#718096;font-size:11px}
+.membership-manage{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #dce8f5;border-radius:10px;background:#f5f9fd;color:#2166a5;font-size:11px;font-weight:800;white-space:nowrap}
+.membership-body{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.membership-plan{position:relative;min-height:220px;padding:22px 23px;border-radius:15px;overflow:hidden;background:linear-gradient(125deg,#123c67,#1768a7 70%,#2682c1);color:#fff}
+.membership-plan:after{content:"";position:absolute;width:220px;height:220px;right:-95px;top:-120px;border:1px solid #ffffff2c;border-radius:50%;box-shadow:0 0 0 28px #ffffff0a,0 0 0 56px #ffffff08}
+.membership-plan-label{display:flex;align-items:center;gap:7px;color:#d8eaff;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.membership-crown{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#ffffff20;color:#ffe29b;font-size:12px}
+.membership-plan-name{position:relative;z-index:1;margin:12px 0 9px;font:800 24px Manrope,sans-serif;letter-spacing:-.6px}
+.membership-status{display:inline-flex;position:relative;z-index:1;padding:5px 10px;border:1px solid #9be2bc66;border-radius:30px;background:#0d9c5b2b;color:#c9ffdf;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.membership-status.inactive{border-color:#ffd18a66;background:#d88b252b;color:#ffe4b6}
+.membership-dates{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px;padding-top:14px;border-top:1px solid #ffffff35}
+.membership-dates small{display:block;margin-bottom:5px;color:#c9e2f7;font-size:8px;font-weight:800;letter-spacing:1px}
+.membership-dates strong{color:#fff;font-size:12px;font-weight:700}
+.membership-renewal{position:relative;z-index:1;margin:13px 0 0;color:#d8eaff;font-size:9px;line-height:1.5}
+.membership-benefits{display:flex;flex-direction:column;justify-content:center;min-height:220px;padding:21px 22px;border:1px solid #e1eaf3;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#eff6fc)}
+.benefit-heading{display:flex;align-items:center;gap:11px}
+.benefit-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#dcecf9;color:#2166a5;font-size:20px}
+.benefit-heading strong{display:block;color:#173b61;font:800 12px Manrope,sans-serif}
+.benefit-heading small{display:block;margin-top:4px;color:#718096;font-size:9px}
+.credit-count{display:flex;align-items:baseline;gap:8px;margin:17px 0 5px}
+.credit-count>strong{color:#1767a9;font:800 42px/1 Manrope,sans-serif;letter-spacing:-2px}
+.credit-count>span{color:#315878;font-size:12px;font-weight:800}
+.credit-count small{font-size:9px;font-weight:600;color:#718096}
+.membership-benefits>p{margin:0;color:#718096;font-size:10px;line-height:1.5}
+.tool-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.tool-pills span{padding:6px 9px;border:1px solid #d7e5f2;border-radius:30px;background:#fff;color:#315d80;font-size:8px;font-weight:800}
+@media(max-width:720px){.membership-body{grid-template-columns:1fr}.membership-plan,.membership-benefits{min-height:0}.membership-top{align-items:flex-start}.membership-heading h2{font-size:17px}}
+@media(max-width:480px){.membership-hub{padding:15px}.membership-top{flex-direction:column}.membership-manage{align-self:stretch;justify-content:center}.membership-plan{padding:19px}.membership-plan-name{font-size:22px}.membership-dates strong{font-size:11px}}
+
 </style></head>
 <body>
 <header class="header"><div class="nav">
@@ -521,12 +556,38 @@ body{background:#f3f6fa}
 <section class="panel"><div class="panel-head"><div><h2>My orders</h2><p class="panel-sub">A record of your purchases and order activity.</p></div></div><div id="orders" class="items"><p class="muted">Your previous orders will appear here when order history is available.</p></div></section>
 </div>
 <aside>
-<section class="panel" id="subscription-panel"><h2>My CareerPro membership</h2><p class="panel-sub">Your single membership gives access to the tools and allowances included in your selected plan.</p><div class="plan-status" id="subscription-status">Checking your membership…</div><div class="plan-links"><a href="pricing.html">Explore Starter, Professional &amp; Premium plans <span>From ₹153 / month</span></a></div></section>
-<section class="panel" id="ats-plan-panel"><h2>ATS Checker &amp; AI Resume Scorer</h2><p class="panel-sub">Both tools use the shared score-credit allowance in your CareerPro membership.</p><div class="plan-status" id="ats-access-status">Checking your included score allowance…</div><div class="plan-links"><a href="pricing.html">View membership plans <span>Included in plans</span></a></div></section>
+<section class="membership-hub" id="subscription-panel" aria-label="CareerPro membership overview">
+  <div class="membership-top">
+    <div class="membership-heading">
+      <span class="membership-kicker">YOUR CAREERPRO ACCOUNT</span>
+      <h2>Membership overview</h2>
+      <p>One membership. Your career tools and score credits in one place.</p>
+    </div>
+    <a class="membership-manage" href="pricing.html">Explore plans <span>→</span></a>
+  </div>
+  <div class="membership-body">
+    <div class="membership-plan">
+      <div class="membership-plan-label"><span class="membership-crown">✦</span> CURRENT PLAN</div>
+      <div class="membership-plan-name" id="member-plan-name">Checking membership…</div>
+      <span class="membership-status" id="member-status-pill">Checking status</span>
+      <div class="membership-dates">
+        <div><small>STARTED ON</small><strong id="member-start-date">—</strong></div>
+        <div><small>ACCESS UNTIL</small><strong id="member-end-date">—</strong></div>
+      </div>
+      <p class="membership-renewal" id="member-renewal-note">Membership renewals are manual. No automatic renewal.</p>
+    </div>
+    <div class="membership-benefits">
+      <div class="benefit-heading"><span class="benefit-icon">◎</span><div><strong>ATS Checker + AI Resume Scorer</strong><small>One shared monthly allowance</small></div></div>
+      <div class="credit-count"><strong id="member-credit-count">—</strong><span>credits <small>per month</small></span></div>
+      <p id="member-credit-note">Your included score credits will appear here.</p>
+      <div class="tool-pills"><span>ATS Checker</span><span>AI Resume Scorer</span></div>
+    </div>
+  </div>
+</section>
 <section class="panel"><h2>Quick career tools</h2><p class="panel-sub">Get help beyond your saved resumes and ATS checks.</p><div class="quick-links"><a href="cover-letter.html">Cover Letter Studio<span>Create a cover letter online</span></a><a href="mailto:freelancersumit2344@gmail.com">Contact support<span>Ask a question</span></a></div></section>
 </aside>
 </div>
 <p class="status" id="message" role="status"></p>
 </main>
-<script type="module" src="dashboard.js?v=28"></script>
+<script type="module" src="dashboard.js?v=29"></script>
 </body></html>
