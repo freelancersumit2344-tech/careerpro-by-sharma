@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .home-account-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:22px 0 4px}.home-account-primary{display:inline-flex;align-items:center;gap:12px;padding:13px 21px;border-radius:28px;background:#1767b1;color:#fff;text-decoration:none;font:800 14px Manrope,Arial,sans-serif;box-shadow:0 8px 20px #1767b126;transition:transform .18s,background .18s}.home-account-primary:hover{background:#0d518f;transform:translateY(-1px)}.home-account-actions>span{color:#60748b;font-size:12px;font-weight:600}@media(max-width:600px){.home-account-actions{gap:9px}.home-account-primary{padding:12px 17px;font-size:13px}}
+  </style>
 <link rel="stylesheet" href="site-header.css?v=2">
 <script src="site-header.js?v=4" defer></script>
 </head>
@@ -23,6 +26,7 @@
           <span class="portal-eyebrow">CAREERPRO BY SHARMA · YOUR CAREER, YOUR NEXT MOVE</span>
           <h1>Build a stronger profile.<br><em>Move forward with confidence.</em></h1>
           <p>Create your resume, check ATS readiness, explore templates and prepare for interviews — all online.</p>
+          <div class="home-account-actions"><a class="home-account-primary" href="auth.html">Sign In / Sign Up <span aria-hidden="true">→</span></a><span>New to CareerPro? Create your free account.</span></div>
         </div>
         <form class="career-search" id="careerSearch" role="search">
           <label class="career-search-field"><span>WHAT ARE YOU LOOKING FOR?</span><input id="careerSearchQuery" type="search" placeholder="Resume builder, ATS checker, templates, interview prep..." autocomplete="off"></label>
