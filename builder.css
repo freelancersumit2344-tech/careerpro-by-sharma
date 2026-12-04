@@ -701,3 +701,25 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .paper.template-graduate .resume-photo.visible{
   border-radius:4px!important;
 }
+
+/* Customer-selectable resume accent colour */
+.colour-customizer{background:#f7f9fc;border:1px solid #e3eaf3;border-radius:9px;padding:12px 14px;margin:0 auto 12px;max-width:560px}
+.colour-customizer-copy{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.colour-customizer-copy strong{font-size:11px;color:#203650}
+.colour-customizer-copy small{font-size:9px;color:#7b899b}
+.colour-swatches{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.colour-swatch{width:25px;height:25px;border-radius:50%;background:var(--swatch);border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;padding:0}
+.colour-swatch.active{box-shadow:0 0 0 2px #263d59}
+.custom-colour-label{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#52647c}
+.custom-colour-label input{width:32px;height:28px;padding:2px;border:1px solid #dce4ee;border-radius:5px;cursor:pointer}
+#resume{--resume-accent:var(--customer-accent,#1d4d85)}
+#resume .resume-section h3{color:var(--customer-accent,#1d4d85)!important;border-color:var(--customer-accent,#1d4d85)!important}
+#resume .resume-header{border-bottom-color:var(--customer-accent,#1d4d85)!important}
+#resume .entry strong{color:var(--customer-accent,#1d4d85)!important}
+#resume.template-photo .resume-header{border-bottom-color:var(--customer-accent,#1d4d85)!important}
+#resume.template-sidebar{border-left-color:var(--customer-accent,#1d4d85)!important}
+#resume.template-sidebar .resume-section h3{color:var(--customer-accent,#1d4d85)!important}
+#resume.template-modern .resume-header,#resume.template-executive-teal .resume-header{background:var(--customer-accent,#1d4d85)!important}
+#resume.template-executive .resume-section h3{color:var(--customer-accent,#1d4d85)!important;border-color:var(--customer-accent,#1d4d85)!important}
+@media(max-width:560px){.colour-customizer-copy{display:block}.colour-customizer-copy small{display:block;margin-top:3px}}
+@media print{.colour-customizer{display:none!important}}
