@@ -80,12 +80,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
 <main class="plans">
   <article class="plan">
     <div class="plan-icon">🚀</div><h2>STARTER</h2><p class="plan-sub">For freshers and occasional job seekers</p>
-    <div class="price" data-price="starter">₹218 <small>/ month</small></div><div class="saving" data-saving="starter"></div>
+    <div class="price" data-price="starter">₹299 <small>/ month</small></div><div class="saving" data-saving="starter"></div>
     <ul>
       <li><span class="yes">✓</span>Resume Builder — 2 resumes / month</li>
       <li><span class="yes">✓</span>Cover Letter Creator — 5 letters / month</li>
       <li><span class="yes">✓</span>Naukri Optimization — 2 uses / month</li>
-      <li><span class="yes">✓</span>LinkedIn Optimization — 2 uses / month</li>
       <li><span class="yes">✓</span>AI Interview Preparation — 2 sessions / month, up to 20 minutes each</li>
       <li><span class="yes">✓</span>ATS Checker and AI Resume Scorer — 5 shared score credits / month</li>
       <li><span class="yes">✓</span>Basic score feedback and suggestions</li>
@@ -97,7 +96,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
   <article class="plan pro">
     <div class="popular">★ MOST POPULAR</div>
     <div class="plan-icon">⭐</div><h2>PROFESSIONAL</h2><p class="plan-sub">For active job seekers and professionals</p>
-    <div class="price" data-price="professional">₹423 <small>/ month</small></div><div class="saving" data-saving="professional"></div>
+    <div class="price" data-price="professional">₹599 <small>/ month</small></div><div class="saving" data-saving="professional"></div>
     <ul>
       <li><span class="yes">✓</span>Resume Builder — 5 resumes / month</li>
       <li><span class="yes">✓</span>Cover Letter Creator — 10 letters / month</li>
@@ -113,7 +112,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
   </article>
   <article class="plan">
     <div class="plan-icon">💎</div><h2>PREMIUM</h2><p class="plan-sub">For frequent applicants and ambitious professionals</p>
-    <div class="price" data-price="premium">₹781 <small>/ month</small></div><div class="saving" data-saving="premium"></div>
+    <div class="price" data-price="premium">₹999 <small>/ month</small></div><div class="saving" data-saving="premium"></div>
     <ul>
       <li><span class="yes">✓</span>Resume Builder — 10 resumes / month</li>
       <li><span class="yes">✓</span>Cover Letter Creator — 20 letters / month</li>
@@ -132,12 +131,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
 
 
 <section class="tools">
-  <h2>Eight tools included in every plan</h2>
+  <h2>Career tools included in your membership</h2>
   <div class="tool-grid">
     <div class="tool"><span>📄</span>Resume Builder</div>
     <div class="tool"><span>✉️</span>Cover Letter Creator</div>
     <div class="tool"><span>◎</span>Naukri Optimization</div>
-    <div class="tool"><span>in</span>LinkedIn Optimization</div>
     <div class="tool"><span>🎯</span>AI Interview Preparation</div>
     <div class="tool"><span>✓</span>ATS Resume Checker</div>
     <div class="tool"><span>✦</span>AI Resume Scorer</div>\n    <div class="tool"><span>🧠</span>Aptitude Test &amp; Practice</div>
@@ -206,9 +204,9 @@ document.querySelectorAll(".subscribe-btn").forEach(button=>{button.dataset.orig
 </div>
 <script>
 const prices = {
-  starter: { monthly:218, quarterly:604, yearly:2213, base:{monthly:149,quarterly:399,yearly:1399} },
-  professional: { monthly:423, quarterly:1167, yearly:4159, base:{monthly:349,quarterly:949,yearly:3299} },
-  premium: { monthly:781, quarterly:2140, yearly:7641, base:{monthly:699,quarterly:1899,yearly:6699} }
+  starter: { monthly:299, quarterly:828, yearly:3036 },
+  professional: { monthly:599, quarterly:1653, yearly:5889 },
+  premium: { monthly:999, quarterly:2737, yearly:9774 }
 };
 const labels = {monthly:"/ month",quarterly:"/ quarter",yearly:"/ year"};
 const notes = {monthly:"Billed monthly. Manual renewal only.",quarterly:"Billed every three months. Monthly usage limits still reset each month. Manual renewal only.",yearly:"Billed annually. Monthly usage limits still reset each month. Manual renewal only."};
@@ -217,8 +215,6 @@ function setPeriod(period){
   Object.keys(prices).forEach(plan=>{
     const price=prices[plan][period];
     document.querySelector('[data-price="'+plan+'"]').innerHTML="₹"+price.toLocaleString("en-IN")+' <small>'+labels[period]+'</small>';
-    const base=prices[plan].base[period];
-    const saving=period==="monthly"?"": "Save ₹"+(base-price*0+0).toLocaleString("en-IN")+" compared with monthly billing";
     const savingEl=document.querySelector('[data-saving="'+plan+'"]');
     if(period==="monthly") savingEl.textContent="";
     else {
