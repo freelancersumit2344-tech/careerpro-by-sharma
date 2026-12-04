@@ -83,6 +83,13 @@ if (!session) {
   $('headerCustomerInitials').textContent = initials;
   const workspacePhoto = $('customerPhoto');
   const hero = $('customer-profile');
+  // Never display the design/demo portrait as if it belonged to the signed-in customer.
+  // Until this user's own photo is verified, show their initials instead.
+  workspacePhoto.hidden = true;
+  $('customerInitials').hidden = false;
+  const headerPhoto = $('headerCustomerPhoto');
+  if (headerPhoto) headerPhoto.hidden = true;
+  $('headerCustomerInitials').hidden = false;
   const setPhoto = (photo, initialsEl, url, isHero = false) => {
     if (!photo || !url) return;
     photo.addEventListener('error', () => {
@@ -107,8 +114,12 @@ if (!session) {
     setPhoto(workspacePhoto, $('customerInitials'), freshPhotoUrl, true);
     setPhoto($('headerCustomerPhoto'), $('headerCustomerInitials'), freshPhotoUrl);
   } else {
-    workspacePhoto.addEventListener('load', () => applyPhotoTheme(workspacePhoto, hero), { once:true });
-    if (workspacePhoto.complete && workspacePhoto.naturalWidth) applyPhotoTheme(workspacePhoto, hero);
+    // No personal photo saved: keep the generic artwork hidden and use account initials.
+    workspacePhoto.hidden = true;
+    $('customerInitials').hidden = false;
+    if (headerPhoto) headerPhoto.hidden = true;
+    $('headerCustomerInitials').hidden = false;
+    hero.classList.remove('has-profile-photo');
   }
   await loadResumes();
   // Render the saved subscription immediately; remote sync must not block the dashboard.
