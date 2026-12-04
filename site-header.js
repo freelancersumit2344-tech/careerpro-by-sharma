@@ -7,6 +7,7 @@
     {label:'ATS Score',href:'resume-builder.html#basic-ats-checker',keys:'ats score checker resume score'},
     {label:'Cover Letter',href:'cover-letter.html',keys:'cover letter writing'},
     {label:'Interview Prep',href:'interview-prep.html',keys:'interview preparation questions'},
+    {label:'Aptitude Test',href:'aptitude-test.html',keys:'aptitude test quantitative logical reasoning verbal ability'},
     {label:'Job Tracker',href:'job-tracker.html',keys:'job tracker applications'},
     {label:'Templates',href:'templates.html',keys:'resume templates formats'},
     {label:'Plans',href:'pricing.html',keys:'plans pricing subscription'}
