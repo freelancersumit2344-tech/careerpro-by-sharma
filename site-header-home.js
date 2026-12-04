@@ -7,7 +7,8 @@
     {label:'Cover Letter',href:'cover-letter.html',keys:'cover letter writing'},
     {label:'Interview Prep',href:'interview-prep.html',keys:'interview preparation questions'},
     {label:'Aptitude Test',href:'aptitude-test.html',keys:'aptitude test quantitative logical reasoning verbal ability'},
-    {label:'Templates',href:'templates.html',keys:'resume templates formats'}
+    {label:'Templates',href:'templates.html',keys:'resume templates formats'},
+    {label:'LinkedIn & Naukri Optimizer',href:'profile-optimizer.html',keys:'linkedin naukri profile optimization'}
   ];
   const jobs=[{label:'Job Tracker',href:'job-tracker.html',keys:'job tracker applications'}];
   const allLinks=[
@@ -23,7 +24,8 @@
     {...tools[1],icon:'✉',description:'Create professional cover letters'},
     {...tools[2],icon:'☏',description:'Practise interview questions'},
     {...tools[3],icon:'✦',description:'Test quantitative, logical and verbal skills'},
-    {...tools[4],icon:'▦',description:'Ready-to-use resume templates'}
+    {...tools[4],icon:'▦',description:'Ready-to-use resume templates'},
+    {label:'LinkedIn & Naukri Optimizer',href:'profile-optimizer.html',keys:'linkedin naukri profile optimization',icon:'✦',description:'Generate recruiter-friendly profile content'}
   ];
   const jobItems=[{...jobs[0],icon:'▣',description:'Track your job applications'}];
   const isDashboard=path==='dashboard.html';
