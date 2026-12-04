@@ -15,6 +15,27 @@ let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
+let selectedAccentColor = '#1d4d85';
+const defaultAccentColor = '#1d4d85';
+function applyAccentColor(color, updatePicker = true) {
+  const safe = /^#[0-9a-fA-F]{6}$/.test(color || '') ? color : defaultAccentColor;
+  selectedAccentColor = safe;
+  const resume = $('resume');
+  if (resume) {
+    resume.style.setProperty('--customer-accent', safe);
+    resume.querySelectorAll('.resume-section h3').forEach(el => { el.style.color = safe; el.style.borderColor = safe + '55'; });
+    const header = resume.querySelector('.resume-header');
+    if (header) header.style.borderBottomColor = safe;
+    resume.querySelectorAll('.entry strong').forEach(el => el.style.color = safe);
+    if (resume.classList.contains('template-modern') || resume.classList.contains('template-executive-teal')) {
+      if (header) header.style.backgroundColor = safe;
+    }
+  }
+  if (updatePicker) {
+    const picker = $('customAccentColor'); if (picker) picker.value = safe;
+    document.querySelectorAll('[data-accent-color]').forEach(btn => btn.classList.toggle('active', btn.dataset.accentColor.toLowerCase() === safe.toLowerCase()));
+  }
+}
 const templateTier = {
   classic: 0,
   fresher: 1, graduate: 1, compact: 1, minimal: 1,
@@ -233,6 +254,7 @@ function collect() {
     experience: entries('experienceList'),
     education: entries('educationList'),
     template: document.querySelector('.template.active')?.dataset.template || 'classic',
+    accentColor: selectedAccentColor,
     photo: photoData || ''
   };
 }
@@ -254,6 +276,7 @@ function fill(data = {}) {
   (data.experience || []).forEach(x => addEntry('exp', x));
   (data.education || []).forEach(x => addEntry('edu', x));
 
+  applyAccentColor(data.accentColor || defaultAccentColor);
   const t = data.template || 'classic';
 
   document.querySelectorAll('.template').forEach(b =>
@@ -1381,6 +1404,8 @@ async function runAIResumeSuggestions(){
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  document.querySelectorAll('[data-accent-color]').forEach(button => button.addEventListener('click', () => applyAccentColor(button.dataset.accentColor)));
+  $('customAccentColor')?.addEventListener('input', event => applyAccentColor(event.target.value));
 
   [
     'resumeTitle', 'name', 'title', 'email', 'phone', 'location',
@@ -1429,7 +1454,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         alert('This template is available with Standard and Premium plans.');
         return;
       }
-      document.querySelectorAll('.template').forEach(x =>
+      applyAccentColor(selectedAccentColor);\n      document.querySelectorAll('.template').forEach(x =>
         x.classList.remove('active')
       );
 
