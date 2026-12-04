@@ -1454,7 +1454,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         alert('This template is available with Standard and Premium plans.');
         return;
       }
-      applyAccentColor(selectedAccentColor);\n      document.querySelectorAll('.template').forEach(x =>
+      applyAccentColor(selectedAccentColor);
+      document.querySelectorAll('.template').forEach(x =>
         x.classList.remove('active')
       );
 
@@ -1462,7 +1463,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const r = $('resume');
 
-      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold']
+      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']
         .forEach(n => r.classList.remove('template-' + n));
 
       r.classList.add('template-' + b.dataset.template);
