@@ -12,7 +12,6 @@
 <div class="grid">
 <section class="card"><h2>Current membership</h2><p class="sub">Your latest membership and access period.</p><div class="plan"><div class="plan-name" id="planName">Loading…</div><span class="pill" id="planStatus">Checking</span><div class="dates"><div><small>START DATE</small><strong id="startDate">—</strong></div><div><small>ACCESS UNTIL</small><strong id="endDate">—</strong></div></div></div><p class="note" id="renewalNote">Manual renewal only. Automatic renewal is OFF.</p></section>
 <section class="card"><h2>Monthly usage</h2><p class="sub" id="usagePeriod">Current calendar month.</p><div class="usage-list" id="usageList"><div class="empty">Loading usage…</div></div></section></div>
-<section class="card"><h2>Standalone ATS subscription &amp; credits</h2><p class="sub">Your separate ATS package, validity, remaining score checks and period allocations.</p><div id="atsSubscription"><div class="empty">Loading ATS subscription…</div></div></section>
 <section class="card"><h2>Subscription history</h2><p class="sub">Each membership purchase and its validity period.</p><div class="table-wrap" id="subscriptionHistory"><div class="empty">Loading…</div></div></section>
 <section class="card"><h2>Payment history &amp; receipts</h2><p class="sub">Download a payment receipt for each successful payment. Use Print / Save as PDF in the receipt window.</p><div class="table-wrap" id="paymentHistory"><div class="empty">Loading…</div></div><p class="foot">These are payment receipts, not GST tax invoices. CareerPro does not automatically renew memberships.</p></section>
 <p class="foot">Your billing information is visible only to your signed-in account.</p></main>
@@ -24,7 +23,7 @@ const date=v=>v?new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'sho
 const money=v=>'₹'+(Number(v||0)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const names={starter_monthly:'Starter Monthly',starter_quarterly:'Starter Quarterly',starter_yearly:'Starter Yearly',professional_monthly:'Professional Monthly',professional_quarterly:'Professional Quarterly',professional_yearly:'Professional Yearly',premium_monthly:'Premium Monthly',premium_quarterly:'Premium Quarterly',premium_yearly:'Premium Yearly'};
 const {data:{session}}=await sb.auth.getSession();
-if(!session) location.href='auth.html?next='+encodeURIComponent('billing-usage.html'); else { await load(); await loadAts(); }
+if(!session) location.href='auth.html?next='+encodeURIComponent('billing-usage.html'); else { await load(); }
 async function load(){
  const uid=session.user.id;
  const [sr,pr,ur,plr,rr]=await Promise.all([
@@ -58,30 +57,6 @@ function receipt(p,plan){
  const paidDate=date(p.verified_at||p.created_at),title=plan?.plan_name||names[p.plan_code]||p.plan_code;
  const html='<!doctype html><html><head><meta charset="utf-8"><title>CareerPro Payment Receipt</title><style>body{font:14px Arial;color:#183752;padding:35px;max-width:760px;margin:auto}.head{display:flex;justify-content:space-between;border-bottom:3px solid #1c659d;padding-bottom:18px}.brand{font-size:23px;font-weight:bold;color:#174f7e}.muted{color:#718096;font-size:12px}.box{margin-top:25px;padding:18px;border:1px solid #dce6ef;border-radius:10px}.row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #edf1f5}.total{font-size:21px;font-weight:bold;color:#174f7e}button{margin-top:24px;padding:12px 18px;background:#1767a9;color:white;border:0;border-radius:7px}@media print{button{display:none}}</style></head><body><div class="head"><div><div class="brand">CareerPro by Sharma</div><div class="muted">Payment receipt</div></div><div>Receipt<br><span class="muted">'+esc(paidDate)+'</span></div></div><div class="box"><div class="row"><span>Package</span><b>'+esc(title)+'</b></div><div class="row"><span>Billing duration</span><b>'+esc(p.billing_interval||'—')+'</b></div><div class="row"><span>Status</span><b>PAID</b></div><div class="row"><span>Payment date</span><b>'+esc(paidDate)+'</b></div><div class="row"><span>Razorpay payment ID</span><b>'+esc(p.razorpay_payment_id||'—')+'</b></div><div class="row"><span>Razorpay order ID</span><b>'+esc(p.razorpay_order_id||'—')+'</b></div><div class="row"><span>Amount paid</span><span class="total">'+esc(money(p.amount))+'</span></div></div><p class="muted">Payment receipt only; not a GST tax invoice. CareerPro memberships renew manually and no recurring charge is enabled.</p><button onclick="window.print()">Print / Save as PDF</button></body></html>';
  w.document.open();w.document.write(html);w.document.close();
-}
-
-async function loadAts(){
- const el=$('atsSubscription'),uid=session.user.id;
- const [sr,pr,cr,fr,plr]=await Promise.all([
-  sb.from('ats_subscriptions').select('id,plan_code,status,payment_status,amount_inr,starts_at,ends_at,created_at,razorpay_payment_id').eq('user_id',uid).order('created_at',{ascending:false}),
-  sb.from('ats_subscription_periods').select('subscription_id,period_number,starts_at,ends_at,checks_allocated,checks_used').eq('user_id',uid).order('period_number',{ascending:true}),
-  sb.from('ats_score_checks').select('id,check_source,score,created_at').eq('user_id',uid).order('created_at',{ascending:false}),
-  sb.from('ats_free_check_claims').select('user_id,used_at').eq('user_id',uid).maybeSingle(),
-  sb.from('ats_plans').select('plan_code,plan_name,price_inr,duration_months,total_checks')
- ]);
- if(sr.error||pr.error||cr.error||fr.error||plr.error){el.innerHTML='<div class="empty">ATS subscription information is temporarily unavailable. Please refresh later.</div>';return;}
- const plans=Object.fromEntries((plr.data||[]).map(p=>[p.plan_code,p]));
- const subs=sr.data||[],periods=pr.data||[],checks=cr.data||[];
- const active=subs.find(s=>s.status==='active'&&s.payment_status==='paid'&&s.starts_at&&new Date(s.starts_at)<=new Date()&&s.ends_at&&new Date(s.ends_at)>new Date());
- const freeUsed=Boolean(fr.data),freeStatus=freeUsed?'Already used':'Available once';
- const summary='<div class="plan"><div class="plan-name">One-time free ATS check</div><span class="pill '+(freeUsed?'off':'')+'">'+freeStatus+'</span><p class="note">'+(freeUsed?'Your lifetime free check has been claimed.':'Your account has not yet claimed its one-time free ATS check.')+'</p></div>';
- let paid='';
- if(active){
-  const p=plans[active.plan_code],myPeriods=periods.filter(x=>x.subscription_id===active.id),remaining=myPeriods.filter(x=>new Date(x.starts_at)<=new Date()).reduce((n,x)=>n+Math.max(0,Number(x.checks_allocated)-Number(x.checks_used)),0);
-  paid='<div class="plan" style="margin-top:12px"><div class="plan-name">'+esc(p?.plan_name||active.plan_code)+'</div><span class="pill">Active · '+remaining+' checks remaining</span><div class="dates"><div><small>START DATE</small><strong>'+date(active.starts_at)+'</strong></div><div><small>ACCESS UNTIL</small><strong>'+date(active.ends_at)+'</strong></div></div><div class="usage-list" style="margin-top:14px">'+myPeriods.map(x=>'<div class="usage-row"><div class="usage-head"><span>Period '+x.period_number+'</span><span>'+x.checks_used+' / '+x.checks_allocated+' used · '+Math.max(0,x.checks_allocated-x.checks_used)+' left</span></div><div class="track"><div class="fill" style="width:'+Math.min(100,100*x.checks_used/Math.max(1,x.checks_allocated))+'%"></div></div><div class="usage-note">'+date(x.starts_at)+' – '+date(x.ends_at)+'</div></div>').join('')+'</div></div>';
- }else if(subs.length){paid='<div class="empty" style="margin-top:12px">No active paid ATS package. Your purchase history is retained below.</div>';}
- const history=subs.length?'<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Purchase date</th><th>Package</th><th>Amount</th><th>Status</th><th>Valid until</th></tr></thead><tbody>'+subs.map(s=>'<tr><td>'+date(s.created_at)+'</td><td><strong>'+esc(plans[s.plan_code]?.plan_name||s.plan_code)+'</strong></td><td>₹'+Number(s.amount_inr||0).toLocaleString('en-IN')+'</td><td>'+esc(s.status)+' / '+esc(s.payment_status)+'</td><td>'+date(s.ends_at)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty" style="margin-top:12px">No standalone ATS subscriptions purchased yet.</div>';
- el.innerHTML=summary+paid+history+'<p class="note">Completed ATS checks recorded: '+checks.length+'. Free check and standalone ATS credits are separate from all-in-one membership credits. Renewals are manual only.</p>';
 }
 
 </script></body></html>
