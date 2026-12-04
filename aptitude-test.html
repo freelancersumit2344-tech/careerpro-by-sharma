@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123e69"><title>Aptitude Test | CareerPro by Sharma</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="site-header.css?v=3"><script src="site-header.js?v=3" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#1b3550;font-family:"DM Sans",sans-serif}main{max-width:1120px;margin:28px auto;padding:0 20px 60px}.hero{padding:27px 30px;border-radius:18px;background:linear-gradient(115deg,#123e69,#1767a9 72%,#247cba);color:#fff;box-shadow:0 14px 32px #164a7b18}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#d5eaff}.hero h1{font:800 clamp(26px,4vw,36px) Manrope;margin:8px 0}.hero p{max-width:760px;color:#e0effb;font-size:13px;line-height:1.65;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.card{background:#fff;border:1px solid #e1e9f1;border-radius:15px;padding:22px;box-shadow:0 8px 24px #17395d08}.card h2{font:800 17px Manrope;color:#173b61;margin:0 0 8px}.muted{font-size:11px;color:#71849a;line-height:1.6}.pill{display:inline-flex;border-radius:30px;background:#eaf4ff;color:#1767a9;padding:6px 10px;font-size:10px;font-weight:800}.pill.ok{background:#e8f7ee;color:#167344}.pill.warn{background:#fff3df;color:#98651b}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:11px;font-weight:800;color:#405a73}.field select{width:100%;padding:12px;border:1px solid #dce5ee;border-radius:9px;background:#fff;color:#243b54;font:13px "DM Sans"}.btn{border:0;border-radius:9px;padding:12px 16px;background:#1767b1;color:#fff;font:800 12px "DM Sans";cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#edf4fb;color:#21577f}.access{padding:13px;border-radius:10px;background:#f2f7fc;margin:14px 0}.status{min-height:18px;margin:10px 0 0;font-size:12px;color:#b42318}.status.good{color:#167344}.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.category{padding:12px;border:1px solid #e4ebf3;border-radius:10px;background:#fbfdff}.category b{display:block;font:700 12px Manrope;color:#1d456b}.category span{display:block;margin-top:4px;font-size:10px;line-height:1.5;color:#71849a}.test-wrap{margin-top:18px}.test-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.timer{font:800 17px Manrope;color:#b42318;background:#fff1f0;padding:9px 13px;border-radius:9px}.progress{height:7px;background:#eaf0f6;border-radius:10px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:#2676b7;width:0}.question{font:800 18px/1.5 Manrope;color:#173b61;margin:18px 0}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #e2eaf2;border-radius:10px;cursor:pointer;font-size:13px;line-height:1.5}.option input{margin-top:3px;accent-color:#1767b1}.option.selected{border-color:#2676b7;background:#f2f8fe}.test-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.result-score{font:800 42px Manrope;color:#1767b1;margin:5px 0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.result-stat{padding:14px;border:1px solid #e2eaf2;border-radius:10px}.result-stat strong{display:block;font:800 20px Manrope;color:#173b61}.result-stat span{font-size:10px;color:#71849a}.review-item{padding:14px 0;border-bottom:1px solid #e9eef4}.review-item b{font-size:12px;color:#1d456b}.review-item p{font-size:11px;line-height:1.6;color:#64788c;margin:6px 0}.history{width:100%;border-collapse:collapse;font-size:11px}.history th,.history td{text-align:left;padding:10px;border-bottom:1px solid #e8eef4}.history th{color:#71849a}.empty{padding:14px;background:#f8fafc;border-radius:9px;color:#71849a;font-size:11px}.hidden{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:0 13px 45px}.hero{padding:23px 20px}.card{padding:17px}.category-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}.test-actions .btn{flex:1}}
+</style></head>
+<body><div id="careerpro-global-header"></div><main>
+<section class="hero"><div class="eyebrow">CAREERPRO SKILLS & ASSESSMENT</div><h1>Aptitude Test</h1><p>Build confidence with timed practice in quantitative aptitude, logical reasoning, verbal ability and data interpretation. Get your score, explanations and category-wise performance after submitting.</p></section>
+<section class="grid" id="setupGrid">
+ <div class="card"><h2>Start your test</h2><p class="muted">Choose a category and test length. Questions are selected from the CareerPro practice bank.</p><div class="access" id="accessPanel">Checking your test access…</div>
+  <div class="field"><label for="category">Test category</label><select id="category"><option value="mixed">Mixed aptitude test</option><option value="quantitative">Quantitative Aptitude</option><option value="logical">Logical Reasoning</option><option value="verbal">Verbal Ability</option><option value="data_interpretation">Data Interpretation</option></select></div>
+  <div class="field"><label for="questionCount">Number of questions</label><select id="questionCount"><option value="10">10 questions · 15 minutes</option><option value="20">20 questions · 30 minutes</option><option value="30">30 questions · 45 minutes</option></select></div>
+  <button class="btn" id="startBtn" disabled>Start free test</button><p class="status" id="setupStatus" role="status"></p><p class="muted">One free completed test per registered account. After that, an active paid CareerPro membership or paid aptitude access is required. No automatic renewal.</p>
+ </div>
+ <div class="card"><h2>Test categories</h2><p class="muted">Practise the key areas commonly used in entry-level and professional recruitment assessments.</p><div class="category-grid">
+  <div class="category"><b>Quantitative Aptitude</b><span>Percentages, ratios, averages, speed and time</span></div>
+  <div class="category"><b>Logical Reasoning</b><span>Series, patterns, coding and deduction</span></div>
+  <div class="category"><b>Verbal Ability</b><span>Grammar, vocabulary and sentence correction</span></div>
+  <div class="category"><b>Data Interpretation</b><span>Tables, charts, percentages and business calculations</span></div>
+ </div><div class="access"><span class="pill">Test format</span><p class="muted">One mark per question. No negative marking. Your answers are submitted automatically when the timer ends. Review correct answers and explanations after submission.</p></div></div>
+</section>
+<section class="card test-wrap hidden" id="testPanel"><div class="test-top"><div><span class="pill" id="testCategoryLabel">APTITUDE TEST</span><h2 id="questionCounter" style="margin-top:9px">Question 1 of 10</h2></div><div class="timer" id="timer">15:00</div></div><div class="progress"><span id="progressFill"></span></div><div class="question" id="questionText"></div><div class="options" id="options"></div><div class="test-actions"><button class="btn secondary" id="prevBtn">Previous</button><button class="btn" id="nextBtn">Next question</button><button class="btn hidden" id="submitBtn">Submit test</button></div><p class="muted" id="answeredCount"></p><p class="status" id="testStatus" role="status"></p></section>
+<section class="card test-wrap hidden" id="resultPanel"><span class="pill ok">TEST COMPLETED</span><h2 style="margin-top:12px">Your aptitude test result</h2><div class="result-score" id="scoreText">0%</div><p class="muted" id="resultSummary"></p><div class="result-grid" id="resultStats"></div><h2>Category-wise performance</h2><div id="categoryResults"></div><h2 style="margin-top:22px">Answer review & explanations</h2><div id="answerReview"></div><button class="btn" id="newTestBtn" style="margin-top:18px">Back to Aptitude Test</button></section>
+<section class="card test-wrap" id="historyPanel"><div class="test-top"><div><h2>My test history</h2><p class="muted">Your completed CareerPro aptitude tests.</p></div><span class="pill" id="historyCount">0 tests</span></div><div id="historyList" class="empty">Loading your test history…</div></section>
+</main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
+const $=id=>document.getElementById(id);
+let session=null,state=null,questions=[],answers={},attemptId=null,index=0,seconds=900,timer=null,submitting=false;
+const names={quantitative:'Quantitative Aptitude',logical:'Logical Reasoning',verbal:'Verbal Ability',data_interpretation:'Data Interpretation'};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setMsg(id,msg,good=false){$(id).textContent=msg;$(id).classList.toggle('good',good);}
+async function api(body){const {data,error}=await supabase.functions.invoke('careerpro-aptitude',{body});if(error){try{const payload=await error.context?.json();throw new Error(payload?.error||error.message);}catch(e){if(e instanceof Error&&e.message!==error.message)throw e;throw new Error(error.message||'Request failed.');}}if(!data?.success&&data?.error)throw new Error(data.error);return data;}
+function renderAccess(){
+ const a=state.access;let text='';
+ if(a.free_available)text='<span class="pill ok">One free test available</span><p class="muted">Your account has one lifetime free aptitude test. Complete it to receive your score and explanations.</p>';
+ else if(a.membership)text='<span class="pill ok">'+esc(a.membership.replaceAll('_',' ').toUpperCase())+' MEMBERSHIP ACTIVE</span><p class="muted">Your free test has been used. Your active CareerPro membership gives you continued Aptitude Test access.</p>';
+ else if(a.paid_access)text='<span class="pill ok">PAID APTITUDE ACCESS ACTIVE</span><p class="muted">Your paid aptitude access is active. You can continue practising.</p>';
+ else text='<span class="pill warn">Free test already used</span><p class="muted">Choose an active CareerPro membership to continue. Paid aptitude packages will be available here when checkout is enabled.</p>';
+ $('accessPanel').innerHTML=text;
+ $('startBtn').disabled=!a.can_start;
+ $('startBtn').textContent=a.free_available?'Start free test':'Start aptitude test';
+}
+async function refresh(){
+ const {data:{session:s}}=await supabase.auth.getSession();session=s;
+ if(!session){location.href='auth.html?next='+encodeURIComponent('aptitude-test.html');return;}
+ state=await api({action:'status'});renderAccess();renderHistory(state.history||[]);
+}
+function renderHistory(rows){$('historyCount').textContent=rows.length+' tests';if(!rows.length){$('historyList').className='empty';$('historyList').textContent='No completed aptitude tests yet. Start your first test above.';return;}
+ $('historyList').className='';$('historyList').innerHTML='<div style="overflow:auto"><table class="history"><thead><tr><th>Date</th><th>Test</th><th>Questions</th><th>Score</th><th>Result</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+new Date(r.submitted_at).toLocaleDateString('en-IN')+'</td><td>'+esc(r.category?names[r.category]:'Mixed aptitude')+'</td><td>'+r.question_count+'</td><td><b>'+r.score+'%</b></td><td>'+r.correct_count+'/'+r.question_count+'</td></tr>').join('')+'</tbody></table></div>';
+}
+async function start(){
+ $('startBtn').disabled=true;setMsg('setupStatus','Preparing your test…');
+ try{
+  const data=await api({action:'start',category:$('category').value,question_count:Number($('questionCount').value)});
+  attemptId=data.attempt_id;questions=data.questions;answers={};index=0;seconds=Number($('questionCount').value)*90;
+  $('setupGrid').classList.add('hidden');$('resultPanel').classList.add('hidden');$('testPanel').classList.remove('hidden');$('historyPanel').classList.add('hidden');
+  $('testCategoryLabel').textContent=$('category').value==='mixed'?'MIXED APTITUDE':names[$('category').value].toUpperCase();
+  renderQuestion();startTimer();
+ }catch(e){setMsg('setupStatus',e.message);await refresh();}finally{$('startBtn').disabled=!state?.access?.can_start;}
+}
+function renderQuestion(){
+ const q=questions[index];$('questionCounter').textContent='Question '+(index+1)+' of '+questions.length;$('questionText').textContent=q.question;
+ $('options').innerHTML=q.options.map((v,i)=>'<label class="option '+(answers[q.id]===i?'selected':'')+'"><input type="radio" name="answer" value="'+i+'" '+(answers[q.id]===i?'checked':'')+'><span><b>'+String.fromCharCode(65+i)+'.</b> '+esc(v)+'</span></label>').join('');
+ $('options').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{answers[q.id]=Number(el.value);renderQuestion();}));
+ $('prevBtn').disabled=index===0;$('nextBtn').classList.toggle('hidden',index===questions.length-1);$('submitBtn').classList.toggle('hidden',index!==questions.length-1);
+ $('progressFill').style.width=((index+1)/questions.length*100)+'%';$('answeredCount').textContent=Object.keys(answers).length+' of '+questions.length+' answered';
+}
+function startTimer(){clearInterval(timer);updateTimer();timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timer);submit(true);}},1000);}
+function updateTimer(){const m=Math.floor(Math.max(0,seconds)/60),s=Math.max(0,seconds)%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds<=60)$('timer').style.background='#ffe2df';}
+$('startBtn').addEventListener('click',start);$('prevBtn').addEventListener('click',()=>{if(index>0){index--;renderQuestion();}});$('nextBtn').addEventListener('click',()=>{if(index<questions.length-1){index++;renderQuestion();}});
+async function submit(auto=false){if(submitting||!attemptId)return;submitting=true;clearInterval(timer);$('submitBtn').disabled=true;$('testStatus').textContent=auto?'Time is up. Submitting your answers…':'Submitting your answers…';
+ try{const result=await api({action:'submit',attempt_id:attemptId,answers});showResult(result.result);await refresh();}
+ catch(e){setMsg('testStatus',e.message);$('submitBtn').disabled=false;submitting=false;return;}finally{submitting=false;}}
+$('submitBtn').addEventListener('click',()=>{const missing=questions.length-Object.keys(answers).length;if(missing&&!confirm('You have '+missing+' unanswered question(s). Submit anyway?'))return;submit(false);});
+function showResult(r){$('testPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');$('historyPanel').classList.remove('hidden');$('scoreText').textContent=r.score+'%';$('resultSummary').textContent='You answered '+r.correct_count+' out of '+r.total+' questions correctly. '+(r.score>=80?'Excellent work!':r.score>=60?'Good effort. Review the explanations to improve further.':'Keep practising. Review each explanation and try again when you have access.');$('resultStats').innerHTML='<div class="result-stat"><strong>'+r.correct_count+'/'+r.total+'</strong><span>Correct answers</span></div><div class="result-stat"><strong>'+r.wrong_count+'</strong><span>Incorrect / unanswered</span></div><div class="result-stat"><strong>'+r.score+'%</strong><span>Overall score</span></div>';
+ $('categoryResults').innerHTML=r.category_breakdown.map(c=>'<div class="review-item"><b>'+esc(c.name)+'</b><p>'+c.correct+' of '+c.total+' correct · '+c.score+'%</p></div>').join('');
+ $('answerReview').innerHTML=r.review.map((v,i)=>{const q=questions.find(x=>x.id===v.question_id);return '<div class="review-item"><b>'+(i+1)+'. '+esc(q?.question||'Question')+'</b><p>Your answer: '+(v.selected_option>=0?esc(q?.options?.[v.selected_option]):'Not answered')+'</p><p>Correct answer: <b>'+esc(q?.options?.[v.correct_option])+'</b> · '+(v.is_correct?'Correct':'Incorrect')+'</p><p>'+esc(v.explanation)+'</p></div>';}).join('');
+ attemptId=null;}
+$('newTestBtn').addEventListener('click',()=>{location.reload();});
+refresh().catch(e=>{ $('accessPanel').textContent=e.message;setMsg('setupStatus',e.message);});
+</script></body></html>
