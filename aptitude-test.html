@@ -69,7 +69,7 @@ function renderQuestion(){
 }
 function startTimer(){clearInterval(timer);updateTimer();timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timer);submit(true);}},1000);}
 function updateTimer(){const m=Math.floor(Math.max(0,seconds)/60),s=Math.max(0,seconds)%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds<=60)$('timer').style.background='#ffe2df';}
-$('startBtn').addEventListener('click',start);$('prevBtn').addEventListener('click',()=>{if(index>0){index--;renderQuestion();}});$('nextBtn').addEventListener('click',()=>{if(index<questions.length-1){index++;renderQuestion();}});
+$('category').addEventListener('change',()=>{const mixed=$('category').value==='mixed';[...$('questionCount').options].forEach(o=>{o.disabled=!mixed&&Number(o.value)>10;});if(!mixed&&Number($('questionCount').value)>10)$('questionCount').value='10';});$('startBtn').addEventListener('click',start);$('prevBtn').addEventListener('click',()=>{if(index>0){index--;renderQuestion();}});$('nextBtn').addEventListener('click',()=>{if(index<questions.length-1){index++;renderQuestion();}});
 async function submit(auto=false){if(submitting||!attemptId)return;submitting=true;clearInterval(timer);$('submitBtn').disabled=true;$('testStatus').textContent=auto?'Time is up. Submitting your answers…':'Submitting your answers…';
  try{const result=await api({action:'submit',attempt_id:attemptId,answers});showResult(result.result);await refresh();}
  catch(e){setMsg('testStatus',e.message);$('submitBtn').disabled=false;submitting=false;return;}finally{submitting=false;}}
