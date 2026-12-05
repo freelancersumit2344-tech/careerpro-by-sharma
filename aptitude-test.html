@@ -34,13 +34,14 @@ function setMsg(id,msg,good=false){$(id).textContent=msg;$(id).classList.toggle(
 async function api(body){const {data,error}=await supabase.functions.invoke('careerpro-aptitude',{body});if(error){try{const payload=await error.context?.json();throw new Error(payload?.error||error.message);}catch(e){if(e instanceof Error&&e.message!==error.message)throw e;throw new Error(error.message||'Request failed.');}}if(!data?.success&&data?.error)throw new Error(data.error);return data;}
 function renderAccess(){
  const a=state.access;let text='';
- if(a.free_available)text='<span class="pill ok">One free test available</span><p class="muted">Your account has one lifetime free aptitude test. Complete it to receive your score and explanations.</p>';
+ if(a.in_progress)text='<span class="pill ok">Test in progress</span><p class="muted">You have an unfinished test. Continue it to finish your attempt; your questions and answers are preserved.</p>';
+ else if(a.free_available)text='<span class="pill ok">One free test available</span><p class="muted">Your account has one lifetime free aptitude test. It is claimed when you start the test.</p>';
  else if(a.membership)text='<span class="pill ok">'+esc(a.membership.replaceAll('_',' ').toUpperCase())+' MEMBERSHIP ACTIVE</span><p class="muted">Your free test has been used. Your active CareerPro membership gives you continued Aptitude Test access.</p>';
  else if(a.paid_access)text='<span class="pill ok">PAID APTITUDE ACCESS ACTIVE</span><p class="muted">Your paid aptitude access is active. You can continue practising.</p>';
  else text='<span class="pill warn">Free test already used</span><p class="muted">Choose an active CareerPro membership to continue. Paid aptitude packages will be available here when checkout is enabled.</p>';
  $('accessPanel').innerHTML=text;
  $('startBtn').disabled=!a.can_start;
- $('startBtn').textContent=a.free_available?'Start free test':'Start aptitude test';
+ $('startBtn').textContent=a.in_progress?'Resume test':a.free_available?'Start free test':'Start aptitude test';
 }
 async function refresh(){
  const {data:{session:s}}=await supabase.auth.getSession();session=s;
