@@ -1489,8 +1489,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // PAID CUSTOMER FULL VIEW
   const fullViewButton = $('fullViewButton');
   fullViewButton?.addEventListener('click', () => {
-    if (!paidTemplatePlanCodes.has(careerEntitlements?.planCode)) {
-      alert('Full View is available with Standard and Premium plans. Please upgrade to access it.');
+    if (planTier(careerEntitlements?.planCode) < 1) {
+      alert('Full View is available with an active Starter, Professional or Premium membership. Please check your plan.');
       return;
     }
     const isOpen = document.body.classList.toggle('resume-full-view');
