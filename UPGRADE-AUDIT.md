@@ -64,3 +64,39 @@ Supabase project checks report:
 - Supabase project status confirmed active/healthy.
 - Live Edge Function list, deployed function source, public table schemas, plan rows, trigger definitions, RLS policies, and project advisor findings were inspected.
 - No production payment was initiated, no customer data was modified, no production function was redeployed, and the upgrade branch has not been merged.
+
+
+## Implementation update — 5 December 2026
+
+This section supersedes the earlier audit's "no production changes" statement for the specific changes listed below. Existing customer rows, payment history, plan prices, and subscription records were not deleted or rewritten.
+
+### Implemented in the connected production project
+
+- Shared navigation now reads the persisted Supabase session, switches between Sign In / Sign Up and the customer account menu, and provides sign-out on non-dashboard pages. The homepage hero CTA also switches to the dashboard for signed-in users. Navigation cache versions were refreshed across pages.
+- Profile Optimizer remains Gemini-only using the existing `GEMINI_API_KEY` and Gemini 2.5 Flash-Lite. No OpenAI dependency is used by this function.
+- AI writing and AI resume analysis now pre-check entitlements and consume usage only after a complete, valid AI response. Both use Gemini 2.5 Flash-Lite. Failed provider requests and malformed responses do not consume the feature allowance.
+- Interview preparation uses Gemini 2.5 Flash-Lite with Gemini 2.5 Flash fallback. Its existing check-before-generation and consume-after-success flow is retained.
+- Aptitude Test now claims the one-time free attempt when the customer starts it (not only after submission), checks earlier free attempts created before this fix, and exposes a resume path for an unfinished attempt. Existing questions and attempt history are preserved.
+- The legacy `create-subscription` Edge Function now returns `410 MANUAL_RENEWAL_ONLY` and cannot create new recurring Razorpay subscriptions. The one-time order checkout and payment verification functions remain separate.
+- Resume Builder now checks the subscription access period before enabling paid downloads and offers PDF (browser print/save) or Word-compatible `.doc` export. The Word export has not yet been verified in a real desktop Word installation.
+- Deployed source for the changed AI, aptitude, profile-optimizer, recurring-subscription, and one-time payment functions has been added under `supabase/functions/` for source control.
+
+### Current verified platform facts
+
+- Supabase project and listed Edge Functions are active.
+- The live CareerPro pricing table currently has active Starter, Professional and Premium monthly/quarterly/yearly rows. No plan price or customer entitlement row was changed in this implementation.
+- The public pricing page explicitly keeps Razorpay checkout in TEST mode. Do not accept real payments until test-mode payment and entitlement tests pass and live credentials are deliberately configured.
+- The Aptitude question bank contains 145 active questions, including 65 marked Very Hard. The current test flow selects unseen Very Hard questions.
+- The job tracker has an owner-scoped `job_applications` table and authenticated CRUD page. The cover-letter page has both a local draft and Gemini-assisted generation.
+- Billing & Usage already provides subscription history, monthly usage and downloadable payment receipts. Receipts are not GST tax invoices.
+
+### Remaining launch blockers — not safe to silently change
+
+1. **Existing recurring payment:** one active legacy CareerPro subscription record has a Razorpay subscription ID and a future next-charge date. New recurring subscription creation is blocked, but this existing external Razorpay subscription has not been cancelled. Cancellation can affect the account's paid access and requires the account owner's explicit confirmation.
+2. **Payment acceptance:** live payment processing is not enabled. Test-mode credentials and a complete end-to-end test are required before any live checkout is turned on.
+3. **Email delivery:** payment receipt email code is conditional on `RESEND_API_KEY` and `CAREERPRO_FROM_EMAIL`. Their presence and sender verification have not been confirmed; do not claim automatic email delivery until a real test email succeeds.
+4. **ATS product decision:** the current public pricing page includes ATS credits inside the CareerPro membership; the separate `ats_plans` table currently has all plans inactive. This differs from the earlier standalone ATS quarterly / half-yearly / annual product proposal. No plan data was changed; confirm which commercial model is final before activating separate ATS checkout.
+5. **Admin workspace:** the repository has a customer dashboard and billing page, but no secure admin dashboard. A server-verified admin role and explicit admin account assignment are needed before building customer-management controls.
+6. **Final browser QA:** the code changes have been deployed/committed, but authenticated end-to-end tests still need to be run in the live browser for sign-in persistence, AI generation, usage counters, Word export, mobile layout, and test-mode payment verification.
+
+No customer data was deleted. No new paid provider was added. No live payment was initiated.
