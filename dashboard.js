@@ -176,16 +176,13 @@ async function loadSubscription() {
     creditNote.textContent = 'We could not load your score allowance. Please refresh later.';
     return;
   }
-  const today = new Date(); today.setHours(0,0,0,0);
+  const now = Date.now();
   const validSubscriptions = (subscriptions || []).filter(item => {
     if (item.status !== 'active') return false;
     const starts = item.access_starts_at || item.current_period_start;
     const ends = item.access_ends_at || item.current_period_end;
-    const startDate = starts ? new Date(starts) : null;
-    const endDate = ends ? new Date(ends) : null;
-    if (startDate && startDate > today) return false;
-    if (endDate) { endDate.setHours(23,59,59,999); if (endDate < today) return false; }
-    return true;
+    return (!starts || new Date(starts).getTime() <= now) &&
+      (!ends || new Date(ends).getTime() > now);
   });
   const data = validSubscriptions[0] || (subscriptions || [])[0] || null;
   if (!data) {
@@ -207,10 +204,11 @@ async function loadSubscription() {
     .maybeSingle();
 
   const name = (plan && plan.plan_name) || planNames[data.plan_code] || data.plan_code;
+  const accessStart = data.access_starts_at || data.current_period_start;
   const accessEnd = data.access_ends_at || data.current_period_end;
-  const accessEndDate = accessEnd ? new Date(accessEnd) : null;
-  if (accessEndDate) accessEndDate.setHours(23,59,59,999);
-  const active = data.status === 'active' && (!accessEndDate || accessEndDate >= today);
+  const active = data.status === 'active' &&
+    (!accessStart || new Date(accessStart).getTime() <= now) &&
+    (!accessEnd || new Date(accessEnd).getTime() > now);
   const startDate = data.access_starts_at || data.current_period_start;
   const endDate = data.access_ends_at || data.current_period_end;
   planName.textContent = name;
