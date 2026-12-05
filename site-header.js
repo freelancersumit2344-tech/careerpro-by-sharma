@@ -51,8 +51,7 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.cp-dropdown').forEach(p=>p.hidden=true);document.querySelectorAll('.cp-nav-trigger').forEach(b=>b.setAttribute('aria-expanded','false'));results.classList.remove('open');}});
 
   // Keep the shared header in sync with the same persisted Supabase session used by auth.js.
-  import('https://esm.sh/@supabase/supabase-js@2').then(async ({createClient})=>{
-    const supabase=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
+  import('./supabase-client.js').then(async ({supabase})=>{
     const actions=mount.querySelector('.cp-header-actions');
     const renderAuth=(session)=>{
       const homeCta=document.querySelector('.home-account-primary');
