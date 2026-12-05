@@ -225,13 +225,25 @@ async function loadSubscription() {
   const limits = plan?.feature_limits || {};
   const credits = Number(limits.ats_checks_per_month || 0);
   if (active && !planError) {
-    creditCount.textContent = String(credits);
-    creditNote.textContent = credits > 0
-      ? 'Shared monthly credits for both tools. Your allowance resets monthly; unused credits do not carry forward.'
-      : 'Your current plan does not show a paid monthly score allowance.';
+    const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0,0,0,0);
+    const monthKey = monthStart.getFullYear() + '-' + String(monthStart.getMonth()+1).padStart(2,'0') + '-01';
+    const { data: usageRows, error: usageError } = await supabase
+      .from('careerpro_subscription_usage')
+      .select('feature_code,usage_count')
+      .eq('user_id', session.user.id)
+      .eq('usage_month', monthKey)
+      .in('feature_code', ['ats_check','advanced_ai']);
+    if (usageError) {
+      creditCount.textContent = String(credits);
+      creditNote.textContent = 'ATS Checker monthly allowance. Usage details are temporarily unavailable; open Billing & Usage to retry.';
+    } else {
+      const used = code => (usageRows || []).filter(row => row.feature_code === code).reduce((sum,row) => sum + Number(row.usage_count || 0),0);
+      creditCount.textContent = String(Math.max(0, credits - used('ats_check')));
+      creditNote.textContent = 'ATS Checker credits remaining this month (' + used('ats_check') + ' of ' + credits + ' used). AI Resume Scorer usage is tracked separately under Advanced AI.';
+    }
   } else {
     creditCount.textContent = '0';
-    creditNote.textContent = 'Paid monthly score credits are available with an active CareerPro membership. One free ATS check may be available once per registered customer.';
+    creditNote.textContent = 'Paid ATS Checker credits require an active CareerPro membership. One free ATS check may be available once per registered customer.';
   }
 }
 
