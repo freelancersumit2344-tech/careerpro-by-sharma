@@ -50,7 +50,7 @@ Deno.serve(async(req:Request)=>{
     ["aptitude_free_claim",()=>db.from("aptitude_free_claims").select("claimed_at,attempt_id").eq("user_id",uid).maybeSingle()]
    ];
    const vals=await Promise.all(specs.map(async ([k,fn])=>[k,await fn()]));const failed=vals.filter(([k,v])=>v.error);if(failed.length){console.error("Customer detail read errors",failed.map(([k,v])=>({table:k,error:v.error.message})));throw new Error("Some customer details could not be loaded.");}
-   const rec=Object.fromEntries(vals.map(([k,v])=>[k,v.data||[]]));const paid=rec.payments.filter(x=>x.status==="paid"&&x.currency==="INR").reduce((n,x)=>n+Number(x.amount||0),0)/100;
+   const rec=Object.fromEntries(vals.map(([k,v])=>[k,(k==="ats_free_claim"||k==="aptitude_free_claim")?(v.data?[v.data]:[]):(v.data||[])]));const paid=rec.payments.filter(x=>x.status==="paid"&&x.currency==="INR").reduce((n,x)=>n+Number(x.amount||0),0)/100;
    rec.payments=rec.payments.map(x=>({...x,amount_inr:Number(x.amount||0)/100}));
    return reply({success:true,customer:{id:uid,email:au.user.email||"",full_name:pr?.full_name||au.user.user_metadata?.full_name||au.user.user_metadata?.name||"",created_at:pr?.created_at||au.user.created_at||null},summary:{resume_count:rec.resumes.length,careerpro_payments:rec.payments.length,careerpro_paid_inr:paid,ats_checks:rec.ats_checks.length,ats_free_claimed:!!rec.ats_free_claim[0],aptitude_attempts:rec.aptitude_attempts.length,job_applications:rec.job_applications.length},records:rec});
   }
