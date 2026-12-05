@@ -11,8 +11,7 @@
 <button class="primary" id="generateBtn" type="button">Generate profile optimization</button><p class="message" id="message" role="status" aria-live="polite">Sign in with your CareerPro account to use this tool. Your active plan allowance applies.</p><p class="privacy">AI output is a draft for your review. Verify every claim before publishing. CareerPro does not guarantee recruiter visibility, rankings, interviews or employment.</p></section>
 <section class="card result" id="resultPanel"><h2 id="resultTitle">Your optimized profile</h2><div id="resultContent"></div><p class="privacy" id="usageInfo"></p><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button></section><p><a class="back" href="dashboard.html">← Back to My CareerPro</a></p></main>
 <script type="module">
-import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-const supabase=createClient("https://jmqkwxufvjvxwzankldy.supabase.co","sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt");
+import { supabase } from './supabase-client.js';
 let platform="linkedin";
 const $=id=>document.getElementById(id);
 const requiredIds=["profileText","profileUrl","targetRole","jobDescription","aiConsent","profileFile","linkedinBtn","naukriBtn","generateBtn","message","resultPanel","resultContent","profileUrlLabel","profileUrlHint","usageInfo"];
