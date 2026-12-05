@@ -33,6 +33,14 @@ Deno.serve(async (req:Request) => {
   if(!response.ok){console.error("Gemini AI writing error",response.status,(await response.text()).slice(0,1000));return reply({success:false,error:response.status===429?"AI usage limit reached. Try again later.":"AI service could not complete the request. Please try again."},502);}
   const data=await response.json(); const generated=data?.candidates?.[0]?.content?.parts?.map((p:any)=>p.text||"").join("").trim()||"";
   let result:any; try { result=JSON.parse(generated.replace(/^```json\\s*/i,"").replace(/\\s*```$/,"")); } catch { return reply({success:false,error:"AI response could not be processed. Please try again."},502); }
+  const validString=(v:any)=>typeof v==="string"&&v.trim().length>0;
+  const validArray=(v:any)=>Array.isArray(v);
+  const validResult=task==="field_rewrite"
+    ? validString(result?.rewritten_text)&&validArray(result?.notes)
+    : task==="resume_suggestions"
+      ? validString(result?.summary_suggestion)&&validArray(result?.experience_suggestions)&&validArray(result?.skills_to_highlight)&&validArray(result?.missing_information_to_confirm)&&validArray(result?.wording_tips)
+      : validString(result?.subject)&&validString(result?.greeting)&&validArray(result?.paragraphs)&&result.paragraphs.length>0&&validString(result?.closing)&&validArray(result?.facts_to_confirm);
+  if(!validResult) return reply({success:false,error:"The AI response was incomplete and did not pass quality checks. No usage credit has been deducted; please try again."},502);
   const consumed=await sb.rpc("careerpro_consume_feature",{p_feature_code:feature}); const usage=Array.isArray(consumed.data)?consumed.data[0]:consumed.data;
   if(consumed.error||!usage?.allowed) return reply({success:false,error:usage?.reason||"Your plan allowance changed before completion. Please try again."},403);
   return reply({success:true,result,usage:{used:usage.used_count,remaining:usage.remaining,limit:usage.feature_limit},privacy:{contact_details_redacted:true,input_text_saved_by_function:false,note:"Common emails, phone numbers and URLs are redacted before AI processing. Other identifying details may remain."}});
