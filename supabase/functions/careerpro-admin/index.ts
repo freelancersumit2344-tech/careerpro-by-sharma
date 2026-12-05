@@ -31,8 +31,9 @@ Deno.serve(async(req:Request)=>{
    db.from("careerpro_payments").select("id,amount,status,created_at,plan_code,verified_at,user_id").order("created_at",{ascending:false}).limit(12),
    db.from("careerpro_subscriptions").select("id,plan_code,status,created_at,access_ends_at,user_id").order("created_at",{ascending:false}).limit(12)
   ]);
-  const errs=[customers,resumes,subscriptions,payments,allPaid,paidMonth,ats,aptitude,pendingEmails,failedEmails,recentPayments,recentSubs].filter(x=>x.error);
-  if(errs.length){console.error("Admin query errors",errs.map(x=>x.error?.message));return reply({success:false,error:"Some admin metrics could not be loaded. Please retry."},500);}
+  const named=[["customers",customers],["resumes",resumes],["subscriptions",subscriptions],["payments",payments],["allPaid",allPaid],["paidMonth",paidMonth],["ats",ats],["aptitude",aptitude],["pendingEmails",pendingEmails],["failedEmails",failedEmails],["recentPayments",recentPayments],["recentSubs",recentSubs]];
+  const errs=named.filter(([,x])=>x.error);
+  if(errs.length){console.error("Admin query errors",JSON.stringify(errs.map(([name,x])=>({name,error:x.error}))));return reply({success:false,error:"Some admin metrics could not be loaded. Please retry."},500);}
   const now=Date.now();
   const active=(subscriptions.data||[]).filter(s=>s.status==="active"&&(!s.access_starts_at&&!s.current_period_start||new Date(s.access_starts_at||s.current_period_start).getTime()<=now)&&(!s.access_ends_at&&!s.current_period_end||new Date(s.access_ends_at||s.current_period_end).getTime()>now)).length;
   const totalPaid=(allPaid.data||[]).reduce((n,p)=>n+Number(p.amount||0),0);
