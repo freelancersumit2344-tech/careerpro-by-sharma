@@ -158,6 +158,18 @@ async function loadSubscription() {
   const renewalNote = $('member-renewal-note');
   const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
 
+  if ((session.user.email || '').toLowerCase() === 'freelancersumit2344@gmail.com') {
+    planName.textContent = 'Administrator · Unlimited Access';
+    statusPill.textContent = 'Admin access';
+    statusPill.classList.remove('inactive');
+    startDateEl.textContent = 'No plan required';
+    endDateEl.textContent = 'No expiry';
+    creditCount.textContent = 'Unlimited';
+    creditNote.textContent = 'Administrator account: all CareerPro features are available without purchasing a membership.';
+    renewalNote.textContent = 'Admin access is complimentary and does not require a subscription or renewal.';
+    return;
+  }
+
   const { data: subscriptions, error } = await supabase
     .from('careerpro_subscriptions')
     .select('plan_code,status,current_period_start,current_period_end,access_starts_at,access_ends_at,created_at')
