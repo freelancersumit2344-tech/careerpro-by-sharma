@@ -48,6 +48,51 @@
  a{color:inherit;text-decoration:none}
 }
 
+
+/* Executive editorial system — refined typography, hierarchy and print rhythm */
+:root{--cp-ink:#142f49;--cp-blue:#234e70;--cp-teal:#0d7776;--cp-muted:#62778a;--cp-line:#dce5ec;--cp-paper:#f7f9fb}
+.result{max-width:900px;margin:26px auto 40px;padding:34px 42px;border:1px solid #dbe4ec;border-radius:5px;background:#fff;box-shadow:0 18px 50px rgba(19,45,70,.09)}
+.report-cover{min-height:245px;padding:38px 42px 30px;border-radius:3px;background:linear-gradient(112deg,#102b43 0%,#173e5a 65%,#0b6d70 100%);position:relative}
+.report-cover:before{content:"";position:absolute;right:34px;top:35px;width:76px;height:76px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 12px rgba(255,255,255,.035),0 0 0 24px rgba(255,255,255,.025)}
+.report-brand{font-size:9px;letter-spacing:3px;color:#a8d8d7}
+.report-cover h2{max-width:570px;font:700 31px/1.15 Manrope,sans-serif;letter-spacing:-.7px;margin:35px 0 11px}
+.report-cover p{max-width:550px;font-size:12px;color:#d4e3eb;line-height:1.65}
+.report-meta{border-top:1px solid rgba(255,255,255,.2);padding-top:15px;margin-top:24px;gap:30px}
+.report-meta strong{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#9fc8d0}
+.report-meta div{font-size:11px;color:#fff}
+.report-intro{grid-template-columns:minmax(0,1fr) 126px;margin:0 0 24px;gap:20px}
+.report-summary{padding:13px 18px;border-left:2px solid var(--cp-teal);background:#f7fafb}
+.report-summary h3{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--cp-teal)}
+.report-summary p{font-size:11.5px;line-height:1.8;color:#334e63}
+.report-score{border:0;border-radius:3px;background:#eef4f6}
+.report-score strong{font-size:39px;color:var(--cp-ink)}
+.report-score span{font-size:8px;letter-spacing:1.4px}
+.result-block{padding:21px 0 19px;border-top:1px solid var(--cp-line)}
+.result-block h3{font-size:13px;letter-spacing:.1px;margin-bottom:13px;color:var(--cp-ink);display:flex;align-items:center;gap:10px}
+.result-block h3:before{content:"";width:3px;height:15px;background:var(--cp-teal);display:inline-block}
+.result-block p,.result-block li,.result-block dd{font-size:11px;line-height:1.8;color:#3c5368}
+.result-block ul{padding-left:18px}
+.result-block li{padding-left:3px;margin:4px 0}
+.result-block dt{font-size:8px;letter-spacing:1.15px;color:#57798b}
+.result-block .kv{padding:9px 0;border-color:#edf1f4}
+.item-grid{gap:10px}
+.item-card{border:1px solid #e2e9ee;border-radius:3px;padding:12px 14px;background:#fbfcfd}
+.score-value{font-size:31px;color:var(--cp-ink)}
+.report-endnote{border-top:1px solid #cbd8e1;margin-top:25px;padding-top:13px;font-size:8px;letter-spacing:.15px;color:#718394}
+@media print{
+ @page{size:A4;margin:13mm 16mm 16mm}
+ html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .result{max-width:none;width:100%;margin:0;padding:0;border:0;box-shadow:none}
+ .report-cover{min-height:215px;padding:30px 34px;margin-bottom:18px;break-after:avoid}
+ .report-cover h2{font-size:27px;margin-top:28px}
+ .report-intro{margin-bottom:16px}
+ .result-block{padding:14px 0 12px;break-inside:auto;page-break-inside:auto}
+ .result-block h3{font-size:11.5px;break-after:avoid}
+ .result-block p,.result-block li,.result-block dd{font-size:9pt;line-height:1.58}
+ .item-card,.result-block .kv{break-inside:avoid;page-break-inside:avoid}
+ .report-endnote{font-size:7.5pt}
+}
+
 </style><script src="site-header.js?v=10" defer></script></head><body><div id="careerpro-global-header"></div><main class="wrap"><header class="hero"><div class="eyebrow">CAREERPRO AI CAREER TOOLS</div><h1>LinkedIn &amp; Naukri Profile Optimizer</h1><p>Turn your real experience into a clearer, recruiter-friendly profile. Choose a platform, share your current details and target role, and get editable suggestions in seconds.</p></header>
 <section class="card"><div class="switch" role="group" aria-label="Choose profile platform"><button type="button" id="linkedinBtn" aria-pressed="true">LinkedIn Optimization</button><button type="button" id="naukriBtn" aria-pressed="false">Naukri Optimization</button></div>
 <label for="targetRole">Target job title / role</label><input id="targetRole" maxlength="180" placeholder="e.g. Senior HR Manager, HR Operations Manager">
@@ -92,7 +137,9 @@ function render(result){
   }
   return esc(String(v)).replace(/\\n/g,"<br>");
  }
- resultContent.innerHTML=fields.filter(([,k])=>result[k]!==undefined&&result[k]!==null&&result[k]!=="").map(([title,key])=>{
+ // Remove the previous report shell when a customer generates another report.
+ resultPanel.querySelectorAll(".report-cover,.report-intro,.report-endnote").forEach(el=>el.remove());
+ resultContent.innerHTML=fields.filter(([,k])=>result[k]!==undefined&&result[k]!==null&&result[k]!=="").map(([title,key],index)=>{
   const value=result[key];
   const score=key==="profile_score"&&Number.isFinite(Number(value));
   const content=score?"<div class='score-value'>"+esc(value)+"<small> / 100</small></div>":valueHtml(value);
@@ -100,12 +147,17 @@ function render(result){
  }).join("");
  resultContent.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",async()=>{const block=btn.closest(".result-block");await navigator.clipboard.writeText(block.querySelector(".copy-content").innerText);btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy",1300);}));
  const reportName=platform==="linkedin"?"LinkedIn Profile Optimization Report":"Naukri Profile Optimization Report";
- const reportSub=platform==="linkedin"?"An evidence-led review of your professional brand, experience and recruiter-facing profile.":"An evidence-led review of your resume headline, profile summary, skills and recruiter-search profile.";
+ const reportSub=platform==="linkedin"?"A strategic, evidence-led assessment of your professional brand, experience and recruiter-facing profile.":"A strategic, evidence-led assessment of your resume headline, profile summary, skills and recruiter-facing profile.";
  const score=Number(result.profile_score);
- const cover=document.createElement("div");cover.className="report-cover";cover.innerHTML="<div class='report-brand'>CAREERPRO · CAREER INTELLIGENCE</div><h2>"+esc(reportName)+"</h2><p>"+esc(reportSub)+"</p><div class='report-meta'><div><strong>Prepared for</strong>Candidate profile supplied</div><div><strong>Target role</strong>"+esc($("targetRole").value.trim()||"Not specified")+"</div><div><strong>Assessment</strong>"+($("jobDescription").value.trim()?"JD-informed review":"Role-based review")+"</div></div>";
- const intro=document.createElement("div");intro.className="report-intro";intro.innerHTML="<div class='report-summary'><h3>Executive overview</h3><p>"+esc(result.executive_summary||"Review the findings and recommendations below.")+"</p></div><div class='report-score'><span>Profile score</span><strong>"+(Number.isFinite(score)?esc(score):"—")+"</strong><span>out of 100</span></div>";
+ const reportDate=new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date());
+ const cover=document.createElement("div");cover.className="report-cover";
+ cover.innerHTML="<div class='report-brand'>CAREERPRO BY SHARMA  /  CAREER INTELLIGENCE</div><h2>"+esc(reportName)+"</h2><p>"+esc(reportSub)+"</p><div class='report-meta'><div><strong>Prepared</strong>"+esc(reportDate)+"</div><div><strong>Target role</strong>"+esc($("targetRole").value.trim()||"Not specified")+"</div><div><strong>Assessment basis</strong>"+($("jobDescription").value.trim()?"Target job description supplied":"Role-based assessment")+"</div></div>";
+ const intro=document.createElement("div");intro.className="report-intro";
+ intro.innerHTML="<div class='report-summary'><h3>Executive overview</h3><p>"+esc(result.executive_summary||"Review the findings and recommendations in this report.")+"</p></div><div class='report-score'><span>Profile score</span><strong>"+(Number.isFinite(score)?esc(score):"—")+"</strong><span>out of 100</span></div>";
  resultPanel.insertBefore(cover,resultContent);resultPanel.insertBefore(intro,resultContent);
- const end=document.createElement("div");end.className="report-endnote";end.textContent="CAREERPRO BY SHARMA · Confidential career document · AI-generated recommendations should be reviewed and verified before use. No recruiter visibility, interview or employment outcome is guaranteed.";resultContent.after(end);
+ const endnote=document.createElement("div");endnote.className="report-endnote";
+ endnote.textContent="CAREERPRO BY SHARMA  •  CONFIDENTIAL CAREER DOCUMENT  •  Recommendations are based on the information supplied and must be verified before publication. This report does not guarantee recruiter visibility, interviews or employment.";
+ resultContent.after(endnote);
  resultPanel.style.display="block";$("resultTitle").textContent=reportName;resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 generateBtn.addEventListener("click",async()=>{if(!session){message.textContent="Please sign in first.";return;}const profile=$("profileText")?.value?.trim()||"";if(profile.length<80){message.textContent="Please paste at least 80 characters of profile information.";return;}if(!$("aiConsent")?.checked){message.textContent="Please accept AI processing consent to continue.";return;}generateBtn.disabled=true;generateBtn.textContent="Optimizing…";message.textContent="Generating your profile suggestions. Please wait.";resultPanel.style.display="none";
