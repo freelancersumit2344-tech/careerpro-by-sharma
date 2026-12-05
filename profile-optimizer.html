@@ -133,6 +133,39 @@
  .copy{display:none!important}
 }
 
+
+/* Ultra-compact customer PDF: remove excess whitespace and constrain print flow */
+@media print{
+ @page{size:A4;margin:8mm 10mm 9mm}
+ html,body{font-size:7.5pt!important;line-height:1.22!important}
+ .result{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+ .report-cover{padding:13px 18px!important;margin:0 0 6px!important;min-height:0!important}
+ .report-brand{font-size:7px!important;letter-spacing:1.8px!important}
+ .report-cover h2{font-size:17px!important;line-height:1.1!important;margin:10px 0 4px!important}
+ .report-cover p{font-size:7.5pt!important;line-height:1.2!important}
+ .report-meta{margin-top:7px!important;padding-top:5px!important;gap:12px!important;font-size:7pt!important}
+ .report-meta strong{font-size:7pt!important}
+ .report-intro{grid-template-columns:minmax(0,1fr) 72px!important;gap:6px!important;margin:0 0 5px!important}
+ .report-summary{padding:5px 7px!important}
+ .report-summary h3{font-size:7pt!important;margin:0 0 2px!important}
+ .report-summary p{font-size:7pt!important;line-height:1.2!important}
+ .report-score{padding:4px!important}
+ .report-score strong{font-size:20px!important}
+ .report-score span{font-size:6pt!important}
+ .result-block{padding:5px 0 4px!important;margin:0!important;break-inside:auto!important;page-break-inside:auto!important}
+ .result-block h3{font-size:8pt!important;margin:0 0 3px!important}
+ .result-block h3:before{height:9px!important;width:2px!important}
+ .result-block p,.result-block li,.result-block dd{font-size:7pt!important;line-height:1.22!important;margin:1px 0!important}
+ .result-block ul{margin:2px 0!important;padding-left:12px!important}
+ .result-block li{padding:0!important}
+ .result-block dt{font-size:6pt!important}
+ .result-block .kv{padding:2px 0!important}
+ .item-grid{gap:3px!important}
+ .item-card{padding:4px 5px!important}
+ .score-value{font-size:16px!important}
+ .report-endnote{font-size:6pt!important;margin-top:4px!important;padding-top:3px!important;line-height:1.15!important}
+ .copy,#usageInfo{display:none!important}
+}
 </style><script src="site-header.js?v=10" defer></script></head><body><div id="careerpro-global-header"></div><main class="wrap"><header class="hero"><div class="eyebrow">CAREERPRO AI CAREER TOOLS</div><h1>LinkedIn &amp; Naukri Profile Optimizer</h1><p>Turn your real experience into a clearer, recruiter-friendly profile. Choose a platform, share your current details and target role, and get editable suggestions in seconds.</p></header>
 <section class="card"><div class="switch" role="group" aria-label="Choose profile platform"><button type="button" id="linkedinBtn" aria-pressed="true">LinkedIn Optimization</button><button type="button" id="naukriBtn" aria-pressed="false">Naukri Optimization</button></div>
 <label for="targetRole">Target job title / role</label><input id="targetRole" maxlength="180" placeholder="e.g. Senior HR Manager, HR Operations Manager">
@@ -160,7 +193,7 @@ if(!session){message.innerHTML='Please <a href="auth.html">sign in or create an 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(result){
  const fields=[
-  ["Profile diagnosis","overall_diagnosis"],["Profile score breakdown","score_breakdown"],["Role fit assessment","recruiter_match_analysis"],["Copy-ready headline options","headline_options"],[platform==="linkedin"?"LinkedIn About section":"Naukri profile summary","about_or_summary"],["Experience rewrites","experience_rewrites"],["Verified skills","confirmed_skills"],["Skills to verify","skills_to_verify"],["Exact platform updates","platform_section_actions"],["Top 3 priority actions","top_5_actions"],["Details to confirm","missing_details_to_confirm"]
+  ["Profile diagnosis","overall_diagnosis"],["Profile score breakdown","score_breakdown"],["Copy-ready headline options","headline_options"],[platform==="linkedin"?"LinkedIn About section":"Naukri profile summary","about_or_summary"],["Experience rewrites","experience_rewrites"],["Verified skills","confirmed_skills"],["Most important platform updates","platform_section_actions"],["Top 3 priority actions","top_5_actions"]
  ];
  function valueHtml(v){
   if(v===null||v===undefined||v==="")return "<span class='muted'>Not provided in the supplied profile.</span>";
