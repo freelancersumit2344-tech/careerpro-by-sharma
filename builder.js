@@ -1518,11 +1518,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (node.tagName === 'BUTTON') node.remove();
     });
     const title = (clone.querySelector('.resume-header h1')?.textContent || 'CareerPro Resume')
-      .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
+      .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
     const html = '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHTML(title) + '</title>' +
       '<style>@page{size:A4;margin:16mm}body{font-family:Arial,sans-serif;color:#26384f;font-size:10pt;line-height:1.45}.paper{width:100%;min-height:0;margin:0;padding:0;border:0;box-shadow:none;background:#fff}.resume-header{display:block;border-bottom:2px solid #1d4d85;padding:0 0 12pt;margin:0 0 14pt}.resume-header h1{font-size:23pt;color:#12365f;margin:0 0 5pt}.pTitle{font-size:11pt;color:#4777ad;font-weight:bold;margin-bottom:6pt}.contact{font-size:8.5pt;color:#6d7a89}.resume-photo{max-width:70pt;max-height:80pt;object-fit:cover}.resume-section{margin:13pt 0;page-break-inside:avoid}.resume-section h3{font-size:9pt;letter-spacing:1pt;color:#1e528e;border-bottom:1px solid #dbe4ee;padding-bottom:4pt;margin:0 0 6pt}.resume-section p{font-size:9.5pt;line-height:1.45;white-space:pre-wrap;margin:0}.entry{margin:0 0 9pt;page-break-inside:avoid}.entry strong{font-size:9.5pt;color:#26384f}.entry .meta{font-size:8.5pt;color:#6d7d90}.entry p{font-size:9pt;line-height:1.4}.template-modern .resume-header,.template-sidebar .resume-header,.template-fresher .resume-header{background:#fff!important;color:#12365f!important;padding:0 0 12pt!important;margin:0 0 14pt!important}.template-modern .resume-header h1,.template-modern .pTitle,.template-modern .contact,.template-fresher .resume-header h1,.template-fresher .pTitle{color:#12365f!important}.template-sidebar{border-left:5pt solid #183e69;padding-left:12pt}.template-executive .resume-header{text-align:center}.resume-section{break-inside:avoid}</style></head><body>' +
       clone.outerHTML + '</body></html>';
-    const blob = new Blob(['\\ufeff', html], { type: 'application/msword' });
+    const blob = new Blob([html], { type: 'application/msword' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
