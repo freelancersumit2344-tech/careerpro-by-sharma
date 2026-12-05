@@ -166,6 +166,18 @@
  .report-endnote{font-size:6pt!important;margin-top:4px!important;padding-top:3px!important;line-height:1.15!important}
  .copy,#usageInfo{display:none!important}
 }
+
+/* Balanced report cards and clean sentence spacing */
+.item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.item-card{min-width:0}
+.item-card dd,.item-card p,.item-card li{overflow-wrap:anywhere}
+@media(max-width:700px){.item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ .item-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ .item-card{padding:7px 8px!important;min-width:0}
+ .item-card dd{overflow-wrap:anywhere}
+}
+
 </style><script src="site-header.js?v=10" defer></script></head><body><div id="careerpro-global-header"></div><main class="wrap"><header class="hero"><div class="eyebrow">CAREERPRO AI CAREER TOOLS</div><h1>LinkedIn &amp; Naukri Profile Optimizer</h1><p>Turn your real experience into a clearer, recruiter-friendly profile. Choose a platform, share your current details and target role, and get editable suggestions in seconds.</p></header>
 <section class="card"><div class="switch" role="group" aria-label="Choose profile platform"><button type="button" id="linkedinBtn" aria-pressed="true">LinkedIn Optimization</button><button type="button" id="naukriBtn" aria-pressed="false">Naukri Optimization</button></div>
 <label for="targetRole">Target job title / role</label><input id="targetRole" maxlength="180" placeholder="e.g. Senior HR Manager, HR Operations Manager">
@@ -208,7 +220,7 @@ function render(result){
    if(!entries.length)return "<span class='muted'>No supporting detail was provided.</span>";
    return "<dl>"+entries.map(([k,x])=>"<div class='kv'><dt>"+esc(k.replaceAll("_"," "))+"</dt><dd>"+valueHtml(x)+"</dd></div>").join("")+"</dl>";
   }
-  return esc(String(v)).replace(/\\n/g,"<br>");
+  return esc(String(v)).replace(/([.!?])(?=[A-Z])/g,"$1 ").replace(/\\n/g,"<br>");
  }
  // Remove the previous report shell when a customer generates another report.
  resultPanel.querySelectorAll(".report-cover,.report-intro,.report-endnote").forEach(el=>el.remove());
