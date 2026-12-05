@@ -162,13 +162,11 @@ async function loadSubscription() {
   const renewalNote = $('member-renewal-note');
   const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
 
-  const { data, error } = await supabase
+  const { data: subscriptions, error } = await supabase
     .from('careerpro_subscriptions')
-    .select('plan_code,status,current_period_start,current_period_end,access_starts_at,access_ends_at')
+    .select('plan_code,status,current_period_start,current_period_end,access_starts_at,access_ends_at,created_at')
     .eq('user_id', session.user.id)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .order('created_at', { ascending: false });
 
   if (error) {
     planName.textContent = 'Membership unavailable';
@@ -178,6 +176,18 @@ async function loadSubscription() {
     creditNote.textContent = 'We could not load your score allowance. Please refresh later.';
     return;
   }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const validSubscriptions = (subscriptions || []).filter(item => {
+    if (item.status !== 'active') return false;
+    const starts = item.access_starts_at || item.current_period_start;
+    const ends = item.access_ends_at || item.current_period_end;
+    const startDate = starts ? new Date(starts) : null;
+    const endDate = ends ? new Date(ends) : null;
+    if (startDate && startDate > today) return false;
+    if (endDate) { endDate.setHours(23,59,59,999); if (endDate < today) return false; }
+    return true;
+  });
+  const data = validSubscriptions[0] || (subscriptions || [])[0] || null;
   if (!data) {
     planName.textContent = 'No active membership';
     statusPill.textContent = 'Free account';
@@ -197,7 +207,10 @@ async function loadSubscription() {
     .maybeSingle();
 
   const name = (plan && plan.plan_name) || planNames[data.plan_code] || data.plan_code;
-  const active = data.status === 'active';
+  const accessEnd = data.access_ends_at || data.current_period_end;
+  const accessEndDate = accessEnd ? new Date(accessEnd) : null;
+  if (accessEndDate) accessEndDate.setHours(23,59,59,999);
+  const active = data.status === 'active' && (!accessEndDate || accessEndDate >= today);
   const startDate = data.access_starts_at || data.current_period_start;
   const endDate = data.access_ends_at || data.current_period_end;
   planName.textContent = name;
