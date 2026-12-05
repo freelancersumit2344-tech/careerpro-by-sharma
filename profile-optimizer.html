@@ -103,6 +103,36 @@
  .result-block h3{break-after:avoid!important;page-break-after:avoid!important}
 }
 
+
+/* Compact report edition: target 4–5 A4 pages */
+@media print{
+ @page{size:A4;margin:10mm 12mm 11mm}
+ body{font-size:8.5pt!important;line-height:1.35!important}
+ .result{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ .report-cover{min-height:0!important;padding:19px 24px!important;margin:0 0 10px!important}
+ .report-cover h2{font-size:21px!important;margin:17px 0 6px!important}
+ .report-cover p{font-size:9pt!important;line-height:1.35!important}
+ .report-meta{margin-top:12px!important;padding-top:8px!important;gap:18px!important}
+ .report-intro{grid-template-columns:minmax(0,1fr) 90px!important;gap:9px!important;margin:0 0 9px!important}
+ .report-summary{padding:7px 10px!important}
+ .report-summary h3{font-size:8pt!important;margin-bottom:4px!important}
+ .report-summary p{font-size:8pt!important;line-height:1.35!important}
+ .report-score{padding:7px!important}
+ .report-score strong{font-size:25px!important}
+ .result-block{padding:8px 0 7px!important;margin:0!important;break-inside:auto!important;page-break-inside:auto!important}
+ .result-block h3{font-size:9pt!important;margin-bottom:5px!important}
+ .result-block p,.result-block li,.result-block dd{font-size:8pt!important;line-height:1.35!important;margin-top:2px!important;margin-bottom:2px!important}
+ .result-block ul{margin:3px 0!important;padding-left:15px!important}
+ .result-block li{padding-left:0!important}
+ .result-block dt{font-size:7pt!important}
+ .result-block .kv{padding:4px 0!important}
+ .item-grid{gap:5px!important}
+ .item-card{padding:6px 8px!important}
+ .score-value{font-size:20px!important}
+ .report-endnote{font-size:7pt!important;margin-top:8px!important;padding-top:5px!important;line-height:1.25!important}
+ .copy{display:none!important}
+}
+
 </style><script src="site-header.js?v=10" defer></script></head><body><div id="careerpro-global-header"></div><main class="wrap"><header class="hero"><div class="eyebrow">CAREERPRO AI CAREER TOOLS</div><h1>LinkedIn &amp; Naukri Profile Optimizer</h1><p>Turn your real experience into a clearer, recruiter-friendly profile. Choose a platform, share your current details and target role, and get editable suggestions in seconds.</p></header>
 <section class="card"><div class="switch" role="group" aria-label="Choose profile platform"><button type="button" id="linkedinBtn" aria-pressed="true">LinkedIn Optimization</button><button type="button" id="naukriBtn" aria-pressed="false">Naukri Optimization</button></div>
 <label for="targetRole">Target job title / role</label><input id="targetRole" maxlength="180" placeholder="e.g. Senior HR Manager, HR Operations Manager">
