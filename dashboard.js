@@ -159,6 +159,7 @@ async function loadSubscription() {
   const dateText = value => value ? new Date(value).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
 
   if ((session.user.email || '').toLowerCase() === 'freelancersumit2344@gmail.com') {
+    $('subscription-panel')?.querySelector('a[href="pricing.html"]')?.remove();
     planName.textContent = 'Administrator · Unlimited Access';
     statusPill.textContent = 'Admin access';
     statusPill.classList.remove('inactive');
