@@ -217,6 +217,7 @@ function render(result){
  const fields=[
   ["Profile diagnosis","overall_diagnosis"],["Profile score breakdown","score_breakdown"],["Copy-ready headline options","headline_options"],[platform==="linkedin"?"LinkedIn About section":"Naukri profile summary","about_or_summary"],["Experience rewrites","experience_rewrites"],["Verified skills","confirmed_skills"],["Skills to verify before adding","skills_to_verify"],["Most important platform updates","platform_section_actions"],["Top 3 priority actions","top_5_actions"]
  ];
+ function hasRenderable(v){if(v===null||v===undefined)return false;if(typeof v==="string")return v.trim().length>0;if(typeof v==="number"||typeof v==="boolean")return true;if(Array.isArray(v))return v.some(hasRenderable);if(typeof v==="object")return Object.values(v).some(hasRenderable);return false;}
  function valueHtml(v){
   if(v===null||v===undefined||v==="")return "<span class='muted'>Not provided in the supplied profile.</span>";
   if(Array.isArray(v)){
@@ -234,7 +235,7 @@ function render(result){
  }
  // Remove the previous report shell when a customer generates another report.
  resultPanel.querySelectorAll(".report-cover,.report-intro,.report-endnote").forEach(el=>el.remove());
- resultContent.innerHTML=fields.filter(([,k])=>result[k]!==undefined&&result[k]!==null&&result[k]!==""&&!(Array.isArray(result[k])&&result[k].length===0)).map(([title,key],index)=>{
+ resultContent.innerHTML=fields.filter(([,k])=>hasRenderable(result[k])).map(([title,key],index)=>{
   const value=result[key];
   const score=key==="profile_score"&&Number.isFinite(Number(value));
   const content=score?"<div class='score-value'>"+esc(value)+"<small> / 100</small></div>":valueHtml(value);
