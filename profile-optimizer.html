@@ -244,8 +244,8 @@ generateBtn.addEventListener("click",async()=>{if(!session){message.textContent=
   const limitRow=Array.isArray(limitData)?limitData[0]:limitData;
   if(!limitRow||limitRow.allowed!==true){
    const reason=limitRow?.reason||"Your monthly allowance for "+(platform==="linkedin"?"LinkedIn":"Naukri")+" optimization has been used.";
-   const limitMessage="MONTHLY LIMIT REACHED\\n\\n"+reason+"\\n\\nPlease check your plan in Billing & Usage or renew/upgrade your plan to continue.";
-   message.textContent=limitMessage.replaceAll("\\n"," ");
+   const limitMessage=`MONTHLY LIMIT REACHED\n\n${reason}\n\nPlease check your plan in Billing & Usage or renew/upgrade your plan to continue.`;
+   message.textContent=limitMessage;
    alert(limitMessage);
    generateBtn.disabled=false;generateBtn.textContent="Generate profile optimization";
    return;
