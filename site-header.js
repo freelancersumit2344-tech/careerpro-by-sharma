@@ -55,6 +55,13 @@
     const supabase=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
     const actions=mount.querySelector('.cp-header-actions');
     const renderAuth=(session)=>{
+      const homeCta=document.querySelector('.home-account-primary');
+      const homeNote=document.querySelector('.home-account-actions>span');
+      if(homeCta){
+        homeCta.href=session?'dashboard.html':'auth.html';
+        homeCta.innerHTML=session?'Open My Dashboard <span aria-hidden="true">→</span>':'Sign In / Sign Up <span aria-hidden="true">→</span>';
+        if(homeNote) homeNote.textContent=session?'Your CareerPro workspace is ready.':'New to CareerPro? Create your free account.';
+      }
       if(!session){
         if(!isDashboard) actions.innerHTML='<a class="cp-dashboard-link" href="auth.html">Sign In / Sign Up</a>';
         return;
