@@ -24,8 +24,7 @@
 <section class="card test-wrap" id="historyPanel"><div class="test-top"><div><h2>My test history</h2><p class="muted">Your completed CareerPro aptitude tests.</p></div><span class="pill" id="historyCount">0 tests</span></div><div id="historyList" class="empty">Loading your test history…</div></section>
 </main>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
+import { supabase } from './supabase-client.js';
 const $=id=>document.getElementById(id);
 let session=null,state=null,questions=[],answers={},attemptId=null,index=0,seconds=900,timer=null,submitting=false;
 const names={quantitative:'Quantitative Aptitude',logical:'Logical Reasoning',verbal:'Verbal Ability',data_interpretation:'Data Interpretation'};
