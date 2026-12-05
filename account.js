@@ -1,5 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
+import { supabase } from './supabase-client.js';
 const $=id=>document.getElementById(id);
 const {data:{session}}=await supabase.auth.getSession();
 if(!session){location.href='auth.html?next='+encodeURIComponent('account.html');}
