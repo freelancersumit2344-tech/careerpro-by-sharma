@@ -53,22 +53,23 @@ const planTier = code => {
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) { careerEntitlements = null; applyCareerEntitlements(); return; }
-  const { data: sub, error } = await supabase.from('careerpro_subscriptions')
-    .select('plan_code,status,access_starts_at,access_ends_at,current_period_start,current_period_end')
-    .eq('user_id', session.user.id).eq('status', 'active')
-    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+  const { data: subscriptions, error } = await supabase.from('careerpro_subscriptions')
+    .select('plan_code,status,access_starts_at,access_ends_at,current_period_start,current_period_end,created_at')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending: false });
+  const now = Date.now();
+  const sub = (subscriptions || []).find(item => {
+    if (item.status !== 'active') return false;
+    const start = item.access_starts_at || item.current_period_start;
+    const end = item.access_ends_at || item.current_period_end;
+    return (!start || new Date(start).getTime() <= now) &&
+      (!end || new Date(end).getTime() > now);
+  });
   if (error || !sub) careerEntitlements = null;
   else {
-    const now = new Date();
-    const start = sub.access_starts_at || sub.current_period_start;
-    const end = sub.access_ends_at || sub.current_period_end;
-    const inPeriod = (!start || new Date(start) <= now) && (!end || new Date(end) > now);
-    if (!inPeriod) careerEntitlements = null;
-    else {
-      const { data: plan } = await supabase.from('careerpro_plans')
-        .select('feature_limits').eq('plan_code', sub.plan_code).eq('is_active', true).maybeSingle();
-      careerEntitlements = plan?.feature_limits ? { planCode: sub.plan_code, ...plan.feature_limits } : null;
-    }
+    const { data: plan } = await supabase.from('careerpro_plans')
+      .select('feature_limits').eq('plan_code', sub.plan_code).eq('is_active', true).maybeSingle();
+    careerEntitlements = plan?.feature_limits ? { planCode: sub.plan_code, ...plan.feature_limits } : null;
   }
   applyCareerEntitlements();
 }
