@@ -43,7 +43,7 @@ Deno.serve(async(req:Request)=>{
   const totalPaid=(allPaid.data||[]).reduce((n,p)=>n+Number(p.amount||0),0);
   const paidThisMonth=(paidMonth.data||[]).reduce((n,p)=>n+Number(p.amount||0),0);
   const monthKeys=Array.from({length:6},(_,i)=>{const d=new Date(sixMonths);d.setMonth(d.getMonth()+i);return d.toISOString().slice(0,7);});
-  const monthlyRevenue=monthKeys.map(month=>({month,revenue_inr:(paidHistory.data||[]).filter(p=>p.currency==="INR"&&p.verified_at?.slice(0,7)===month).reduce((n,p)=>n+Number(p.amount||0),0)/100}));
+  const monthlyRevenue=monthKeys.map(month=>({month,revenue_inr:(paidHistory.data||[]).filter(p=>p.status==="paid"&&p.currency==="INR"&&p.verified_at?.slice(0,7)===month).reduce((n,p)=>n+Number(p.amount||0),0)/100}));
   const customerGrowth=monthKeys.map(month=>({month,customers:(customerDates.data||[]).filter(p=>p.created_at?.slice(0,7)===month).length}));
   const planCounts=Object.entries((subscriptions.data||[]).reduce((a,s)=>{const k=s.plan_code||"unknown";a[k]=(a[k]||0)+1;return a;},{})).map(([plan,count])=>({plan,count}));
   const paymentStatuses=Object.entries((allPayments.data||[]).reduce((a,p)=>{const k=p.status||"unknown";a[k]=(a[k]||0)+1;return a;},{})).map(([status,count])=>({status,count}));
