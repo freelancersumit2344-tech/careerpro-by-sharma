@@ -16,8 +16,8 @@
 <section class="card"><h2>Payment history &amp; receipts</h2><p class="sub">Download a payment receipt for each successful payment. Use Print / Save as PDF in the receipt window.</p><div class="table-wrap" id="paymentHistory"><div class="empty">Loading…</div></div><p class="foot">These are payment receipts, not GST tax invoices. CareerPro does not automatically renew memberships.</p></section>
 <p class="foot">Your billing information is visible only to your signed-in account.</p></main>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const sb=createClient('https://jmqkwxufvjvxwzankldy.supabase.co','sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt');
+import { supabase } from './supabase-client.js';
+const sb = supabase;
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v?new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
 const money=v=>'₹'+(Number(v||0)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
