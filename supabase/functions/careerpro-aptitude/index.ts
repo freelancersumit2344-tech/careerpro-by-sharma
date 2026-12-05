@@ -114,7 +114,7 @@ Deno.serve(async (req: Request) => {
         const q:any=byId.get(id);
         const raw=answers[id];
         const candidate=Number(raw);
-        const chosen=Number.isInteger(candidate)&&candidate>=0&&candidate<Array.isArray(q.options)?q.options.length: -1;
+        const chosen=Number.isInteger(candidate)&&candidate>=0&&Array.isArray(q.options)&&candidate<q.options.length?candidate:-1;
         safeAnswers[id]=chosen;
         const isCorrect=chosen===q.correct_option;if(isCorrect)correct++;
         review.push({question_id:id,category:q.category,selected_option:chosen,correct_option:q.correct_option,is_correct:isCorrect,explanation:q.explanation});
