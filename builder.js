@@ -54,13 +54,21 @@ async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) { careerEntitlements = null; applyCareerEntitlements(); return; }
   const { data: sub, error } = await supabase.from('careerpro_subscriptions')
-    .select('plan_code,status').eq('user_id', session.user.id).eq('status', 'active')
+    .select('plan_code,status,access_starts_at,access_ends_at,current_period_start,current_period_end')
+    .eq('user_id', session.user.id).eq('status', 'active')
     .order('created_at', { ascending: false }).limit(1).maybeSingle();
   if (error || !sub) careerEntitlements = null;
   else {
-    const { data: plan } = await supabase.from('careerpro_plans')
-      .select('feature_limits').eq('plan_code', sub.plan_code).eq('is_active', true).maybeSingle();
-    careerEntitlements = plan?.feature_limits ? { planCode: sub.plan_code, ...plan.feature_limits } : null;
+    const now = new Date();
+    const start = sub.access_starts_at || sub.current_period_start;
+    const end = sub.access_ends_at || sub.current_period_end;
+    const inPeriod = (!start || new Date(start) <= now) && (!end || new Date(end) > now);
+    if (!inPeriod) careerEntitlements = null;
+    else {
+      const { data: plan } = await supabase.from('careerpro_plans')
+        .select('feature_limits').eq('plan_code', sub.plan_code).eq('is_active', true).maybeSingle();
+      careerEntitlements = plan?.feature_limits ? { planCode: sub.plan_code, ...plan.feature_limits } : null;
+    }
   }
   applyCareerEntitlements();
 }
@@ -1501,6 +1509,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  function downloadWordResume() {
+    const preview = $('resume');
+    if (!preview) { alert('Resume preview is not ready yet.'); return; }
+    const clone = preview.cloneNode(true);
+    clone.querySelectorAll('button, .copy, [contenteditable="true"]').forEach(node => {
+      if (node.hasAttribute('contenteditable')) node.removeAttribute('contenteditable');
+      if (node.tagName === 'BUTTON') node.remove();
+    });
+    const title = (clone.querySelector('.resume-header h1')?.textContent || 'CareerPro Resume')
+      .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
+    const html = '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHTML(title) + '</title>' +
+      '<style>@page{size:A4;margin:16mm}body{font-family:Arial,sans-serif;color:#26384f;font-size:10pt;line-height:1.45}.paper{width:100%;min-height:0;margin:0;padding:0;border:0;box-shadow:none;background:#fff}.resume-header{display:block;border-bottom:2px solid #1d4d85;padding:0 0 12pt;margin:0 0 14pt}.resume-header h1{font-size:23pt;color:#12365f;margin:0 0 5pt}.pTitle{font-size:11pt;color:#4777ad;font-weight:bold;margin-bottom:6pt}.contact{font-size:8.5pt;color:#6d7a89}.resume-photo{max-width:70pt;max-height:80pt;object-fit:cover}.resume-section{margin:13pt 0;page-break-inside:avoid}.resume-section h3{font-size:9pt;letter-spacing:1pt;color:#1e528e;border-bottom:1px solid #dbe4ee;padding-bottom:4pt;margin:0 0 6pt}.resume-section p{font-size:9.5pt;line-height:1.45;white-space:pre-wrap;margin:0}.entry{margin:0 0 9pt;page-break-inside:avoid}.entry strong{font-size:9.5pt;color:#26384f}.entry .meta{font-size:8.5pt;color:#6d7d90}.entry p{font-size:9pt;line-height:1.4}.template-modern .resume-header,.template-sidebar .resume-header,.template-fresher .resume-header{background:#fff!important;color:#12365f!important;padding:0 0 12pt!important;margin:0 0 14pt!important}.template-modern .resume-header h1,.template-modern .pTitle,.template-modern .contact,.template-fresher .resume-header h1,.template-fresher .pTitle{color:#12365f!important}.template-sidebar{border-left:5pt solid #183e69;padding-left:12pt}.template-executive .resume-header{text-align:center}.resume-section{break-inside:avoid}</style></head><body>' +
+      clone.outerHTML + '</body></html>';
+    const blob = new Blob(['\\ufeff', html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = title + '.doc';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
   // BUTTONS
   $('download')?.addEventListener('click', () => {
     const tier = planTier(careerEntitlements?.planCode);
@@ -1508,7 +1540,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       alert('PDF and Word downloads are included with active Starter, Professional and Premium memberships. Please sign in and check your active subscription.');
       return;
     }
-    window.print();
+    const format = $('downloadFormat')?.value || 'pdf';
+    if (format === 'word') downloadWordResume();
+    else window.print();
   });
 
   $('importResumeButton')?.addEventListener('click', importResumeIntoFields);
