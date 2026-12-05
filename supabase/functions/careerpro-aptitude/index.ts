@@ -104,19 +104,25 @@ Deno.serve(async (req: Request) => {
       if(!attempt) return json({error:"This aptitude attempt was not found."},404);
       if(attempt.status==="completed") return json({error:"This aptitude test has already been submitted."},409);
       if(attempt.status!=="in_progress") return json({error:"This aptitude test is no longer active."},409);
-      const {data:keys,error:keyError}=await db.from("aptitude_questions").select("id,category,correct_option,explanation").in("id",attempt.question_ids);
+      const {data:keys,error:keyError}=await db.from("aptitude_questions").select("id,category,options,correct_option,explanation").in("id",attempt.question_ids);
       if(keyError) throw keyError;
       const byId=new Map((keys||[]).map((q:any)=>[q.id,q]));
+      if(byId.size!==attempt.question_ids.length) return json({error:"Some questions in this test are no longer available. Please contact support before starting another test."},409);
       let correct=0; const review=[];
+      const safeAnswers:Record<string,number>={};
       for(const id of attempt.question_ids){
-        const q:any=byId.get(id); if(!q) continue;
-        const chosen=Number.isInteger(Number(answers[id]))?Number(answers[id]):-1;
+        const q:any=byId.get(id);
+        const raw=answers[id];
+        const candidate=Number(raw);
+        const chosen=Number.isInteger(candidate)&&candidate>=0&&candidate<Array.isArray(q.options)?q.options.length: -1;
+        safeAnswers[id]=chosen;
         const isCorrect=chosen===q.correct_option;if(isCorrect)correct++;
         review.push({question_id:id,category:q.category,selected_option:chosen,correct_option:q.correct_option,is_correct:isCorrect,explanation:q.explanation});
       }
       const score=Math.round(correct/attempt.question_count*100);
-      const {error:updateError}=await db.from("aptitude_attempts").update({answers,score,correct_count:correct,status:"completed",submitted_at:now}).eq("id",attempt.id).eq("user_id",user.id).eq("status","in_progress");
+      const {data:completed,error:updateError}=await db.from("aptitude_attempts").update({answers:safeAnswers,score,correct_count:correct,status:"completed",submitted_at:now}).eq("id",attempt.id).eq("user_id",user.id).eq("status","in_progress").select("id").maybeSingle();
       if(updateError) throw updateError;
+      if(!completed) return json({error:"This test has already been submitted. Refresh your history to see the result."},409);
       if(attempt.access_source==="free"){
         const {error:freeError}=await db.from("aptitude_free_claims").insert({user_id:user.id,attempt_id:attempt.id});
         if(freeError&&freeError.code!=="23505") throw freeError;
