@@ -20,19 +20,6 @@ if(missingIds.length){throw new Error("Profile Optimizer page setup issue: "+mis
 async function extractFile(file){const name=file.name.toLowerCase();if(name.endsWith(".txt"))return await file.text();if(name.endsWith(".docx")){const m=await import("https://esm.sh/mammoth@1.9.0");const ab=await file.arrayBuffer();return (await m.extractRawText({arrayBuffer:ab})).value;}if(name.endsWith(".pdf")){const pdfjs=await import("https://esm.sh/pdfjs-dist@4.10.38");pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;let out="";for(let n=1;n<=doc.numPages;n++){const page=await doc.getPage(n);const text=await page.getTextContent();out+=text.items.map(x=>x.str||"").join(" ")+"\\n";}return out;}throw new Error("Please upload a PDF, DOCX or TXT file.");}
 $("profileFile").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;message.textContent="Reading your file securely in this browser…";try{const text=await extractFile(file);if(!text.trim())throw new Error("No selectable text found. Please use a text-based PDF/DOCX or paste your profile details.");if(!$("profileText"))throw new Error("Profile text box is missing. Refresh the page and try again.");$("profileText").value=text.slice(0,14000);message.textContent="Profile text extracted. Please review it, then generate your optimization.";}catch(err){message.textContent=err.message||"Could not read this file.";}});
 const [linkedinBtn,naukriBtn,generateBtn,message,resultPanel,resultContent]=["linkedinBtn","naukriBtn","generateBtn","message","resultPanel","resultContent"].map($);
-const optimizerPaused=true;
-if(optimizerPaused){
- const notice=document.createElement("div");
- notice.setAttribute("role","status");
- notice.style.cssText="margin:16px 0;padding:14px 16px;border:1px solid #d9a441;border-radius:10px;background:#fff8e8;color:#704b08;line-height:1.5";
- notice.innerHTML="<strong>Profile Optimizer temporarily under maintenance</strong><br>We are improving report accuracy and quality. New LinkedIn and Naukri submissions are temporarily paused. Previously generated reports and your account information remain available.";
- const form=generateBtn.closest("form")||generateBtn.parentElement;
- form.insertBefore(notice,generateBtn);
- generateBtn.disabled=true;
- generateBtn.textContent="Temporarily unavailable";
- message.textContent="New submissions are paused while we improve the service. Your existing reports remain available.";
- linkedinBtn.disabled=true;naukriBtn.disabled=true;
-}
 
 function choose(value){platform=value;linkedinBtn.setAttribute("aria-pressed",String(value==="linkedin"));naukriBtn.setAttribute("aria-pressed",String(value==="naukri"));$("profileUrlLabel").textContent=value==="linkedin"?"LinkedIn profile URL (optional)":"Naukri profile URL (optional)";$("profileUrl").placeholder=value==="linkedin"?"https://www.linkedin.com/in/your-profile/":"https://www.naukri.com/mnjuser/profile";$("profileUrlHint").textContent=value==="linkedin"?"Add your public LinkedIn profile link. CareerPro cannot access private or login-protected profile content, so paste your profile details below as well.":"Add your Naukri profile link. CareerPro cannot access login-protected profile content, so paste your profile details below as well.";resultPanel.style.display="none";message.textContent=value==="linkedin"?"LinkedIn: headline, About, experience bullets and recruiter keywords.":"Naukri: resume headline, profile summary, skills and recruiter search keywords."; }
 linkedinBtn.addEventListener("click",()=>choose("linkedin"));naukriBtn.addEventListener("click",()=>choose("naukri"));
