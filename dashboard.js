@@ -254,7 +254,7 @@ async function loadResumes() {
     return;
   }
   if (!resumes?.length) {
-    $('resumeList').innerHTML = '<div class="empty-state">You have no saved resumes yet. Create your first resume to see it here.</div>';
+    $('resumeList').innerHTML = '<div class="empty-state"><strong>No saved resumes yet</strong><p>Create your first resume, save it to your account, and return here whenever you want to edit it.</p><a class="btn" href="resume-builder.html">Create my first resume</a></div>';
     return;
   }
   $('resumeList').innerHTML = resumes.map(r => `
@@ -295,9 +295,14 @@ $('resumeList').addEventListener('click', async event => {
   if (!confirm(`Delete “${title}”? This cannot be undone.`)) return;
   button.disabled = true;
   button.textContent = 'Deleting…';
-  const { error } = await supabase.from('resumes').delete().eq('id', id).eq('user_id', session.user.id);
-  if (error) {
-    alert(`Could not delete this resume: ${error.message}`);
+  const { data: deleted, error } = await supabase.from('resumes')
+    .delete()
+    .eq('id', id)
+    .eq('user_id', session.user.id)
+    .select('id')
+    .maybeSingle();
+  if (error || !deleted) {
+    alert(error ? `Could not delete this resume: ${error.message}` : 'This resume was not deleted. Refresh the page and try again.');
     button.disabled = false;
     button.textContent = 'Delete';
     return;
