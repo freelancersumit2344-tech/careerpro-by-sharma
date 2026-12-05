@@ -511,6 +511,11 @@ async function checkATS() {
       <h4>Improvement Suggestions</h4>
       <ul>${data.suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
       <p>${escapeHTML(data.disclaimer)}</p>
+      ${data.usage?.check_source === 'free'
+        ? '<p class="ats-usage-note"><strong>Free check used:</strong> You have used your one-time free ATS check. Further checks require an active CareerPro membership.</p>'
+        : data.usage?.check_source === 'membership'
+          ? '<p class="ats-usage-note"><strong>Membership usage:</strong> ' + Number(data.usage.used_count || 0) + ' of ' + Number(data.usage.feature_limit || 0) + ' monthly ATS checks used. ' + Number(data.usage.remaining_checks || 0) + ' remaining this month.</p>'
+          : ''}
     `;
 
   } catch (error) {
