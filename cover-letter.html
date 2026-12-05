@@ -81,8 +81,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",san
 <p class="note">Tip: Select “Print / Save PDF” and choose “Save as PDF” in your browser's print window.</p></section>
 </main>
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const supabase=createClient("https://jmqkwxufvjvxwzankldy.supabase.co","sb_publishable_5vL57yZMXeGw5VIDOeiJkg_4qvZnHDt");
+import { supabase } from './supabase-client.js';
 (function(){
  const $=id=>document.getElementById(id);
  const fields=["fullName","email","jobTitle","company","hiringManager","jobDescription","experience","strengths","tone"];
