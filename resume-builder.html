@@ -607,9 +607,16 @@
         </div>
       </div>
 
-      <button class="download-btn" id="download" type="button">
-        Download resume · Paid access
-      </button>
+      <div class="download-actions">
+        <label class="sr-only" for="downloadFormat">Download format</label>
+        <select id="downloadFormat" class="download-format" aria-label="Choose download format">
+          <option value="pdf">PDF</option>
+          <option value="word">Word (.doc)</option>
+        </select>
+        <button class="download-btn" id="download" type="button">
+          Download resume · Paid access
+        </button>
+      </div>
 
       <p class="secure-note">
         PDF and Word downloads are included with active Starter, Professional and Premium memberships. No automatic renewal.
