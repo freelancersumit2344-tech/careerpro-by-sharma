@@ -685,7 +685,7 @@ function parseResumeTextIntoBuilder(text) {
     certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
     experienceEntries,
-    timeline: experienceEntries.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\\n'),
+    timeline: experienceEntries.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\n'),
     educationEntries: uniqueEducation
   };
 }
