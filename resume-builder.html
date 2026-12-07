@@ -770,7 +770,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=extract-fix-20261207"></script>
+<script type="module" src="builder.js?v=extract-parser-fix-20261207"></script>
 <script>
 /* Independent, fail-visible resume import handler.
    Runs separately from builder.js so a failure in the main editor cannot leave
@@ -788,9 +788,9 @@
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   };
-  const clean = value => String(value || '').replace(/\\u00a0/g, ' ').trim();
+  const clean = value => String(value || '').replace(/\u00a0/g, ' ').trim();
   const section = (text, headings) => {
-    const lines = text.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+    const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     const norm = x => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
     const start = lines.findIndex(line => headings.includes(norm(line)));
     if (start < 0) return '';
@@ -800,13 +800,13 @@
       if (stop.has(norm(lines[i]))) break;
       out.push(lines[i]);
     }
-    return out.join('\\n').trim();
+    return out.join('\n').trim();
   };
   const parseAndFill = text => {
     const full = clean(text);
-    const lines = full.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
-    const email = full.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i)?.[0] || '';
-    const phone = full.match(/(?:\\+?\\d[\\d ()-]{7,}\\d)/)?.[0] || '';
+    const lines = full.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const email = full.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || '';
+    const phone = full.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0] || '';
     const name = lines.slice(0, 10).find(x =>
       /^[A-Z][A-Z .'-]{3,55}$/.test(x) &&
       !/^(RESUME|CURRICULUM VITAE|PROFILE|SUMMARY|CONTACT|EXPERIENCE|EDUCATION)$/i.test(x)
@@ -815,7 +815,7 @@
     const skills = section(full, ['core competencies','key skills','skills','technical skills']);
     const certifications = section(full, ['certifications','certificates','licenses']);
     const achievements = section(full, ['achievements','accomplishments']);
-    const locationLine = lines.find(x => /\\b(gurugram|gurgaon|delhi|noida|faridabad|haryana|india)\\b/i.test(x)) || '';
+    const locationLine = lines.find(x => /\b(gurugram|gurgaon|delhi|noida|faridabad|haryana|india)\b/i.test(x)) || '';
     setField('name', name);
     setField('email', email);
     setField('phone', phone);
@@ -833,23 +833,23 @@
       const add = document.getElementById(buttonId);
       if (!host || !add || !source) return 0;
       const before = host.querySelectorAll('.repeat-card').length;
-      const blocks = source.split(/\\n(?=[A-Z][^\\n]{2,100}(?:\\n|$))/).filter(x => x.trim());
+      const blocks = source.split(/\n(?=[A-Z][^\n]{2,100}(?:\n|$))/).filter(x => x.trim());
       const candidates = blocks.length ? blocks : [source];
       candidates.slice(0, 8).forEach(block => {
         add.click();
         const card = host.querySelectorAll('.repeat-card')[host.querySelectorAll('.repeat-card').length - 1];
         if (!card) return;
         const fields = [...card.querySelectorAll('[data-key]')];
-        const parts = block.split(/\\n/).map(x => x.trim()).filter(Boolean);
+        const parts = block.split(/\n/).map(x => x.trim()).filter(Boolean);
         if (kind === 'exp') {
-          const title = parts.find(x => /\\b(manager|executive|officer|specialist|analyst|lead|consultant|associate|recruiter|hrbp|head)\\b/i.test(x)) || parts[0] || '';
-          const company = parts.find(x => x !== title && /\\b(ltd|limited|pvt|private|inc|llp|systems|solutions|services|company|bank|finance|technologies)\\b/i.test(x)) || '';
-          const dates = parts.find(x => /(?:19|20)\\d{2}/.test(x) && /present|current|\\d{4}/i.test(x)) || '';
-          const detail = parts.filter(x => ![title,company,dates].includes(x)).join('\\n');
+          const title = parts.find(x => /\b(manager|executive|officer|specialist|analyst|lead|consultant|associate|recruiter|hrbp|head)\b/i.test(x)) || parts[0] || '';
+          const company = parts.find(x => x !== title && /\b(ltd|limited|pvt|private|inc|llp|systems|solutions|services|company|bank|finance|technologies)\b/i.test(x)) || '';
+          const dates = parts.find(x => /(?:19|20)\d{2}/.test(x) && /present|current|\d{4}/i.test(x)) || '';
+          const detail = parts.filter(x => ![title,company,dates].includes(x)).join('\n');
           const vals = {role:title,company,dates,details:detail};
           fields.forEach(el => { if (vals[el.dataset.key]) el.value = vals[el.dataset.key]; });
         } else {
-          const vals = {degree:parts[0] || '',school:parts[1] || '',year:parts.find(x => /(?:19|20)\\d{2}/.test(x)) || '',eduDetails:parts.slice(2).join('\\n')};
+          const vals = {degree:parts[0] || '',school:parts[1] || '',year:parts.find(x => /(?:19|20)\d{2}/.test(x)) || '',eduDetails:parts.slice(2).join('\n')};
           fields.forEach(el => { if (vals[el.dataset.key]) el.value = vals[el.dataset.key]; });
         }
       });
@@ -886,9 +886,23 @@
           status.textContent = 'Reading PDF page ' + n + ' of ' + pdf.numPages + '...';
           const page = await pdf.getPage(n);
           const content = await page.getTextContent();
-          pages.push(content.items.map(item=>item.str || '').join(' '));
+          const positioned = content.items
+            .filter(item => item.str && item.str.trim())
+            .map(item => ({ text: item.str.trim(), x: item.transform?.[4] || 0, y: item.transform?.[5] || 0 }))
+            .sort((a, b) => Math.abs(b.y - a.y) > 2.5 ? b.y - a.y : a.x - b.x);
+          const rows = [];
+          for (const item of positioned) {
+            let row = rows.find(candidate => Math.abs(candidate.y - item.y) <= 2.5);
+            if (!row) { row = { y: item.y, items: [] }; rows.push(row); }
+            row.items.push(item);
+          }
+          const pageText = rows.sort((a, b) => b.y - a.y).map(row => {
+            row.items.sort((a, b) => a.x - b.x);
+            return row.items.map(item => item.text).join(' ');
+          }).join('\n');
+          pages.push(pageText);
         }
-        extracted = pages.join('\\n');
+        extracted = pages.join('\n');
       } else {
         status.textContent = 'Opening DOCX and reading its text...';
         const mammoth = await import('https://esm.sh/mammoth@1.9.0');
