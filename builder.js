@@ -233,7 +233,7 @@ function renderTimelineLogoInputs() {
   });
 }
 
-function render() {
+function render() {\n  renderTimelineLogoInputs();
   setText('pName', val('name'), 'Your Name');
   setText('pTitle', val('title'), 'Professional Title');
 
