@@ -760,7 +760,12 @@ async function importResumeIntoFields() {
     if (extracted.photo) {
       photoData = extracted.photo;
     }
-    const setIfPresent = (id, value) => { if (value && $(id)) $(id).value = value; };
+    const setIfPresent = (id, value) => {
+      if (!value || !$(id)) return;
+      $(id).value = value;
+      $(id).dispatchEvent(new Event('input', { bubbles: true }));
+      $(id).dispatchEvent(new Event('change', { bubbles: true }));
+    };
     setIfPresent('name', parsed.name);
     setIfPresent('title', parsed.title);
     setIfPresent('email', parsed.email);
@@ -781,7 +786,11 @@ async function importResumeIntoFields() {
       $('experienceList').innerHTML = '';
       parsed.experienceEntries.forEach(entry => addEntry('exp', entry));
     }
-    const filled = [parsed.name, parsed.title, parsed.email, parsed.phone, parsed.location, parsed.summary, parsed.competencies, parsed.certifications, parsed.achievements, parsed.softSkills].filter(Boolean).length + (parsed.experienceEntries?.length || 0) + (parsed.educationEntries?.length || 0);
+    const filled = [
+      parsed.name, parsed.title, parsed.email, parsed.phone, parsed.location,
+      parsed.summary, parsed.competencies, parsed.certifications,
+      parsed.achievements, parsed.softSkills, parsed.timeline
+    ].filter(Boolean).length + (parsed.experienceEntries?.length || 0) + (parsed.educationEntries?.length || 0);
     if (extracted.photo) status.dataset.photoExtracted = 'true';
     if (filled < 2) {
       status.textContent = 'The file opened, but CareerPro could not identify the resume sections. This may be a scanned PDF or a complex layout. Try a text-based DOCX or a simpler PDF. No existing fields were cleared.';
