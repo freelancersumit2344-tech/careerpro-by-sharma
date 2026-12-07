@@ -203,7 +203,6 @@ function render() {
     ['competencies', 'pCompetencies', 'competencySection'],
     ['certifications', 'pCertifications', 'certificationSection'],
     ['achievements', 'pAchievements', 'achievementSection'],
-    ['timeline', 'pTimeline', 'timelineSection'],
     ['softSkills', 'pSoftSkills', 'softSkillsSection']
   ]) {
     setText(out, val(field));
@@ -212,6 +211,31 @@ function render() {
 
   const ex = entries('experienceList');
   const ed = entries('educationList');
+
+  // Render career history as connected date tabs and company cards.
+  const timelineRows = String(val('timeline') || '').split(/\\r?\\n/)
+    .map(line => line.split('|').map(part => part.trim()).filter(Boolean))
+    .filter(parts => parts.length >= 2)
+    .map(parts => ({ dates: parts[0], company: parts[1], role: parts[2] || '' }));
+  const timelineItems = timelineRows.length ? timelineRows : ex.map(item => ({
+    dates: item.dates || '', company: item.company || '', role: item.role || ''
+  })).filter(item => item.dates || item.company || item.role);
+  const timelineSection = $('timelineSection');
+  const timelineOutput = $('pTimeline');
+  if (timelineOutput) {
+    timelineOutput.innerHTML = timelineItems.length
+      ? '<div class="career-timeline-track">' + timelineItems.map(item => {
+          const company = item.company || 'Company';
+          const initials = company.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+          return '<div class="career-timeline-item">' +
+            '<div class="career-timeline-date">' + escapeHTML(item.dates || 'Date not specified') + '</div>' +
+            '<div class="career-timeline-card"><div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>' +
+            '<div class="career-timeline-company">' + escapeHTML(company) + '</div>' +
+            (item.role ? '<div class="career-timeline-role">' + escapeHTML(item.role) + '</div>' : '') +
+            '</div></div>';
+        }).join('') + '</div>' : '';
+  }
+  if (timelineSection) timelineSection.style.display = timelineItems.length ? '' : 'none';
 
   if ($('pExperience')) {
     $('pExperience').innerHTML = ex.length
@@ -661,7 +685,7 @@ function parseResumeTextIntoBuilder(text) {
     certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
     experienceEntries,
-    timeline: experienceEntries.map(item => [item.dates, item.role, item.company].filter(Boolean).join(' | ')).join('\n'),
+    timeline: experienceEntries.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\\n'),
     educationEntries: uniqueEducation
   };
 }
