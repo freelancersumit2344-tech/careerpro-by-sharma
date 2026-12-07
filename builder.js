@@ -1618,6 +1618,73 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  async function downloadResumePDF() {
+    const preview = $('resume');
+    if (!preview) throw new Error('Resume preview is not ready yet.');
+
+    const clone = preview.cloneNode(true);
+    clone.querySelectorAll('button, .copy, [contenteditable="true"]').forEach(node => {
+      if (node.hasAttribute('contenteditable')) node.removeAttribute('contenteditable');
+      if (node.tagName === 'BUTTON') node.remove();
+    });
+
+    const name = (clone.querySelector('.resume-header h1')?.textContent || 'CareerPro Resume')
+      .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1;overflow:visible;';
+    clone.style.width = '794px';
+    clone.style.maxWidth = '794px';
+    clone.style.minHeight = '0';
+    clone.style.margin = '0';
+    clone.style.boxSizing = 'border-box';
+    clone.style.background = '#fff';
+    wrapper.appendChild(clone);
+    document.body.appendChild(wrapper);
+
+    try {
+      await Promise.all([...clone.querySelectorAll('img')].map(img => {
+        if (img.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      }));
+
+      const module = await import('https://esm.sh/html2pdf.js@0.10.3');
+      const html2pdf = module.default || module;
+      if (typeof html2pdf !== 'function') {
+        throw new Error('The PDF generator could not be loaded. Please refresh and try again.');
+      }
+
+      await html2pdf().set({
+        margin: [10, 10, 10, 10],
+        filename: name + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#ffffff',
+          logging: false,
+          windowWidth: 794
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait',
+          compress: true
+        },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: ['.resume-header', '.resume-section', '.entry']
+        }
+      }).from(clone).save();
+    } finally {
+      wrapper.remove();
+    }
+  }
+
   function downloadWordResume() {
     const preview = $('resume');
     if (!preview) { alert('Resume preview is not ready yet.'); return; }
@@ -1643,15 +1710,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // BUTTONS
-  $('download')?.addEventListener('click', () => {
+  $('download')?.addEventListener('click', async () => {
     const tier = planTier(careerEntitlements?.planCode);
     if (tier < 1 || careerEntitlements?.pdf_word_download !== true) {
       alert('PDF and Word downloads are included with active Starter, Professional and Premium memberships. Please sign in and check your active subscription.');
       return;
     }
+    const button = $('download');
     const format = $('downloadFormat')?.value || 'pdf';
-    if (format === 'word') downloadWordResume();
-    else window.print();
+    const originalText = button?.textContent || 'Download resume';
+    if (button) {
+      button.disabled = true;
+      button.textContent = format === 'word' ? 'Preparing Word file…' : 'Generating PDF…';
+    }
+    try {
+      if (format === 'word') downloadWordResume();
+      else await downloadResumePDF();
+    } catch (error) {
+      console.error('CareerPro resume download failed:', error);
+      alert(error?.message || 'The resume could not be downloaded. Please refresh the page and try again.');
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
   });
 
   $('importResumeButton')?.addEventListener('click', importResumeIntoFields);
