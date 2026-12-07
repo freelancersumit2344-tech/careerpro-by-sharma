@@ -1,7 +1,7 @@
 import { supabase } from './supabase-client.js';
 const $ = id => document.getElementById(id);
 
-let photoData = '';
+let photoData = '';\nlet timelineLogos = [];
 let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
@@ -186,6 +186,53 @@ function showSection(sectionId, fieldId) {
   if (s) s.style.display = !!val(fieldId) ? 'block' : 'none';
 }
 
+function renderTimelineLogoInputs() {
+  const host = $('timelineLogoInputs');
+  if (!host) return;
+  const rows = String(val('timeline') || '').split(String.fromCharCode(10))
+    .map(line => line.split('|').map(part => part.trim()))
+    .filter(parts => parts.length >= 2);
+  host.innerHTML = rows.length ? rows.map((parts, index) => {
+    const company = parts[1] || 'Company ' + (index + 1);
+    const logo = timelineLogos[index] || '';
+    return '<div class="timeline-logo-upload-row">' +
+      '<div class="timeline-logo-upload-preview">' +
+      (logo ? '<img src="' + logo + '" alt="' + escapeHTML(company) + ' logo">' : '<span>Logo</span>') +
+      '</div><div class="timeline-logo-upload-details"><strong>' + escapeHTML(company) +
+      '</strong><label class="timeline-logo-file-label" for="timelineLogo' + index + '">' +
+      (logo ? 'Change company logo' : 'Upload company logo') + '</label>' +
+      '<input class="timeline-logo-file" id="timelineLogo' + index + '" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-timeline-logo="' + index + '">' +
+      (logo ? '<button class="timeline-logo-remove" type="button" data-remove-timeline-logo="' + index + '">Remove logo</button>' : '') +
+      '</div></div>';
+  }).join('') : '<p class="timeline-logo-empty">Add company entries above to upload their logos.</p>';
+
+  host.querySelectorAll('[data-timeline-logo]').forEach(input => {
+    input.addEventListener('change', event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type) || file.size > 1024 * 1024) {
+        alert('Choose a PNG, JPG, WebP or SVG company logo under 1 MB.');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        timelineLogos[Number(input.dataset.timelineLogo)] = String(reader.result || '');
+        renderTimelineLogoInputs();
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+  host.querySelectorAll('[data-remove-timeline-logo]').forEach(button => {
+    button.addEventListener('click', () => {
+      timelineLogos[Number(button.dataset.removeTimelineLogo)] = '';
+      renderTimelineLogoInputs();
+      render();
+    });
+  });
+}
+
 function render() {
   setText('pName', val('name'), 'Your Name');
   setText('pTitle', val('title'), 'Professional Title');
@@ -229,7 +276,8 @@ function render() {
           const initials = company.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
           return '<div class="career-timeline-item">' +
             '<div class="career-timeline-date">' + escapeHTML(item.dates || 'Date not specified') + '</div>' +
-            '<div class="career-timeline-card"><div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>' +
+            '<div class="career-timeline-card">' +
+            (timelineLogos[timelineItems.indexOf(item)] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[timelineItems.indexOf(item)] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
             '<div class="career-timeline-company">' + escapeHTML(company) + '</div>' +
             (item.role ? '<div class="career-timeline-role">' + escapeHTML(item.role) + '</div>' : '') +
             '</div></div>';
@@ -273,7 +321,7 @@ function collect() {
     competencies: val('competencies'),
     certifications: val('certifications'),
     achievements: val('achievements'),
-    timeline: val('timeline'),
+    timeline: val('timeline'),\n    timelineLogos: timelineLogos,
     softSkills: val('softSkills'),
     experience: entries('experienceList'),
     education: entries('educationList'),
@@ -285,7 +333,7 @@ function collect() {
 
 function fill(data = {}) {
   // Restore the profile photo together with the rest of the saved resume.
-  photoData = typeof data.photo === 'string' ? data.photo : '';
+  photoData = typeof data.photo === 'string' ? data.photo : '';\n  timelineLogos = Array.isArray(data.timelineLogos) ? data.timelineLogos : [];
   for (const id of [
     'resumeTitle', 'name', 'title', 'email', 'phone', 'location',
     'summary', 'competencies', 'certifications', 'achievements',
@@ -1432,7 +1480,7 @@ async function runAIResumeSuggestions(){
  finally{button.disabled=false;}
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', async () => {\n  renderTimelineLogoInputs();\n  $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
   document.querySelectorAll('[data-accent-color]').forEach(button => button.addEventListener('click', () => applyAccentColor(button.dataset.accentColor)));
   $('customAccentColor')?.addEventListener('input', event => applyAccentColor(event.target.value));
 
