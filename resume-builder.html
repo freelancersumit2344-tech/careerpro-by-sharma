@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="builder.css?v=resume-word-export-20261205">
+<link rel="stylesheet" href="builder.css?v=career-timeline-20261207">
 
 <style>
 .ai-analyzer {
@@ -444,7 +444,7 @@
       <div class="field-grid">
         <label class="wide">
           Career timeline
-          <span class="hint">One role or company per line</span>
+          <span class="hint">Add one company per line: Dates | Company | Job Title. The resume preview displays connected visual cards.</span>
           <textarea id="timeline" rows="3" placeholder="2016–2018 | Company A | Associate&#10;2018–2019 | Company B | Executive&#10;2019–Present | Company C | HR Manager"></textarea>
         </label>
       </div>
@@ -579,7 +579,7 @@
 
         <section class="resume-section" id="timelineSection">
           <h3>Career Timeline</h3>
-          <p id="pTimeline"></p>
+          <div id="pTimeline" class="career-timeline-output"></div>
         </section>
 
         <section class="resume-section">
@@ -770,7 +770,7 @@
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="builder.js?v=supabase-singleton-20261205"></script>
+<script type="module" src="builder.js?v=career-timeline-20261207"></script>
 
 </body>
 </html>
