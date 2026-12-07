@@ -190,7 +190,7 @@ function showSection(sectionId, fieldId) {
 function renderTimelineLogoInputs() {
   const host = $('timelineLogoInputs');
   if (!host) return;
-  const rows = String(val('timeline') || '').split(String.fromCharCode(10))
+  const rows = String(val('timeline') || '').replace(/\\n/g, String.fromCharCode(10)).split(String.fromCharCode(10))
     .map(line => line.split('|').map(part => part.trim()))
     .filter(parts => parts.length >= 2);
   host.innerHTML = rows.length ? rows.map((parts, index) => {
@@ -620,119 +620,88 @@ function extractSection(text, headings) {
 }
 
 function parseResumeTextIntoBuilder(text) {
-  const clean = String(text || '').replace(/\u00a0/g, ' ').replace(/\r/g, '');
+  const clean = String(text || '').replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/\\n/g, '\n');
   const lines = clean.split(/\n/).map(line => line.trim()).filter(Boolean);
   const flat = clean.replace(/\s+/g, ' ');
   const email = flat.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || '';
   const phone = flat.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0]?.replace(/\s+/g, ' ').trim() || '';
 
-  const name = lines.slice(0, 100).find(line =>
-    /^SUMIT\s+KUMAR\s+SHARMA$/i.test(line) ||
-    (/^[A-Z][A-Z .'-]{4,55}$/.test(line) &&
-      !/^(PROFILE|PROFILE SUMMARY|CORE COMPETENCIES|EDUCATION|WORK EXPERIENCE|CAREER TIMELINE|CERTIFICATIONS|SOFT SKILLS)$/i.test(line))
+  const headingSet = /^(RESUME|CURRICULUM VITAE|PROFILE|PROFILE SUMMARY|PROFESSIONAL SUMMARY|SUMMARY|CORE COMPETENCIES|EDUCATION|WORK EXPERIENCE|PROFESSIONAL EXPERIENCE|CAREER TIMELINE|CERTIFICATIONS|SOFT SKILLS|CONTACT|PERSONAL DETAILS)$/i;
+  const name = lines.slice(0, 18).find(line =>
+    /^[A-Z][A-Z .'-]{3,55}$/.test(line) && !headingSet.test(line) &&
+    !/@/.test(line) && !/\b(?:19|20)\d{2}\b/.test(line)
+  ) || lines.slice(0, 12).find(line =>
+    /^[A-Z][a-z]+(?:\s+[A-Z][a-z.'-]+){1,3}$/.test(line) && !headingSet.test(line)
   ) || '';
-  const titleLine = lines.find(line => /\bSenior\s+HR\s+Manager\b/i.test(line));
-  const title = titleLine ? 'Senior HR Manager' : '';
 
-  const summary = extractSection(clean, ['profile summary','professional summary','summary']);
-  const competencyBlock = extractSection(clean, ['core competencies']);
-  const skillsBlock = extractSection(clean, ['skills','technical skills','key skills']);
-  const skills = competencyBlock || skillsBlock;
+  const titleTerms = /\b(Senior\s+HR\s+Manager|HR\s+Manager|Human\s+Resources\s+Manager|HR\s+Business\s+Partner|HRBP|Recruitment\s+Manager|Payroll\s+Manager|Talent\s+Acquisition\s+Manager|HR\s+Operations\s+Manager|Business\s+Development\s+Executive|Sales\s+Executive|Accountant|Teacher|Software\s+Engineer|Developer|Project\s+Manager|Operations\s+Manager|Marketing\s+Manager|Analyst|Consultant|Specialist|Executive|Officer|Associate)\b/i;
+  const titleLine = lines.slice(0, 25).find(line => line !== name && titleTerms.test(line));
+  const title = titleLine ? (titleLine.match(titleTerms) || [])[0] : '';
 
-  // PDF reading order may place the six certification entries before their heading.
-  const certificationLines = lines.filter(line =>
-    /\b(SAP SuccessFactors|GreytHR Certified|POSH|Tally ERP|Advanced Excel)\b/i.test(line)
-  );
-  const certifications = [...new Set(certificationLines)].join('\n');
+  const summary = extractSection(clean, ['profile summary','professional summary','summary','career objective','objective']);
+  const skills = extractSection(clean, ['core competencies','key competencies','skills','technical skills','key skills','areas of expertise']);
+  const certifications = extractSection(clean, ['certifications','certificates','licenses','licences']);
+  const achievements = extractSection(clean, ['achievements','accomplishments','key achievements']);
+  const softSkills = extractSection(clean, ['soft skills','personal skills'])
+    .split(/\n|\s{2,}/).map(x => x.trim()).filter(Boolean).join(', ');
 
-  const achievements = extractSection(clean, [
-    'executive contributions & operational milestones across the career',
-    'achievements','accomplishments'
-  ]);
-
-  const softSkills = extractSection(clean, ['soft skills'])
-    .split(/\n|\s{2,}/).map(x => x.trim()).filter(Boolean)
-    .filter(x => !/\b(education|bachelor|commerce|university|higher secondary|state board|certificate|2012|2015)\b/i.test(x))
-    .join(', ');
-
-  // Do not depend on the "Work Experience" heading: some PDF generators
-  // place that heading after the role details in the document's text stream.
-  const roleLinePattern = /^(.*?)\s*\|\s*(.*?)\s*\|\s*((?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4})\s*(?:–|-|to)\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}|Present|Current)|(?:19|20)\d{2}\s*(?:–|-|to)\s*(?:(?:19|20)\d{2}|Present|Current))\s*$/i;
+  // Support both timeline row orders: Dates | Company | Job title
+  // and Job title | Company | Dates.
+  const dateToken = '(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+\\d{4}|\\b(?:19|20)\\d{2})';
+  const dateRange = new RegExp('^\\s*' + dateToken + '\\s*(?:–|-|to)\\s*(?:' + dateToken + '|Present|Current|Till Date)\\s*$', 'i');
   const roleRows = [];
   lines.forEach((line, index) => {
-    const match = line.match(roleLinePattern);
-    if (match) roleRows.push({
-      index,
-      role: match[1].trim(),
-      company: match[2].trim(),
-      dates: match[3].trim()
-    });
+    const parts = line.split('|').map(part => part.trim()).filter(Boolean);
+    if (parts.length < 3) return;
+    const dateIndex = parts.findIndex(part => dateRange.test(part));
+    if (dateIndex === 0) roleRows.push({index, dates:parts[0], company:parts[1], role:parts.slice(2).join(' | ')});
+    else if (dateIndex === 2) roleRows.push({index, role:parts[0], company:parts[1], dates:parts[2]});
   });
 
-  const collectBullets = (from, to) => {
-    const sectionLines = lines.slice(Math.max(0, from), Math.max(from, to));
-    const bullets = [];
-    let current = '';
-    for (const line of sectionLines) {
-      if (/^•\s*$/.test(line) || /^[-*]\s*$/.test(line)) {
-        if (current) bullets.push(current.trim());
-        current = '';
-      } else if (/^[•*-]\s+/.test(line)) {
-        if (current) bullets.push(current.trim());
-        current = line.replace(/^[•*-]\s+/, '').trim();
-      } else if (current && !/^(Education|Soft Skills|Work Experience|Career Timeline)$/i.test(line)) {
-        current += ' ' + line;
+  if (!roleRows.length) {
+    for (let i=0;i<lines.length-2;i++) {
+      if (dateRange.test(lines[i]) && lines[i+1] && lines[i+2] && titleTerms.test(lines[i+2])) {
+        roleRows.push({index:i,dates:lines[i],company:lines[i+1],role:lines[i+2]});
       }
     }
-    if (current) bullets.push(current.trim());
-    return bullets.join('\n');
-  };
+  }
 
-  const experienceEntries = roleRows.map((row, index) => {
-    let from = index === 0
-      ? Math.max(0, lines.findIndex(line => /HR Operations,\s*Governance\s*&\s*Compliance Leadership/i.test(line)))
-      : roleRows[index - 1].index + 1;
-    if (from < 0) from = 0;
-    const details = collectBullets(from, row.index);
-    return { role: row.role, company: row.company, dates: row.dates, details };
+  const experienceEntries = roleRows.map((row,index) => {
+    const next = roleRows[index+1]?.index ?? lines.length;
+    const details = lines.slice(row.index+1,next)
+      .filter(line => /^[•*-]\s+/.test(line))
+      .map(line => line.replace(/^[•*-]\s+/,'').trim())
+      .join('\n');
+    return {role:row.role,company:row.company,dates:row.dates,details};
   });
 
-  // Education rows in this CV are pipe-delimited; parse them regardless of
-  // whether the Education heading appears before or after the qualification rows.
   const educationEntries = [];
-  const qualificationPattern = /((?:bachelor(?:'s)?|b\.\s?com(?:merce)?|higher\s+secondary(?:\s+certificate)?|secondary\s+(?:school\s+)?certificate|class\s*(?:10|12)|master(?:'s)?|post.?graduate|diploma|degree|certificate)[^|\n]{0,100}?)\s*\|\s*([^|\n]{2,120}?)\s*\|\s*((?:19|20)\d{2})/ig;
+  const qualificationPattern = /((?:bachelor(?:'s)?|b\.?\s?com(?:merce)?|higher\s+secondary(?:\s+certificate)?|secondary\s+(?:school\s+)?certificate|class\s*(?:10|12)|master(?:'s)?|post.?graduate|diploma|degree|certificate)[^|\n]{0,100}?)\s*\|\s*([^|\n]{2,120}?)\s*\|\s*((?:19|20)\d{2})/ig;
   for (const line of lines) {
-    qualificationPattern.lastIndex = 0;
+    qualificationPattern.lastIndex=0;
     let match;
-    while ((match = qualificationPattern.exec(line)) !== null) {
-      educationEntries.push({
-        degree: match[1].trim().replace(/^[•·\-\s]+/, ''),
-        school: match[2].trim(),
-        year: match[3].trim(),
-        eduDetails: ''
-      });
-    }
+    while ((match=qualificationPattern.exec(line))!==null) educationEntries.push({
+      degree:match[1].trim().replace(/^[•·\-\s]+/,''),
+      school:match[2].trim(),year:match[3].trim(),eduDetails:''
+    });
   }
-  const uniqueEducation = educationEntries.filter((entry, index, all) =>
-    all.findIndex(x => x.degree.toLowerCase() === entry.degree.toLowerCase() &&
-      x.school.toLowerCase() === entry.school.toLowerCase() && x.year === entry.year) === index
+  const uniqueEducation=educationEntries.filter((entry,index,all)=>
+    all.findIndex(x=>x.degree.toLowerCase()===entry.degree.toLowerCase() &&
+      x.school.toLowerCase()===entry.school.toLowerCase() && x.year===entry.year)===index
   );
 
-  const locationMatch = clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
+  const locationMatch=clean.match(/(?:preferred location|location|address)\s*[:|-]\s*([^\n|]+)/i);
   return {
-    name,
-    title,
-    email,
-    phone,
-    location: locationMatch?.[1]?.trim() || '',
-    summary: summary.replace(/\s+/g, ' ').trim(),
-    competencies: skills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    softSkills: softSkills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
+    name,title,email,phone,
+    location:locationMatch?.[1]?.trim() || '',
+    summary:summary.replace(/\s+/g,' ').trim(),
+    competencies:skills.replace(/\s*\|\s*/g,', ').replace(/\s+/g,' ').trim(),
+    softSkills:softSkills.replace(/\s*\|\s*/g,', ').replace(/\s+/g,' ').trim(),
+    certifications:certifications.replace(/\s*\|\s*/g,', ').replace(/\s+/g,' ').trim(),
+    achievements:achievements.replace(/\s*\|\s*/g,' ').replace(/\s+/g,' ').trim(),
     experienceEntries,
-    timeline: experienceEntries.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\n'),
-    educationEntries: uniqueEducation
+    timeline:experienceEntries.map(item=>[item.dates,item.company,item.role].filter(Boolean).join(' | ')).join('\n'),
+    educationEntries:uniqueEducation
   };
 }
 
