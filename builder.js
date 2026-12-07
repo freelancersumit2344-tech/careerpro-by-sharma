@@ -1485,7 +1485,8 @@ async function runAIResumeSuggestions(){
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  renderTimelineLogoInputs();\n  $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
+  renderTimelineLogoInputs();
+  $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
   document.querySelectorAll('[data-accent-color]').forEach(button => button.addEventListener('click', () => applyAccentColor(button.dataset.accentColor)));
   $('customAccentColor')?.addEventListener('input', event => applyAccentColor(event.target.value));
 
