@@ -727,3 +727,20 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .download-actions{display:flex;gap:10px;align-items:stretch;margin-top:11px}.download-format{min-width:125px;border:1px solid #dce4ee;border-radius:7px;padding:0 12px;background:#fff;color:#243750;font:700 11px "DM Sans",sans-serif}.download-actions .download-btn{flex:1;margin-top:0}@media(max-width:560px){.download-actions{flex-direction:column}.download-format{min-height:42px}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* CareerPro — visual career timeline (connected company cards) */
+#resume #timelineSection{overflow:hidden}
+#resume #timelineSection .career-timeline-output{width:100%;margin:0}
+#resume .career-timeline-track{display:flex;align-items:flex-start;gap:25px;width:100%;overflow-x:auto;padding:15px 4px 18px;scrollbar-width:thin}
+#resume .career-timeline-item{position:relative;flex:0 0 150px;min-width:0;padding-top:29px}
+#resume .career-timeline-date{position:absolute;top:0;left:0;z-index:1;max-width:100%;padding:6px 10px;border-radius:5px 5px 0 0;background:#173f5b;color:#fff;font:800 10px/1.2 Manrope,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resume .career-timeline-card{min-height:91px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border:2px solid #24566b;border-radius:9px;background:#fff;text-align:center;box-shadow:0 3px 8px rgba(17,47,70,.06)}
+#resume .career-timeline-logo{width:31px;height:31px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#edf2f5;color:#17465e;font:800 11px Manrope,Arial,sans-serif}
+#resume .career-timeline-company{color:#183b50;font:800 11px/1.25 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+#resume .career-timeline-role{color:#65778a;font:500 9px/1.3 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere}
+#resume .career-timeline-item:not(:last-child)::after{content:"➜";position:absolute;top:61px;right:-23px;color:#b7c2ca;font:800 19px/1 Arial,sans-serif}
+#resume.template-executive-teal #timelineSection .career-timeline-date{background:#174e60}
+#resume.template-executive-teal #timelineSection .career-timeline-card{border-color:#174e60}
+@media(max-width:600px){#resume .career-timeline-track{gap:22px;padding-bottom:12px}#resume .career-timeline-item{flex-basis:138px}}
+@media print{#resume .career-timeline-track{overflow:visible;flex-wrap:wrap;gap:16px}#resume .career-timeline-item{flex:0 0 29%;page-break-inside:avoid}#resume .career-timeline-item:not(:last-child)::after{right:-15px}}
