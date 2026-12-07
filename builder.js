@@ -1,7 +1,8 @@
 import { supabase } from './supabase-client.js';
 const $ = id => document.getElementById(id);
 
-let photoData = '';\nlet timelineLogos = [];
+let photoData = '';
+let timelineLogos = [];
 let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
@@ -233,7 +234,8 @@ function renderTimelineLogoInputs() {
   });
 }
 
-function render() {\n  renderTimelineLogoInputs();
+function render() {
+  renderTimelineLogoInputs();
   setText('pName', val('name'), 'Your Name');
   setText('pTitle', val('title'), 'Professional Title');
 
@@ -321,7 +323,8 @@ function collect() {
     competencies: val('competencies'),
     certifications: val('certifications'),
     achievements: val('achievements'),
-    timeline: val('timeline'),\n    timelineLogos: timelineLogos,
+    timeline: val('timeline'),
+    timelineLogos: timelineLogos,
     softSkills: val('softSkills'),
     experience: entries('experienceList'),
     education: entries('educationList'),
@@ -333,7 +336,8 @@ function collect() {
 
 function fill(data = {}) {
   // Restore the profile photo together with the rest of the saved resume.
-  photoData = typeof data.photo === 'string' ? data.photo : '';\n  timelineLogos = Array.isArray(data.timelineLogos) ? data.timelineLogos : [];
+  photoData = typeof data.photo === 'string' ? data.photo : '';
+  timelineLogos = Array.isArray(data.timelineLogos) ? data.timelineLogos : [];
   for (const id of [
     'resumeTitle', 'name', 'title', 'email', 'phone', 'location',
     'summary', 'competencies', 'certifications', 'achievements',
@@ -1480,7 +1484,8 @@ async function runAIResumeSuggestions(){
  finally{button.disabled=false;}
 }
 
-document.addEventListener('DOMContentLoaded', async () => {\n  renderTimelineLogoInputs();\n  $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
+document.addEventListener('DOMContentLoaded', async () => {
+  renderTimelineLogoInputs();\n  $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
   document.querySelectorAll('[data-accent-color]').forEach(button => button.addEventListener('click', () => applyAccentColor(button.dataset.accentColor)));
   $('customAccentColor')?.addEventListener('input', event => applyAccentColor(event.target.value));
 
