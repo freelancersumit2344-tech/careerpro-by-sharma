@@ -213,7 +213,7 @@ function render() {
   const ed = entries('educationList');
 
   // Render career history as connected date tabs and company cards.
-  const timelineRows = String(val('timeline') || '').split(/\\r?\\n/)
+  const timelineRows = String(val('timeline') || '').split(/\r?\n/)
     .map(line => line.split('|').map(part => part.trim()).filter(Boolean))
     .filter(parts => parts.length >= 2)
     .map(parts => ({ dates: parts[0], company: parts[1], role: parts[2] || '' }));
@@ -226,7 +226,7 @@ function render() {
     timelineOutput.innerHTML = timelineItems.length
       ? '<div class="career-timeline-track">' + timelineItems.map(item => {
           const company = item.company || 'Company';
-          const initials = company.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+          const initials = company.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
           return '<div class="career-timeline-item">' +
             '<div class="career-timeline-date">' + escapeHTML(item.dates || 'Date not specified') + '</div>' +
             '<div class="career-timeline-card"><div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>' +
