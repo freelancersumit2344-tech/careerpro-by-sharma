@@ -771,6 +771,150 @@
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script type="module" src="builder.js?v=extract-fix-20261207"></script>
+<script>
+/* Independent, fail-visible resume import handler.
+   Runs separately from builder.js so a failure in the main editor cannot leave
+   the Extract button silent. */
+(() => {
+  const button = document.getElementById('importResumeButton');
+  const fileInput = document.getElementById('importResumeFile');
+  const status = document.getElementById('importResumeStatus');
+  if (!button || !fileInput || !status) return;
+
+  const setField = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el || !value) return;
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const clean = value => String(value || '').replace(/\\u00a0/g, ' ').trim();
+  const section = (text, headings) => {
+    const lines = text.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+    const norm = x => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+    const start = lines.findIndex(line => headings.includes(norm(line)));
+    if (start < 0) return '';
+    const stop = new Set(['work experience','professional experience','employment history','education','academic qualification','qualifications','certifications','certificates','skills','technical skills','core competencies','soft skills','achievements','career timeline','personal details','contact']);
+    const out = [];
+    for (let i = start + 1; i < lines.length; i++) {
+      if (stop.has(norm(lines[i]))) break;
+      out.push(lines[i]);
+    }
+    return out.join('\\n').trim();
+  };
+  const parseAndFill = text => {
+    const full = clean(text);
+    const lines = full.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+    const email = full.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i)?.[0] || '';
+    const phone = full.match(/(?:\\+?\\d[\\d ()-]{7,}\\d)/)?.[0] || '';
+    const name = lines.slice(0, 10).find(x =>
+      /^[A-Z][A-Z .'-]{3,55}$/.test(x) &&
+      !/^(RESUME|CURRICULUM VITAE|PROFILE|SUMMARY|CONTACT|EXPERIENCE|EDUCATION)$/i.test(x)
+    ) || '';
+    const summary = section(full, ['profile summary','professional summary','summary','career objective','objective']);
+    const skills = section(full, ['core competencies','key skills','skills','technical skills']);
+    const certifications = section(full, ['certifications','certificates','licenses']);
+    const achievements = section(full, ['achievements','accomplishments']);
+    const locationLine = lines.find(x => /\\b(gurugram|gurgaon|delhi|noida|faridabad|haryana|india)\\b/i.test(x)) || '';
+    setField('name', name);
+    setField('email', email);
+    setField('phone', phone);
+    setField('location', locationLine);
+    setField('summary', summary);
+    setField('competencies', skills);
+    setField('certifications', certifications);
+    setField('achievements', achievements);
+
+    // Add work/education records only where a matching builder control exists.
+    const work = section(full, ['work experience','professional experience','employment history','work history']);
+    const edu = section(full, ['education','academic qualification','qualifications','educational background']);
+    const addRecords = (hostId, buttonId, source, kind) => {
+      const host = document.getElementById(hostId);
+      const add = document.getElementById(buttonId);
+      if (!host || !add || !source) return 0;
+      const before = host.querySelectorAll('.repeat-card').length;
+      const blocks = source.split(/\\n(?=[A-Z][^\\n]{2,100}(?:\\n|$))/).filter(x => x.trim());
+      const candidates = blocks.length ? blocks : [source];
+      candidates.slice(0, 8).forEach(block => {
+        add.click();
+        const card = host.querySelectorAll('.repeat-card')[host.querySelectorAll('.repeat-card').length - 1];
+        if (!card) return;
+        const fields = [...card.querySelectorAll('[data-key]')];
+        const parts = block.split(/\\n/).map(x => x.trim()).filter(Boolean);
+        if (kind === 'exp') {
+          const title = parts.find(x => /\\b(manager|executive|officer|specialist|analyst|lead|consultant|associate|recruiter|hrbp|head)\\b/i.test(x)) || parts[0] || '';
+          const company = parts.find(x => x !== title && /\\b(ltd|limited|pvt|private|inc|llp|systems|solutions|services|company|bank|finance|technologies)\\b/i.test(x)) || '';
+          const dates = parts.find(x => /(?:19|20)\\d{2}/.test(x) && /present|current|\\d{4}/i.test(x)) || '';
+          const detail = parts.filter(x => ![title,company,dates].includes(x)).join('\\n');
+          const vals = {role:title,company,dates,details:detail};
+          fields.forEach(el => { if (vals[el.dataset.key]) el.value = vals[el.dataset.key]; });
+        } else {
+          const vals = {degree:parts[0] || '',school:parts[1] || '',year:parts.find(x => /(?:19|20)\\d{2}/.test(x)) || '',eduDetails:parts.slice(2).join('\\n')};
+          fields.forEach(el => { if (vals[el.dataset.key]) el.value = vals[el.dataset.key]; });
+        }
+      });
+      return host.querySelectorAll('.repeat-card').length - before;
+    };
+    const workCount = addRecords('experienceList','addExperience',work,'exp');
+    const eduCount = addRecords('educationList','addEducation',edu,'edu');
+    document.querySelectorAll('#experienceList input,#experienceList textarea,#educationList input,#educationList textarea').forEach(el => el.dispatchEvent(new Event('input',{bubbles:true})));
+    return [name,email,phone,summary,skills,certifications,achievements].filter(Boolean).length + workCount + eduCount;
+  };
+
+  let busy = false;
+  button.addEventListener('click', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (busy) return;
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { status.textContent = 'Please choose your PDF or DOCX resume first.'; return; }
+    if (file.size > 5 * 1024 * 1024) { status.textContent = 'Your file is larger than 5 MB. Please upload a smaller file.'; return; }
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['pdf','docx'].includes(ext)) { status.textContent = 'Only PDF and DOCX files are supported.'; return; }
+    busy = true;
+    button.disabled = true;
+    status.textContent = 'File selected. Starting extraction...';
+    try {
+      let extracted = '';
+      if (ext === 'pdf') {
+        status.textContent = 'Opening PDF and reading its text...';
+        const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+        const pdf = await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+        const pages = [];
+        for (let n=1;n<=pdf.numPages;n++) {
+          status.textContent = 'Reading PDF page ' + n + ' of ' + pdf.numPages + '...';
+          const page = await pdf.getPage(n);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(item=>item.str || '').join(' '));
+        }
+        extracted = pages.join('\\n');
+      } else {
+        status.textContent = 'Opening DOCX and reading its text...';
+        const mammoth = await import('https://esm.sh/mammoth@1.9.0');
+        const result = await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+        extracted = result.value || '';
+      }
+      if (clean(extracted).length < 30) throw new Error('No readable text was found. This may be a scanned/image-only PDF. Please upload a text-based PDF or DOCX.');
+      status.textContent = 'Text extracted. Filling your resume fields...';
+      const count = parseAndFill(extracted);
+      if (!count) {
+        status.textContent = 'Text was read, but CareerPro could not confidently identify the sections. Please use a text-based DOCX or paste the details manually. Your existing fields were not cleared.';
+      } else {
+        status.textContent = 'Extraction finished. ' + count + ' groups of details were filled where recognised. Please review all fields before saving. Profile photos may need to be uploaded separately.';
+      }
+      document.getElementById('resume')?.scrollIntoView({behavior:'smooth',block:'start'});
+    } catch (error) {
+      console.error('CareerPro resume extraction error:', error);
+      status.textContent = 'Extraction failed: ' + (error && error.message ? error.message : 'Unable to read this file. Please try another PDF or DOCX.');
+    } finally {
+      busy = false;
+      button.disabled = false;
+    }
+  }, true);
+})();
+</script>
+
 
 </body>
 </html>
