@@ -259,11 +259,11 @@ function render() {
     const raw = String(val(field) || '').trim();
     const host = $(out);
     const split = raw
-      .split(/\\r?\\n|\\s*\\|\\s*|\\s*[•·▪◦◆]\\s*/g)
-      .map(item => item.replace(/^[-–—\\s]+/, '').trim())
+      .split(/\r?\n|\s*\|\s*|\s*[•·▪◦◆]\s*/g)
+      .map(item => item.replace(/^[-–—\s]+/, '').trim())
       .filter(Boolean);
     const items = kind === 'soft'
-      ? (split.length > 1 ? split : raw.split(/\\s*,\\s*/).map(x => x.trim()).filter(Boolean))
+      ? (split.length > 1 ? split : raw.split(/\s*,\s*/).map(x => x.trim()).filter(Boolean))
       : split;
     if (host) {
       host.innerHTML = items.length
