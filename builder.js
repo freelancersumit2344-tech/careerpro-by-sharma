@@ -123,10 +123,14 @@ function escapeHTML(v) {
 }
 
 
+function normalizeResumeLineBreaks(value) {
+  return String(value ?? '').replace(/\\n/g, '\n').replace(/\r\n?/g, '\n');
+}
+
 function formatResumeText(value) {
-  return escapeHTML(value)
+  return escapeHTML(normalizeResumeLineBreaks(value))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\r?\n/g, '<br>');
+    .replace(/\n/g, '<br>');
 }
 
 function addBoldToolbar(textarea) {
@@ -163,7 +167,10 @@ function initBoldToolbars(root = document) {
 
 function val(id) {
   const e = $(id);
-  return e ? e.value.trim() : '';
+  if (!e) return '';
+  const normalized = normalizeResumeLineBreaks(e.value);
+  if (normalized !== e.value) e.value = normalized;
+  return normalized.trim();
 }
 
 function addEntry(type, values = {}) {
@@ -220,7 +227,7 @@ function entries(id) {
     ? [...h.querySelectorAll('.repeat-card')]
         .map(c => Object.fromEntries(
           [...c.querySelectorAll('[data-key]')]
-            .map(e => [e.dataset.key, e.value.trim()])
+            .map(e => [e.dataset.key, normalizeResumeLineBreaks(e.value).trim()])
         ))
         .filter(x => Object.values(x).some(Boolean))
     : [];
