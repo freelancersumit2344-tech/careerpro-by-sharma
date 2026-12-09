@@ -2352,3 +2352,426 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     padding-bottom: 0 !important;
   }
 }
+
+
+
+/* MASTER REFERENCE FORMAT — supplied two-page Calibri CV */
+#resume.paper.template-executive-photo,
+#resume.paper.template-executive-teal {
+  padding: 22px 24px;
+  color: #202b33;
+  background: #fff;
+  border: 1px solid #d8e0e5;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 9px;
+  line-height: 1.18;
+}
+#resume.paper.template-executive-photo *,
+#resume.paper.template-executive-teal * { font-family: Calibri, Arial, sans-serif; }
+#resume.paper.template-executive-photo .resume-header,
+#resume.paper.template-executive-teal .resume-header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+  min-height: 94px;
+  margin: -22px -24px 12px;
+  padding: 10px 14px;
+  border: 0;
+  background: #16485d;
+  color: #fff;
+}
+#resume.paper.template-executive-photo .header-copy,
+#resume.paper.template-executive-teal .header-copy { min-width: 0; flex: 1; }
+#resume.paper.template-executive-photo .resume-header h1,
+#resume.paper.template-executive-teal .resume-header h1 {
+  margin: 0 0 5px;
+  color: #fff;
+  font: 700 18px/1.1 Calibri, Arial, sans-serif;
+  letter-spacing: .15px;
+  text-transform: uppercase;
+}
+#resume.paper.template-executive-photo .pTitle,
+#resume.paper.template-executive-teal .pTitle {
+  margin: 0 0 8px;
+  color: #fff;
+  font: 400 8.5px/1.22 Calibri, Arial, sans-serif;
+}
+#resume.paper.template-executive-photo .contact,
+#resume.paper.template-executive-teal .contact {
+  color: #fff;
+  font: 400 8px/1.2 Calibri, Arial, sans-serif;
+}
+#resume.paper.template-executive-photo .resume-photo,
+#resume.paper.template-executive-teal .resume-photo {
+  display: none;
+  flex: 0 0 82px;
+  width: 82px;
+  height: 82px;
+  max-width: 82px;
+  max-height: 82px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#resume.paper.template-executive-photo .resume-photo.visible,
+#resume.paper.template-executive-teal .resume-photo.visible { display: block; }
+
+#resume.paper.template-executive-photo .resume-section,
+#resume.paper.template-executive-teal .resume-section { margin: 10px 0; }
+#resume.paper.template-executive-photo .resume-section h3,
+#resume.paper.template-executive-teal .resume-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 6px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid #28333a;
+  color: #26343c;
+  font: 700 11px/1.15 Calibri, Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#resume.paper.template-executive-photo .resume-section h3::before,
+#resume.paper.template-executive-teal .resume-section h3::before {
+  content: "▤";
+  display: inline-block;
+  color: #39464d;
+  font-size: 13px;
+  line-height: 1;
+}
+#resume.paper.template-executive-photo #competencySection h3::before,
+#resume.paper.template-executive-teal #competencySection h3::before { content: "▥"; }
+#resume.paper.template-executive-photo #certificationSection h3::before,
+#resume.paper.template-executive-teal #certificationSection h3::before { content: "♙"; }
+#resume.paper.template-executive-photo #achievementSection h3::before,
+#resume.paper.template-executive-teal #achievementSection h3::before { content: "♜"; }
+#resume.paper.template-executive-photo #timelineSection h3::before,
+#resume.paper.template-executive-teal #timelineSection h3::before { content: "▥"; }
+#resume.paper.template-executive-photo #workExperienceSection h3::before,
+#resume.paper.template-executive-teal #workExperienceSection h3::before { content: "▣"; }
+#resume.paper.template-executive-photo .resume-section p,
+#resume.paper.template-executive-teal .resume-section p { color: #202b33; font-size: 9px; line-height: 1.2; }
+
+#resume.paper.template-executive-photo .resume-summary-list,
+#resume.paper.template-executive-teal .resume-summary-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  margin: 0;
+  padding: 0 0 0 15px;
+  list-style: disc;
+}
+#resume.paper.template-executive-photo .resume-summary-list li,
+#resume.paper.template-executive-teal .resume-summary-list li {
+  padding: 0;
+  margin: 0;
+  color: #202b33;
+  font-size: 8.5px;
+  line-height: 1.18;
+}
+#resume.paper.template-executive-photo .resume-summary-list strong,
+#resume.paper.template-executive-teal .resume-summary-list strong { display: inline; font-size: inherit; color: #111; }
+
+#resume.paper.template-executive-photo #pCompetencies .resume-feature-list,
+#resume.paper.template-executive-teal #pCompetencies .resume-feature-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+}
+#resume.paper.template-executive-photo #pCompetencies li,
+#resume.paper.template-executive-teal #pCompetencies li {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 5px solid #16485d;
+  border-radius: 0;
+  background: transparent;
+  color: #202b33;
+  font-size: 8.5px;
+  line-height: 1.16;
+  overflow-wrap: normal;
+}
+
+#resume.paper.template-executive-photo #pCertifications .resume-feature-list,
+#resume.paper.template-executive-teal #pCertifications .resume-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3,auto);
+  gap: 5px 22px;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+}
+#resume.paper.template-executive-photo #pCertifications li,
+#resume.paper.template-executive-teal #pCertifications li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border: 0;
+  background: transparent;
+  color: #202b33;
+  font-size: 8.5px;
+  line-height: 1.18;
+}
+#resume.paper.template-executive-photo #pCertifications li::before,
+#resume.paper.template-executive-teal #pCertifications li::before {
+  content: "♙";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #51768a;
+  font-size: 12px;
+}
+
+#resume.paper.template-executive-photo #pAchievements .resume-feature-list,
+#resume.paper.template-executive-teal #pAchievements .resume-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: repeat(3,auto);
+  grid-auto-flow: column;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+}
+#resume.paper.template-executive-photo #pAchievements li,
+#resume.paper.template-executive-teal #pAchievements li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  background: transparent;
+  color: #202b33;
+  font-size: 8.5px;
+  line-height: 1.18;
+}
+#resume.paper.template-executive-photo #pAchievements li::before,
+#resume.paper.template-executive-teal #pAchievements li::before {
+  content: "♜";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #222;
+  font-size: 12px;
+}
+
+#resume.paper.template-executive-photo #timelineSection .career-timeline-track,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-track {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0 8px;
+  overflow: visible;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-item,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-item {
+  position: relative;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-date,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-date {
+  display: block;
+  margin: 0 0 2px;
+  padding: 3px 4px;
+  border-radius: 2px;
+  background: #16485d;
+  color: #fff;
+  font-size: 8px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-card,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-height: 54px;
+  height: auto;
+  padding: 5px;
+  border: 2px solid #16485d;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-company-logo,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-company-logo {
+  display: block;
+  width: 100%;
+  max-width: 76px;
+  height: 28px;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  margin: 0 auto;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-company,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-company {
+  color: #1e2e39;
+  font-size: 8px;
+  line-height: 1.12;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#resume.paper.template-executive-photo #timelineSection .career-timeline-item:not(:last-child)::after,
+#resume.paper.template-executive-teal #timelineSection .career-timeline-item:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  z-index: 1;
+  right: -13px;
+  top: 36px;
+  color: #b9c1c5;
+  font-size: 15px;
+}
+
+#resume.paper.template-executive-photo #workExperienceSection,
+#resume.paper.template-executive-teal #workExperienceSection { margin-top: 0; }
+#resume.paper.template-executive-photo #pExperience .entry,
+#resume.paper.template-executive-teal #pExperience .entry { margin: 0 0 5px; }
+#resume.paper.template-executive-photo #pExperience .entry > strong,
+#resume.paper.template-executive-teal #pExperience .entry > strong {
+  display: block;
+  margin: 0 0 2px;
+  padding: 2px 4px;
+  background: #dce6ee;
+  color: #172f42;
+  font-size: 9px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+#resume.paper.template-executive-photo #pExperience .entry .meta,
+#resume.paper.template-executive-teal #pExperience .entry .meta { margin: 0 0 2px; color: #52636e; font-size: 8px; }
+#resume.paper.template-executive-photo #pExperience .entry p,
+#resume.paper.template-executive-teal #pExperience .entry p { font-size: 8.5px; line-height: 1.12; margin: 0; }
+
+#resume.paper.template-executive-photo .resume-bottom-grid,
+#resume.paper.template-executive-teal .resume-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: 18px;
+  align-items: start;
+  margin: 7px 0 0;
+  padding: 0;
+}
+#resume.paper.template-executive-photo .resume-bottom-grid > .resume-section,
+#resume.paper.template-executive-teal .resume-bottom-grid > .resume-section { min-width: 0; margin: 0; }
+#resume.paper.template-executive-photo #pSoftSkills .resume-feature-list,
+#resume.paper.template-executive-teal #pSoftSkills .resume-feature-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 8px;
+  list-style: none;
+}
+#resume.paper.template-executive-photo #pSoftSkills li,
+#resume.paper.template-executive-teal #pSoftSkills li {
+  position: relative;
+  margin: 0;
+  padding: 4px 5px 4px 10px;
+  border: 0;
+  border-left: 2px solid #16485d;
+  background: #e4e7e9;
+  color: #202b33;
+  font-size: 8.5px;
+  line-height: 1.15;
+}
+#resume.paper.template-executive-photo #pEducation .entry,
+#resume.paper.template-executive-teal #pEducation .entry { position: relative; margin: 0 0 10px; padding: 0 0 0 20px; }
+#resume.paper.template-executive-photo #pEducation .entry::before,
+#resume.paper.template-executive-teal #pEducation .entry::before {
+  content: "♜";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #252e33;
+  font-size: 13px;
+}
+#resume.paper.template-executive-photo #pEducation .entry strong,
+#resume.paper.template-executive-teal #pEducation .entry strong { font-size: 8.5px; color: #1e2e39; }
+#resume.paper.template-executive-photo #pEducation .entry .meta,
+#resume.paper.template-executive-teal #pEducation .entry .meta { font-size: 8px; margin: 1px 0; }
+
+@media print {
+  #resume.paper.template-executive-photo,
+  #resume.paper.template-executive-teal {
+    width: 210mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 7mm 7mm 6mm !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-family: Calibri, Arial, sans-serif !important;
+    font-size: 9pt !important;
+    line-height: 1.12 !important;
+  }
+  #resume.paper.template-executive-photo *,
+  #resume.paper.template-executive-teal * { font-family: Calibri, Arial, sans-serif !important; }
+  #resume.paper.template-executive-photo .resume-header,
+  #resume.paper.template-executive-teal .resume-header {
+    min-height: 28mm !important;
+    margin: -7mm -7mm 3mm !important;
+    padding: 3mm 5mm !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume.paper.template-executive-photo .resume-header h1,
+  #resume.paper.template-executive-teal .resume-header h1 { font-size: 18pt !important; }
+  #resume.paper.template-executive-photo .resume-section,
+  #resume.paper.template-executive-teal .resume-section { margin: 2.2mm 0 !important; }
+  #resume.paper.template-executive-photo .resume-section h3,
+  #resume.paper.template-executive-teal .resume-section h3 { font-size: 11pt !important; margin-bottom: 1.4mm !important; }
+  #resume.paper.template-executive-photo .resume-summary-list li,
+  #resume.paper.template-executive-teal .resume-summary-list li { font-size: 8.5pt !important; line-height: 1.12 !important; }
+  #resume.paper.template-executive-photo #pCompetencies li,
+  #resume.paper.template-executive-teal #pCompetencies li,
+  #resume.paper.template-executive-photo #pCertifications li,
+  #resume.paper.template-executive-teal #pCertifications li,
+  #resume.paper.template-executive-photo #pAchievements li,
+  #resume.paper.template-executive-teal #pAchievements li { font-size: 8.5pt !important; }
+  #resume.paper.template-executive-photo #workExperienceSection,
+  #resume.paper.template-executive-teal #workExperienceSection {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+  #resume.paper.template-executive-photo #pExperience .entry,
+  #resume.paper.template-executive-teal #pExperience .entry { margin-bottom: 1.1mm !important; }
+  #resume.paper.template-executive-photo #pExperience .entry p,
+  #resume.paper.template-executive-teal #pExperience .entry p { font-size: 8.5pt !important; line-height: 1.08 !important; }
+  #resume.paper.template-executive-photo .resume-bottom-grid,
+  #resume.paper.template-executive-teal .resume-bottom-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) !important;
+    gap: 5mm !important;
+    margin-top: 2mm !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  #resume.paper.template-executive-photo .resume-bottom-grid > .resume-section,
+  #resume.paper.template-executive-teal .resume-bottom-grid > .resume-section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  #resume.paper.template-executive-photo #pSoftSkills li,
+  #resume.paper.template-executive-teal #pSoftSkills li { font-size: 8.5pt !important; line-height: 1.1 !important; }
+  #resume.paper.template-executive-photo #pEducation .entry,
+  #resume.paper.template-executive-teal #pEducation .entry { margin-bottom: 2mm !important; }
+}
