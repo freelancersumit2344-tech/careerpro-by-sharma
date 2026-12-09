@@ -121,6 +121,45 @@ function escapeHTML(v) {
   }[c]));
 }
 
+
+function formatResumeText(value) {
+  return escapeHTML(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\r?\n/g, '<br>');
+}
+
+function addBoldToolbar(textarea) {
+  if (!textarea || textarea.dataset.boldToolbar === 'true' || !textarea.closest('.editor')) return;
+  if (textarea.id === 'atsJobDescription') return;
+  textarea.dataset.boldToolbar = 'true';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'resume-format-toolbar';
+  const bold = document.createElement('button');
+  bold.type = 'button';
+  bold.className = 'resume-format-bold';
+  bold.innerHTML = '<strong>B</strong>';
+  bold.setAttribute('aria-label', 'Bold selected text');
+  bold.title = 'Bold selected text';
+  bold.addEventListener('click', () => {
+    const start = textarea.selectionStart ?? 0;
+    const end = textarea.selectionEnd ?? start;
+    const selected = textarea.value.slice(start, end);
+    const insertion = selected ? '**' + selected + '**' : '**bold text**';
+    textarea.setRangeText(insertion, start, end, 'select');
+    if (!selected) textarea.setSelectionRange(start + 2, start + 11);
+    textarea.focus();
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const hint = document.createElement('span');
+  hint.textContent = 'Select text and click B to bold';
+  toolbar.append(bold, hint);
+  textarea.insertAdjacentElement('afterend', toolbar);
+}
+
+function initBoldToolbars(root = document) {
+  root.querySelectorAll('.editor textarea:not(#atsJobDescription)').forEach(addBoldToolbar);
+}
+
 function val(id) {
   const e = $(id);
   return e ? e.value.trim() : '';
@@ -168,6 +207,7 @@ function addEntry(type, values = {}) {
   );
 
   host.appendChild(card);
+  initBoldToolbars(card);
   if (exp) wireAIFieldButtons();
   render();
 }
@@ -187,7 +227,7 @@ function entries(id) {
 
 function setText(id, value, placeholder) {
   const e = $(id);
-  if (e) e.textContent = value || placeholder || '';
+  if (e) e.innerHTML = formatResumeText(value || placeholder || '');
 }
 
 function showSection(sectionId, fieldId) {
@@ -268,7 +308,7 @@ function render() {
     if (host) {
       host.innerHTML = items.length
         ? '<ul class="resume-feature-list resume-feature-list--' + kind + '">' +
-          items.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul>'
+          items.map(item => '<li>' + formatResumeText(item) + '</li>').join('') + '</ul>'
         : '';
     }
     showSection(section, field);
@@ -311,7 +351,7 @@ function render() {
   if ($('pExperience')) {
     $('pExperience').innerHTML = ex.length
       ? ex.map(x =>
-          `<div class="entry"><strong>${escapeHTML(x.role)}${x.company ? ' | ' + escapeHTML(x.company) : ''}</strong><div class="meta">${escapeHTML(x.dates)}</div><p>${escapeHTML(x.details)}</p></div>`
+          `<div class="entry"><strong>${escapeHTML(x.role)}${x.company ? ' | ' + escapeHTML(x.company) : ''}</strong><div class="meta">${escapeHTML(x.dates)}</div><p>${formatResumeText(x.details)}</p></div>`
         ).join('')
       : '<p>Add your work experience.</p>';
   }
@@ -319,7 +359,7 @@ function render() {
   if ($('pEducation')) {
     $('pEducation').innerHTML = ed.length
       ? ed.map(x =>
-          `<div class="entry"><strong>${escapeHTML(x.degree)}${x.school ? ' | ' + escapeHTML(x.school) : ''}</strong><div class="meta">${escapeHTML(x.year)}</div><p>${escapeHTML(x.eduDetails)}</p></div>`
+          `<div class="entry"><strong>${escapeHTML(x.degree)}${x.school ? ' | ' + escapeHTML(x.school) : ''}</strong><div class="meta">${escapeHTML(x.year)}</div><p>${formatResumeText(x.eduDetails)}</p></div>`
         ).join('')
       : '<p>Add your education.</p>';
   }
@@ -1558,6 +1598,7 @@ async function runAIResumeSuggestions(){
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initBoldToolbars();
   renderTimelineLogoInputs();
   $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
   document.querySelectorAll('[data-accent-color]').forEach(button => button.addEventListener('click', () => applyAccentColor(button.dataset.accentColor)));
