@@ -1968,3 +1968,90 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+
+/* FINAL PDF FIT AND TYPOGRAPHY REFINEMENT */
+@media print {
+  #resume #workExperienceSection {
+    padding-top: 8mm !important;
+    margin-bottom: 1.5mm !important;
+  }
+
+  #resume #workExperienceSection > h3 {
+    margin-bottom: 1.2mm !important;
+  }
+
+  #resume #pExperience .entry {
+    margin-bottom: 1.15mm !important;
+  }
+
+  #resume #pExperience .entry > strong {
+    margin-bottom: .25mm !important;
+    font-size: 8.4pt !important;
+    line-height: 1.06 !important;
+  }
+
+  #resume #pExperience .entry .meta {
+    margin-bottom: .25mm !important;
+    font-size: 7.6pt !important;
+    line-height: 1.04 !important;
+  }
+
+  #resume #pExperience .entry p,
+  #resume #pExperience .entry li {
+    font-size: 7.55pt !important;
+    line-height: 1.06 !important;
+  }
+
+  #resume #pExperience .entry p {
+    margin: 0 !important;
+  }
+
+  #resume #pExperience .entry ul,
+  #resume #pExperience .entry ol {
+    margin: .3mm 0 0 3.5mm !important;
+    padding: 0 !important;
+  }
+
+  #resume #pExperience .entry li {
+    margin: 0 0 .25mm !important;
+    padding: 0 !important;
+  }
+
+  #resume #pExperience .entry strong,
+  #resume #pExperience .entry .meta {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  #resume .resume-bottom-grid {
+    margin-top: 1mm !important;
+    gap: 5mm !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  #resume .resume-bottom-grid > .resume-section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  #resume #softSkillsSection .resume-feature-list--soft li {
+    font-size: 7.7pt !important;
+    line-height: 1.08 !important;
+  }
+
+  #resume #educationSection .entry {
+    margin-bottom: 1mm !important;
+  }
+
+  #resume #educationSection .entry strong {
+    font-size: 8pt !important;
+  }
+
+  #resume #educationSection .entry .meta,
+  #resume #educationSection .entry p {
+    font-size: 7.5pt !important;
+    line-height: 1.05 !important;
+  }
+}
