@@ -255,15 +255,30 @@ function render() {
 
   setText('pSummary', val('summary'), 'Add your professional summary.');
 
-  for (const [field, out, section] of [
-    ['competencies', 'pCompetencies', 'competencySection'],
-    ['certifications', 'pCertifications', 'certificationSection'],
-    ['achievements', 'pAchievements', 'achievementSection'],
-    ['softSkills', 'pSoftSkills', 'softSkillsSection']
-  ]) {
-    setText(out, val(field));
+  const renderFeatureList = (field, out, section, kind) => {
+    const raw = String(val(field) || '').trim();
+    const host = $(out);
+    const split = raw
+      .split(/\\r?\\n|\\s*\\|\\s*|\\s*[•·▪◦◆]\\s*/g)
+      .map(item => item.replace(/^[-–—\\s]+/, '').trim())
+      .filter(Boolean);
+    const items = kind === 'soft'
+      ? (split.length > 1 ? split : raw.split(/\\s*,\\s*/).map(x => x.trim()).filter(Boolean))
+      : split;
+    if (host) {
+      host.innerHTML = items.length
+        ? '<ul class="resume-feature-list resume-feature-list--' + kind + '">' +
+          items.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul>'
+        : '';
+    }
     showSection(section, field);
-  }
+  };
+
+  renderFeatureList('competencies', 'pCompetencies', 'competencySection', 'competencies');
+  renderFeatureList('certifications', 'pCertifications', 'certificationSection', 'certifications');
+  renderFeatureList('softSkills', 'pSoftSkills', 'softSkillsSection', 'soft'); 
+  setText('pAchievements', val('achievements'));
+  showSection('achievementSection', 'achievements');
 
   const ex = entries('experienceList');
   const ed = entries('educationList');
