@@ -78,7 +78,7 @@ function applyCareerEntitlements() {
   const tier = planTier(careerEntitlements?.planCode);
   document.querySelectorAll('.template').forEach(button => {
     const requiredTier = templateTier[button.dataset.template] ?? 3;
-    const locked = requiredTier > tier;
+    const locked = !isFreeDownloadAdmin && requiredTier > tier;
     button.disabled = locked;
     button.title = locked
       ? (requiredTier === 1 ? 'Included with Starter, Professional and Premium' : requiredTier === 2 ? 'Included with Professional and Premium' : 'Included with Premium')
@@ -1614,8 +1614,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // TEMPLATES
   document.querySelectorAll('.template').forEach(b =>
     b.addEventListener('click', () => {
-      if (b.disabled) {
-        alert('This template is available with Standard and Premium plans.');
+      if (b.disabled && !isFreeDownloadAdmin) {
+        alert('This template is available with a paid Resume Builder plan.');
         return;
       }
       applyAccentColor(selectedAccentColor);
