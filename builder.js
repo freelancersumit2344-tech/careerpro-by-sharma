@@ -1747,6 +1747,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  let html2pdfLoaderPromise = null;
+
+  function loadHtml2Pdf() {
+    if (typeof window.html2pdf === 'function') return Promise.resolve(window.html2pdf);
+    if (html2pdfLoaderPromise) return html2pdfLoaderPromise;
+
+    html2pdfLoaderPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/dist/html2pdf.bundle.min.js';
+      script.async = true;
+      script.onload = () => {
+        if (typeof window.html2pdf === 'function') resolve(window.html2pdf);
+        else reject(new Error('The PDF library loaded but its download function was not available. Please refresh and try again.'));
+      };
+      script.onerror = () => {
+        html2pdfLoaderPromise = null;
+        reject(new Error('Could not load the PDF generator. Check your internet connection and try again.'));
+      };
+      document.head.appendChild(script);
+    });
+
+    return html2pdfLoaderPromise;
+  }
+
   async function downloadResumePDF() {
     const preview = $('resume');
     if (!preview) throw new Error('Resume preview is not ready yet.');
@@ -1780,8 +1804,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
       }));
 
-      const module = await import('https://esm.sh/html2pdf.js@0.10.3');
-      const html2pdf = module.default || module;
+      const html2pdf = await loadHtml2Pdf();
       if (typeof html2pdf !== 'function') {
         throw new Error('The PDF generator could not be loaded. Please refresh and try again.');
       }
