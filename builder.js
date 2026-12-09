@@ -7,6 +7,9 @@ let pdfjsLib = null;
 let currentResumeId = new URLSearchParams(location.search).get('id');
 
 let careerEntitlements = null;
+// Free downloads are enabled only for the verified CareerPro owner/admin account.
+const FREE_DOWNLOAD_ADMIN_USER_IDS = new Set(['e47d174d-321d-4ed6-a263-39953fd96481']);
+let isFreeDownloadAdmin = false;
 let selectedAccentColor = '#1d4d85';
 const defaultAccentColor = '#1d4d85';
 function applyAccentColor(color, updatePicker = true) {
@@ -44,7 +47,8 @@ const planTier = code => {
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { careerEntitlements = null; applyCareerEntitlements(); return; }
+  isFreeDownloadAdmin = !!session?.user?.id && FREE_DOWNLOAD_ADMIN_USER_IDS.has(session.user.id);
+  if (!session) { careerEntitlements = null; isFreeDownloadAdmin = false; applyCareerEntitlements(); return; }
   const { data: subscriptions, error } = await supabase.from('careerpro_subscriptions')
     .select('plan_code,status,access_starts_at,access_ends_at,current_period_start,current_period_end,created_at')
     .eq('user_id', session.user.id)
@@ -87,7 +91,7 @@ function applyCareerEntitlements() {
   }
   const download = $('download');
   if (download) {
-    const allowed = tier >= 1 && careerEntitlements?.pdf_word_download === true;
+    const allowed = isFreeDownloadAdmin || (tier >= 1 && careerEntitlements?.pdf_word_download === true);
     download.disabled = !allowed;
     download.textContent = allowed ? 'Download resume · PDF / Word' : 'PDF / Word download · Membership required';
   }
@@ -1751,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // BUTTONS
   $('download')?.addEventListener('click', async () => {
     const tier = planTier(careerEntitlements?.planCode);
-    if (tier < 1 || careerEntitlements?.pdf_word_download !== true) {
+    if (!isFreeDownloadAdmin && (tier < 1 || careerEntitlements?.pdf_word_download !== true)) {
       alert('PDF and Word downloads are included with active Starter, Professional and Premium memberships. Please sign in and check your active subscription.');
       return;
     }
