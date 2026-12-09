@@ -59,7 +59,7 @@ Deno.serve(async (req: Request) => {
     const supabase = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authorization } } });
     const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData.user) return json({ success: false, error: "Your session is invalid. Please sign in again." }, 401);
-    const isCareerProAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
+    const isAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
     const body = await req.json().catch(() => null);
     if (!body || body.consent_to_ai_processing !== true) return json({ success: false, error: "Please provide consent before AI processing." }, 400);
     const action = ["evaluate_answer","translate_pack"].includes(body.action) ? body.action : "prepare";
@@ -110,11 +110,11 @@ RECENT ANSWER HISTORY: ${JSON.stringify(previous).slice(0, 5000)}`;
     // Check entitlement before calling the AI provider, without consuming a credit.
     const { data: checkRows, error: checkError } = await supabase.rpc("careerpro_check_feature", { p_feature_code: "interview_session" });
     const check = Array.isArray(checkRows) ? checkRows[0] : checkRows;
-    if (!isCareerProAdmin && checkError) {
+    if (!isAdmin && checkError) {
       console.error("Interview entitlement pre-check failed:", checkError);
       return json({ success: false, error: "We couldn't verify your Interview Prep allowance. Please refresh and try again." }, 503);
     }
-    if (!isCareerProAdmin && !check?.allowed) {
+    if (!isAdmin && !check?.allowed) {
       return json({ success: false, error: check?.reason || "You have reached your monthly Interview Prep limit.", code: "INTERVIEW_LIMIT_REACHED", entitlement: check ? { plan_code: check.plan_code, limit: check.feature_limit, used: check.used_count, remaining: check.remaining } : null }, 403);
     }
     // Credit is consumed only after successful AI generation.
@@ -136,7 +136,7 @@ JOB DESCRIPTION: ${safeJD}`;
     // Consume one interview_session credit only after a complete preparation pack is ready.
     const { data: entitlementRows, error: entitlementError } = await supabase.rpc("careerpro_consume_feature", { p_feature_code: "interview_session" });
     const entitlement = Array.isArray(entitlementRows) ? entitlementRows[0] : entitlementRows;
-    if (!isCareerProAdmin && (entitlementError || !entitlement?.allowed)) {
+    if (!isAdmin && (entitlementError || !entitlement?.allowed)) {
       return json({ success: false, error: entitlement?.reason || "Your plan does not include another Interview Preparation session this month." }, 403);
     }
     return json({
