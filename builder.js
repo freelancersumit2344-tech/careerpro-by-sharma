@@ -731,10 +731,10 @@ function parseResumeTextIntoBuilder(text) {
   educationLines.forEach(line => {
     const match = line.match(educationDegreePattern);
     if (!match) return;
-    const degree = match[0].trim().replace(/[|•·\\s]+$/, '');
+    const degree = match[0].trim().replace(/[|•·\s]+$/, '');
     const remainder = line.slice(match.index + match[0].length);
-    const parts = remainder.split(/\\s*\\|\\s*/).map(part =>
-      part.replace(/^[•·○o🏆\\-\\s]+/, '').trim()
+    const parts = remainder.split(/\s*\|\s*/).map(part =>
+      part.replace(/^[•·○o🏆\-\s]+/, '').trim()
     ).filter(Boolean);
     const school = parts.find(part => /\\b(college|university|institute|school|board)\\b/i.test(part)) || '';
     const year = parts.find(part => /\\b(?:19|20)\\d{2}\\b/.test(part)) || '';
