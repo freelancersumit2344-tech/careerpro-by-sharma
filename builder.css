@@ -1680,3 +1680,19 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-bottom: 4px !important;
   }
 }
+
+
+/* Reference resume typography: Calibri-style professional font across all templates */
+#resume,
+#resume *,
+#resume *::before,
+#resume *::after{
+  font-family:Calibri, Carlito, Arial, sans-serif !important;
+}
+#resume .resume-header h1,
+#resume .resume-section h3,
+#resume .entry strong,
+#resume .career-timeline-date,
+#resume .career-timeline-company{
+  font-family:Calibri, Carlito, Arial, sans-serif !important;
+}
