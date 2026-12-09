@@ -1840,3 +1840,16 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 #resume .contact,
 #resume .entry .meta,
 #resume .career-timeline-date { font-size: 9.27pt !important; }
+
+
+/* Match reference CV: give page-two Work Experience heading the same top inset */
+@media print {
+  #resume #workExperienceSection {
+    padding-top: 10mm !important;
+    margin-top: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #resume #workExperienceSection > h3 {
+    margin-top: 0 !important;
+  }
+}
