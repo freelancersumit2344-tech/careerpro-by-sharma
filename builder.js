@@ -1807,13 +1807,33 @@ document.addEventListener('DOMContentLoaded', async () => {
       .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
 
     const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1;overflow:visible;';
-    clone.style.width = '794px';
-    clone.style.maxWidth = '794px';
-    clone.style.minHeight = '0';
-    clone.style.margin = '0';
-    clone.style.boxSizing = 'border-box';
-    clone.style.background = '#fff';
+    wrapper.className = 'careerpro-pdf-export-host';
+    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:1px;background:#fff;z-index:-1;overflow:visible;pointer-events:none;';
+    clone.classList.add('careerpro-pdf-export');
+    clone.style.setProperty('width', '794px', 'important');
+    clone.style.setProperty('max-width', '794px', 'important');
+    clone.style.setProperty('min-width', '794px', 'important');
+    clone.style.setProperty('min-height', '0', 'important');
+    clone.style.setProperty('height', 'auto', 'important');
+    clone.style.setProperty('margin', '0', 'important');
+    clone.style.setProperty('box-sizing', 'border-box', 'important');
+    clone.style.setProperty('background', '#fff', 'important');
+    clone.style.setProperty('position', 'relative', 'important');
+    clone.style.setProperty('left', 'auto', 'important');
+    clone.style.setProperty('top', 'auto', 'important');
+    clone.style.setProperty('transform', 'none', 'important');
+    clone.style.setProperty('zoom', '1', 'important');
+    const exportStyle = document.createElement('style');
+    exportStyle.textContent = `
+      .careerpro-pdf-export{width:794px!important;max-width:794px!important;min-width:794px!important;transform:none!important;zoom:1!important;overflow:visible!important}
+      .careerpro-pdf-export.template-sidebar{display:block!important;grid-template-columns:none!important;column-gap:0!important}
+      .careerpro-pdf-export.template-sidebar .resume-section{grid-column:auto!important;width:100%!important;max-width:100%!important;background:transparent!important;padding:0!important}
+      .careerpro-pdf-export .resume-header{max-width:100%!important;box-sizing:border-box!important}
+      .careerpro-pdf-export .resume-section,.careerpro-pdf-export .entry{max-width:100%!important}
+      .careerpro-pdf-export .resume-section{break-inside:auto!important;page-break-inside:auto!important}
+      .careerpro-pdf-export .entry{break-inside:avoid!important;page-break-inside:avoid!important}
+    `;
+    clone.prepend(exportStyle);
     wrapper.appendChild(clone);
     document.body.appendChild(wrapper);
 
@@ -1841,7 +1861,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           allowTaint: false,
           backgroundColor: '#ffffff',
           logging: false,
-          windowWidth: 794
+          windowWidth: 1200,
+          windowHeight: 1600,
+          scrollX: 0,
+          scrollY: 0
         },
         jsPDF: {
           unit: 'mm',
@@ -1850,8 +1873,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           compress: true
         },
         pagebreak: {
-          mode: ['css', 'legacy'],
-          avoid: ['.resume-header', '.resume-section', '.entry']
+          mode: ['css'],
+          avoid: ['.resume-header', '.entry']
         }
       }).from(clone).save();
     } finally {
