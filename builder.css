@@ -2775,3 +2775,47 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   #resume.paper.template-executive-photo #pEducation .entry,
   #resume.paper.template-executive-teal #pEducation .entry { margin-bottom: 2mm !important; }
 }
+
+
+
+/* Reference format typography adjustment — 10 pt body text */
+@media print {
+  #resume.paper.template-executive-photo,
+  #resume.paper.template-executive-teal {
+    font-size: 10pt !important;
+    line-height: 1.15 !important;
+  }
+  #resume.paper.template-executive-photo .pTitle,
+  #resume.paper.template-executive-teal .pTitle { font-size: 10pt !important; }
+  #resume.paper.template-executive-photo .contact,
+  #resume.paper.template-executive-teal .contact { font-size: 10pt !important; }
+  #resume.paper.template-executive-photo .resume-section p,
+  #resume.paper.template-executive-teal .resume-section p,
+  #resume.paper.template-executive-photo .resume-summary-list li,
+  #resume.paper.template-executive-teal .resume-summary-list li,
+  #resume.paper.template-executive-photo #pCompetencies li,
+  #resume.paper.template-executive-teal #pCompetencies li,
+  #resume.paper.template-executive-photo #pCertifications li,
+  #resume.paper.template-executive-teal #pCertifications li,
+  #resume.paper.template-executive-photo #pAchievements li,
+  #resume.paper.template-executive-teal #pAchievements li,
+  #resume.paper.template-executive-photo #pExperience .entry p,
+  #resume.paper.template-executive-teal #pExperience .entry p,
+  #resume.paper.template-executive-photo #pSoftSkills li,
+  #resume.paper.template-executive-teal #pSoftSkills li,
+  #resume.paper.template-executive-photo #pEducation .entry strong,
+  #resume.paper.template-executive-teal #pEducation .entry strong,
+  #resume.paper.template-executive-photo #pEducation .entry .meta,
+  #resume.paper.template-executive-teal #pEducation .entry .meta,
+  #resume.paper.template-executive-photo #pExperience .entry .meta,
+  #resume.paper.template-executive-teal #pExperience .entry .meta {
+    font-size: 10pt !important;
+    line-height: 1.15 !important;
+  }
+  #resume.paper.template-executive-photo #pExperience .entry > strong,
+  #resume.paper.template-executive-teal #pExperience .entry > strong { font-size: 10pt !important; }
+  #resume.paper.template-executive-photo #timelineSection .career-timeline-date,
+  #resume.paper.template-executive-teal #timelineSection .career-timeline-date,
+  #resume.paper.template-executive-photo #timelineSection .career-timeline-company,
+  #resume.paper.template-executive-teal #timelineSection .career-timeline-company { font-size: 10pt !important; }
+}
