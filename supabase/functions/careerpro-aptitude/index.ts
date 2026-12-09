@@ -21,8 +21,8 @@ Deno.serve(async (req: Request) => {
   const authClient=createClient(url,anon,{global:{headers:{Authorization:"Bearer "+token}}});
   const {data:{user},error:authError}=await authClient.auth.getUser(token);
   if(authError||!user) return json({error:"Your session has expired. Please sign in again."},401);
-  const isCareerProAdmin=user.id==="e47d174d-321d-4ed6-a263-39953fd96481"||String(user.email||"").toLowerCase()==="freelancersumit2344@gmail.com";
   const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+  const isAdmin=user.id==="e47d174d-321d-4ed6-a263-39953fd96481"||(user.email||"").toLowerCase()==="freelancersumit2344@gmail.com";
   try {
     const body=await req.json();
     const action=String(body.action||"status");
@@ -41,13 +41,13 @@ Deno.serve(async (req: Request) => {
     if(priorFreeError) throw priorFreeError;
     const {data:paid,error:paidError}=await db.from("aptitude_paid_access").select("id,access_ends_at,status").eq("user_id",user.id).eq("status","active").gt("access_ends_at",now).order("created_at",{ascending:false}).limit(1).maybeSingle();
     if(paidError) throw paidError;
-    const hasMembership=isCareerProAdmin||Boolean(membership),hasPaid=Boolean(paid),freeAvailable=!claim&&!priorFreeAttempt;
+    const hasMembership=Boolean(membership)||isAdmin,hasPaid=Boolean(paid),freeAvailable=!claim&&!priorFreeAttempt||isAdmin;
     if(action==="status"){
       const {data:history,error:historyError}=await db.from("aptitude_attempts").select("id,category,question_count,score,correct_count,status,access_source,started_at,submitted_at").eq("user_id",user.id).eq("status","completed").order("submitted_at",{ascending:false}).limit(30);
       if(historyError) throw historyError;
       const {data:inProgress,error:inProgressError}=await db.from("aptitude_attempts").select("id,access_source,started_at").eq("user_id",user.id).eq("status","in_progress").maybeSingle();
       if(inProgressError) throw inProgressError;
-      return json({success:true,categories,access:{free_available:freeAvailable,free_used:Boolean(claim||priorFreeAttempt),membership:hasMembership?membership.plan_code:null,paid_access:hasPaid,in_progress:Boolean(inProgress),can_start:freeAvailable||hasMembership||hasPaid||Boolean(inProgress)},history:history||[]});
+      return json({success:true,categories,access:{free_available:freeAvailable,free_used:Boolean(claim||priorFreeAttempt),membership:hasMembership?membership.plan_code:null,paid_access:hasPaid,in_progress:Boolean(inProgress),can_start:isAdmin||freeAvailable||hasMembership||hasPaid||Boolean(inProgress),admin_unlimited:isAdmin},history:history||[]});
     }
     if(action==="start"){
       const count=Number(body.question_count||10);
@@ -61,8 +61,8 @@ Deno.serve(async (req: Request) => {
         const ordered=existing.question_ids.map((id:string)=>qs.find((q:any)=>q.id===id)).filter(Boolean);
         return json({success:true,attempt_id:existing.id,questions:ordered,started_at:existing.started_at,question_count:existing.question_count,resumed:true,access_source:existing.access_source});
       }
-      let source="free";
-      if(!freeAvailable){
+      let source=isAdmin?"admin":"free";
+      if(!isAdmin&&!freeAvailable){
         if(hasMembership) source="membership";
         else if(hasPaid) source="paid_package";
         else return json({success:false,code:"APTITUDE_ACCESS_REQUIRED",error:"Your free aptitude test has been used. Choose a paid aptitude package or activate a CareerPro membership to continue."},403);
