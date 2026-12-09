@@ -166,6 +166,8 @@ Deno.serve(async (req: Request) => {
       }, 401);
     }
 
+    const isCareerProAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
+
     // READ REQUEST
     let requestBody: any;
 
@@ -237,7 +239,7 @@ Deno.serve(async (req: Request) => {
       ? requestBody.job_description.trim().slice(0, 12000)
       : "";
 
-    if (jobDescription) {
+    if (jobDescription && !isCareerProAdmin) {
       const { data: subscription, error: subscriptionError } = await userClient
         .from("careerpro_subscriptions")
         .select("plan_code")
@@ -273,23 +275,28 @@ Deno.serve(async (req: Request) => {
     // Record the completed score and atomically consume exactly one eligible entitlement.
     // This service-role RPC is safe here because the caller was authenticated above
     // and the resume was looked up with both resume_id and authenticated user_id.
-    const { data: entitlement, error: entitlementError } = await admin.rpc(
-      "record_ats_score_check",
-      {
-        p_user_id: authData.user.id,
-        p_score: result.score,
-        p_result: result
+    let entitlement: any = { admin_access: true, unlimited: true };
+    if (!isCareerProAdmin) {
+      const { data: entitlement, error: entitlementError } = await admin.rpc(
+        "record_ats_score_check",
+        {
+          p_user_id: authData.user.id,
+          p_score: result.score,
+          p_result: result
+        }
+      );
+  
+      if (entitlementError || !entitlement?.success) {
+        console.error("ATS entitlement recording failed:", entitlementError?.message || "No entitlement returned.");
+        return json({
+          success: false,
+          error: entitlementError?.message?.includes("used") || entitlementError?.message?.includes("Purchase")
+            ? entitlementError.message
+            : "Your ATS check could not be authorised. Please check your plan or try again."
+        }, 403);
       }
-    );
-
-    if (entitlementError || !entitlement?.success) {
-      console.error("ATS entitlement recording failed:", entitlementError?.message || "No entitlement returned.");
-      return json({
-        success: false,
-        error: entitlementError?.message?.includes("used") || entitlementError?.message?.includes("Purchase")
-          ? entitlementError.message
-          : "Your ATS check could not be authorised. Please check your plan or try again."
-      }, 403);
+  
+  
     }
 
     // SUCCESS RESPONSE
