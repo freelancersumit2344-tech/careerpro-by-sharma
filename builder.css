@@ -343,7 +343,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
  .resume-full-view .paper{padding:28px 22px!important;min-height:700px}
  .resume-full-view .template-row{max-height:180px}
 }
-@media print{.resume-full-view .preview-panel{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;background:#fff!important;padding:0!important}.resume-full-view .template-picker,.resume-full-view .preview-head,.resume-full-view .locked-box,.resume-full-view .download-btn,.resume-full-view .secure-note{display:none!important}}
+
+
 
 
 /* ==========================================================
@@ -452,11 +453,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .paper.template-bold .resume-section h3{border-bottom:2px solid #c49a52!important}
 @media(max-width:900px){.paper{min-height:950px!important;padding:40px 38px!important}.paper.template-modern .resume-header,.paper.template-sidebar .resume-header,.paper.template-fresher .resume-header,.paper.template-creative .resume-header,.paper.template-bold .resume-header,.paper.template-executive-photo .resume-header{margin:-40px -38px 20px!important;padding:25px 38px!important}}
 @media(max-width:560px){.paper{min-height:760px!important;padding:25px 20px!important}.paper.template-minimal,.paper.template-compact,.paper.template-elegant{padding:25px 20px!important}.paper.template-modern .resume-header,.paper.template-sidebar .resume-header,.paper.template-fresher .resume-header,.paper.template-creative .resume-header,.paper.template-bold .resume-header,.paper.template-executive-photo .resume-header{margin:-25px -20px 17px!important;padding:21px 20px!important}.paper .resume-header h1{font-size:22px!important}.paper .resume-section{margin:14px 0!important}}
-@media print{
-  .paper{width:210mm!important;max-width:none!important;min-height:297mm!important;margin:0!important;padding:16mm 17mm!important;box-shadow:none!important;border:0!important}
-  .paper.template-modern .resume-header,.paper.template-sidebar .resume-header,.paper.template-fresher .resume-header,.paper.template-creative .resume-header,.paper.template-bold .resume-header,.paper.template-executive-photo .resume-header{margin:-16mm -17mm 7mm!important;padding:10mm 17mm 7mm!important}
-  .paper.template-sidebar{border-left:3mm solid #1d456c!important}
-}
+
+
 
 
 /* ==========================================================
@@ -562,13 +560,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
  .paper.template-photo .resume-header{grid-template-columns:78px minmax(0,1fr);gap:13px}
  .paper.template-photo .resume-photo{width:76px!important;height:88px!important}
 }
-@media print{
- .paper.template-sidebar{display:grid!important;grid-template-columns:minmax(0,1.62fr) minmax(42mm,.88fr)!important;column-gap:7mm!important}
- .paper.template-sidebar .resume-section:nth-of-type(2),
- .paper.template-sidebar .resume-section:nth-of-type(3),
- .paper.template-sidebar .resume-section:nth-of-type(7),
- .paper.template-sidebar .resume-section:nth-of-type(8){background:#f4f7fa!important}
-}
+
+
 
 
 /* 15 — Executive Teal: inspired by the user's uploaded two-page CV reference */
@@ -593,7 +586,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .paper.template-executive-teal .entry .meta{color:#647a81!important}
 .paper.template-executive-teal .resume-section p{font-size:9px!important;line-height:1.5!important}
 @media(max-width:700px){.paper.template-executive-teal{padding:0 18px 24px!important}.paper.template-executive-teal .resume-header{margin:0 -18px 18px!important;padding:18px!important;grid-template-columns:minmax(0,1fr) 76px}.paper.template-executive-teal .resume-photo{width:70px!important;height:70px!important}.paper.template-executive-teal #competencySection p{column-count:2}}
-@media print{.paper.template-executive-teal{padding:0 10mm 10mm!important}.paper.template-executive-teal .resume-header{margin:0 -10mm 7mm!important;padding:7mm 10mm!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
 
 
 /* Executive Teal typography normalization: keep every section heading consistent */
@@ -636,116 +630,19 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 /* PRINT: output only the resume sheet, never the editor or site chrome */
 
 /* PRINT CLEANUP: remove editor controls from layout so they cannot create blank pages */
-@media print{
-  .top,.intro,.editor,.preview-head,.template-picker,.colour-customizer,
-  .locked-box,.download-btn,.secure-note,footer,
-  .preview-panel > :not(#resume){
-    display:none!important;
-  }
-  .shell{
-    display:block!important;
-    width:210mm!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  .workspace{
-    display:block!important;
-    width:210mm!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  .preview-panel{
-    display:block!important;
-    position:static!important;
-    width:210mm!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    overflow:visible!important;
-  }
-  #resume{
-    position:static!important;
-    display:block!important;
-    width:210mm!important;
-    max-width:none!important;
-    margin:0!important;
-    box-sizing:border-box!important;
-  }
-  #resume .resume-section{
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-  }
-  #resume #educationSection,
-  #resume #softSkillsSection{
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-  }
-}
 
-@page{size:A4;margin:0}
+
+
+
+
 /* Final print isolation: print only the resume, in normal document flow */
-@page{size:A4;margin:10mm}
-@media print{
-  html,body{
-    display:block!important;
-    width:190mm!important;
-    height:auto!important;
-    min-height:0!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:visible!important;
-    background:#fff!important;
-  }
-  body > *{display:none!important}
-  body > main.shell{display:block!important;width:190mm!important;max-width:190mm!important;margin:0!important;padding:0!important}
-  main.shell > *{display:none!important}
-  main.shell > .workspace{display:block!important;width:190mm!important;max-width:190mm!important;margin:0!important;padding:0!important}
-  .workspace > *{display:none!important}
-  .workspace > .preview-panel{display:block!important;position:static!important;inset:auto!important;float:none!important;width:190mm!important;max-width:190mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;box-shadow:none!important}
-  .preview-panel > *{display:none!important}
-  .preview-panel > #resume{display:block!important;position:static!important;inset:auto!important;float:none!important;transform:none!important;zoom:1!important;width:190mm!important;max-width:190mm!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:10mm!important;overflow:visible!important;box-sizing:border-box!important;border:0!important;box-shadow:none!important}
-  #resume,#resume *{visibility:visible!important}
-  #resume .resume-header,#resume .resume-section{break-inside:auto!important;page-break-inside:auto!important}
-  #resume .entry,#resume .career-timeline-item{break-inside:avoid!important;page-break-inside:avoid!important}
-  #careerpro-global-header{display:none!important}
-}
 
-@media print{
-  html,body{width:210mm!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
-  body *{visibility:hidden!important}
-  #resume,#resume *{visibility:visible!important}
-  #resume{
-    position:absolute!important;
-    left:0!important;
-    top:0!important;
-    width:210mm!important;
-    max-width:none!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:16mm 17mm!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    overflow:visible!important;
-    background:#fff!important;
-    color:#202d3b!important;
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-  }
-  #resume .resume-header,
-  #resume .resume-section,
-  #resume .entry{break-inside:avoid!important;page-break-inside:avoid!important}
-  #resume .resume-header{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
-  .paper.template-executive-teal{padding:0 17mm 12mm!important}
-  .paper.template-executive-teal .resume-header{margin:0 -17mm 7mm!important;padding:7mm 17mm!important}
-  .paper.template-executive-teal .resume-photo{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
-}
+
+
+
+
+
+
 
 
 /* Optional profile photo support for every resume design.
@@ -802,7 +699,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 #resume.template-modern .resume-header,#resume.template-executive-teal .resume-header{background:var(--customer-accent,#1d4d85)!important}
 #resume.template-executive .resume-section h3{color:var(--customer-accent,#1d4d85)!important;border-color:var(--customer-accent,#1d4d85)!important}
 @media(max-width:560px){.colour-customizer-copy{display:block}.colour-customizer-copy small{display:block;margin-top:3px}}
-@media print{.colour-customizer{display:none!important}}
+
+
 
 .download-actions{display:flex;gap:10px;align-items:stretch;margin-top:11px}.download-format{min-width:125px;border:1px solid #dce4ee;border-radius:7px;padding:0 12px;background:#fff;color:#243750;font:700 11px "DM Sans",sans-serif}.download-actions .download-btn{flex:1;margin-top:0}@media(max-width:560px){.download-actions{flex-direction:column}.download-format{min-height:42px}}
 
@@ -823,7 +721,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 #resume.template-executive-teal #timelineSection .career-timeline-date{background:#174e60}
 #resume.template-executive-teal #timelineSection .career-timeline-card{border-color:#174e60}
 @media(max-width:600px){#resume .career-timeline-track{gap:22px;padding-bottom:12px}#resume .career-timeline-item{flex-basis:138px}}
-@media print{#resume .career-timeline-track{overflow:visible;flex-wrap:wrap;gap:16px}#resume .career-timeline-item{flex:0 0 29%;page-break-inside:avoid}#resume .career-timeline-item:not(:last-child)::after{right:-15px}}
+
+
 
 
 /* Company logo uploads in the Career Timeline editor and resume preview */
@@ -905,9 +804,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   .paper .resume-feature-list--certifications,
   .paper .resume-feature-list--soft{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media print{
-  .paper .resume-feature-list li{break-inside:avoid}
-}
+
+
 
 
 /* Soft skills panel — reference layout with two-column teal dividers */
@@ -939,9 +837,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 @media(max-width:700px){
   .paper .resume-feature-list--soft{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-@media print{
-  .paper .resume-feature-list--soft{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-}
+
+
 
 
 /* Soft skills horizontal layout */
@@ -1026,13 +923,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 @media(max-width:560px){
   .paper .resume-feature-list--soft{grid-template-columns:1fr!important}
 }
-@media print{
-  .paper #softSkillsSection{break-inside:avoid}
-  .paper .resume-feature-list--soft li{
-    print-color-adjust:exact;
-    -webkit-print-color-adjust:exact;
-  }
-}
+
+
 
 
 /* Core competencies: readable three-column layout, never narrow newspaper columns */
@@ -1090,12 +982,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     gap:10px 14px!important;
   }
 }
-@media print{
-  .paper #competencySection .resume-feature-list--competencies{
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    break-inside:avoid;
-  }
-}
+
+
 
 
 /* Shared structured sections across every resume template */
@@ -1164,11 +1052,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
 }
-@media print{
-  .paper[class*="template-"] #competencySection .resume-feature-list--competencies{
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  }
-}
+
+
 
 
 /* Certifications and career achievements — consistent two-column icon-led layout across all templates */
@@ -1235,10 +1120,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     grid-template-columns:1fr!important;
   }
 }
-@media print{
-  .paper[class*="template-"] #certificationSection,
-  .paper[class*="template-"] #achievementSection{break-inside:avoid}
-}
+
+
 
 
 /* Prevent parent paragraph multi-column rules from splitting achievement grid */
@@ -1325,12 +1208,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   #resume .career-timeline-track{gap:15px!important;padding:8px 2px 10px!important}
   #resume .career-timeline-item{flex-basis:108px!important}
 }
-@media print{
-  #resume .career-timeline-track{gap:10px!important;padding:6px 0 8px!important;overflow:visible!important}
-  #resume .career-timeline-item{flex:0 0 30%!important;padding-top:21px!important}
-  #resume .career-timeline-card{min-height:66px!important;padding:6px!important}
-  #resume .career-timeline-item:not(:last-child)::after{right:-10px!important;top:43px!important}
-}
+
+
 
 
 /* Inline bold formatting controls in resume editor */
@@ -1415,274 +1294,34 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   right:-19px!important;
   font-size:14px!important;
 }
-@media print{
-  #resume #timelineSection .career-timeline-track{gap:14px!important;overflow:visible!important}
-  #resume #timelineSection .career-timeline-item{flex:0 0 29%!important;width:29%!important;min-width:0!important}
-}
+
+
 
 
 /* FINAL OVERRIDE: keep resume in normal print flow and allow sections to split */
-@page{size:A4;margin:10mm}
-@media print{
-  html,body{
-    width:190mm!important;
-    height:auto!important;
-    min-height:0!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:visible!important;
-  }
-  #resume{
-    position:static!important;
-    inset:auto!important;
-    float:none!important;
-    display:block!important;
-    width:190mm!important;
-    max-width:190mm!important;
-    min-width:0!important;
-    height:auto!important;
-    min-height:0!important;
-    margin:0!important;
-    padding:0!important;
-    transform:none!important;
-    overflow:visible!important;
-    box-sizing:border-box!important;
-  }
-  #resume .resume-section,
-  #resume #educationSection,
-  #resume #softSkillsSection,
-  #resume .resume-header{
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-    break-before:auto!important;
-    page-break-before:auto!important;
-    break-after:auto!important;
-    page-break-after:auto!important;
-  }
-  #resume .entry,
-  #resume .resume-feature-list li,
-  #resume .career-timeline-item{
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  #resume #educationSection{margin-top:10px!important}
-}
+
+
+
+
 
 
 /* Pagination fix for timeline and soft skills in browser PDF printing */
-@media print {
-  #resume #timelineSection {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #timelineSection h3 {
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  #resume #softSkillsSection {
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft {
-    display: block !important;
-    column-count: 2 !important;
-    column-gap: 8mm !important;
-    column-fill: auto !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft li {
-    display: block !important;
-    width: 100% !important;
-    min-height: 0 !important;
-    margin: 0 0 5px !important;
-    padding: 6px 8px !important;
-    box-sizing: border-box !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #educationSection {
-    break-before: auto !important;
-    page-break-before: auto !important;
-    margin-top: 8px !important;
-  }
-}
+
+
 
 
 /* Keep resume content safely inset; browser print headers/footers are controlled by Chrome */
-@page { size: A4; margin: 0 !important; }
-@media print {
-  #resume {
-    padding: 10mm !important;
-    box-sizing: border-box !important;
-  }
-}
+
+
+
+
 
 
 /* CAREERPRO FINAL PRINT OVERRIDE: compact, consistent two-page A4 flow */
-@page { size: A4; margin: 0 !important; }
-@media print {
-  html, body {
-    display: block !important;
-    width: 210mm !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    background: #fff !important;
-  }
-  body > * { display: none !important; }
-  body > main.shell {
-    display: block !important;
-    width: 190mm !important;
-    max-width: 190mm !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-  }
-  main.shell > * { display: none !important; }
-  main.shell > .workspace {
-    display: block !important;
-    width: 190mm !important;
-    max-width: 190mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .workspace > * { display: none !important; }
-  .workspace > .preview-panel {
-    display: block !important;
-    position: static !important;
-    width: 190mm !important;
-    max-width: 190mm !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .preview-panel > * { display: none !important; }
-  .preview-panel > #resume {
-    display: block !important;
-    position: static !important;
-    inset: auto !important;
-    float: none !important;
-    transform: none !important;
-    transform-origin: top left !important;
-    zoom: 1 !important;
-    width: 211.111mm !important;
-    max-width: 211.111mm !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 9mm !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    background: #fff !important;
-    color: #202d3b !important;
-  }
-  #resume, #resume * { visibility: visible !important; }
-  #resume .resume-header {
-    margin-bottom: 5mm !important;
-    padding-bottom: 4mm !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume .resume-section {
-    margin-top: 6px !important;
-    margin-bottom: 6px !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume .resume-section h3 {
-    margin-top: 0 !important;
-    margin-bottom: 5px !important;
-    padding-bottom: 3px !important;
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  #resume .entry {
-    margin-bottom: 5px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume p, #resume li {
-    line-height: 1.28 !important;
-  }
-  #resume #timelineSection {
-    margin-top: 5px !important;
-    margin-bottom: 6px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #timelineSection .career-timeline-track {
-    gap: 9px !important;
-    padding: 4px 0 5px !important;
-    overflow: visible !important;
-    flex-wrap: nowrap !important;
-  }
-  #resume #timelineSection .career-timeline-item {
-    flex: 0 0 30% !important;
-    width: 30% !important;
-    min-width: 0 !important;
-    padding-top: 18px !important;
-  }
-  #resume #timelineSection .career-timeline-card {
-    min-height: 82px !important;
-    padding: 5px 6px !important;
-    gap: 3px !important;
-  }
-  #resume #timelineSection .career-timeline-date {
-    font-size: 7px !important;
-    padding: 3px 4px !important;
-  }
-  #resume #timelineSection .career-timeline-company-logo {
-    width: 100px !important;
-    height: 38px !important;
-    max-width: 100% !important;
-    object-fit: contain !important;
-    margin: 0 auto 2px !important;
-  }
-  #resume #softSkillsSection {
-    margin-top: 5px !important;
-    margin-bottom: 5px !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    column-gap: 6px !important;
-    row-gap: 4px !important;
-    column-count: initial !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft li {
-    margin: 0 !important;
-    padding: 4px 6px !important;
-    font-size: 8px !important;
-    line-height: 1.2 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #educationSection {
-    margin-top: 5px !important;
-    margin-bottom: 0 !important;
-    break-before: auto !important;
-    page-break-before: auto !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume #educationSection .entry {
-    margin-bottom: 4px !important;
-  }
-}
+
+
+
+
 
 
 /* Reference resume typography: Calibri-style professional font across all templates */
@@ -1747,84 +1386,15 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   font-size: 9pt !important;
   font-weight: 700 !important;
 }
-@media print {
-  #resume,
-  #resume * {
-    font-family: Calibri, Carlito, Arial, sans-serif !important;
-  }
-  #resume { zoom: 1 !important; }
-}
+
+
 
 
 /* Final PDF parity correction: match the supplied two-page reference */
-@page {
-  size: A4 portrait;
-  margin: 10mm !important;
-}
-@media print {
-  html, body {
-    width: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-  body, body * { visibility: visible !important; }
-  body > * { display: none !important; }
-  body > main.shell {
-    display: block !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  main.shell > * { display: none !important; }
-  main.shell > .workspace {
-    display: block !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .workspace > * { display: none !important; }
-  .workspace > .preview-panel {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    max-width: none !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .preview-panel > * { display: none !important; }
-  .preview-panel > #resume {
-    display: block !important;
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    zoom: 1 !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  #resume, #resume * { visibility: visible !important; }
-  #resume .resume-header,
-  #resume .resume-section,
-  #resume .entry { break-inside: auto !important; page-break-inside: auto !important; }
-  #resume .entry,
-  #resume .career-timeline-item { break-inside: avoid !important; page-break-inside: avoid !important; }
-}
+
+
+
+
 /* Compensate for the browser print compositor's 91.7% text reduction,
    so the resulting PDF uses the same measured point sizes as the reference. */
 #resume { font-size: 9.82pt !important; }
@@ -1846,168 +1416,33 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 
 
 /* Match reference CV: give page-two Work Experience heading the same top inset */
-@media print {
-  #resume #workExperienceSection {
-    padding-top: 10mm !important;
-    margin-top: 0 !important;
-    box-sizing: border-box !important;
-  }
-  #resume #workExperienceSection > h3 {
-    margin-top: 0 !important;
-  }
-}
+
+
 
 
 /* Remove browser print header/footer by reserving zero page margin.
    Keep resume content inset using its own internal padding. */
-@page {
-  size: A4 portrait;
-  margin: 0 !important;
-}
-@media print {
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .preview-panel > #resume {
-    margin: 0 !important;
-    padding: 10mm !important;
-    box-sizing: border-box !important;
-  }
-}
+
+
+
+
 
 
 /* Two-page resume balance: compact experience spacing without reducing typography */
 #resume .resume-bottom-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; align-items: start; }
 #resume .resume-bottom-grid > .resume-section { min-width: 0; margin-top: 0; }
-@media print {
-  #resume .resume-section { margin-top: 3px !important; margin-bottom: 3px !important; }
-  #resume .resume-section h3 { margin-bottom: 4px !important; padding-bottom: 2px !important; }
-  #resume .entry { margin-bottom: 2px !important; }
-  #resume .entry p, #resume p, #resume li { line-height: 1.14 !important; }
-  #resume #pExperience .entry { margin-bottom: 3px !important; }
-  #resume #pExperience .entry p { margin-top: 2px !important; margin-bottom: 2px !important; }
-  #resume .resume-bottom-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) !important;
-    gap: 12px !important;
-    align-items: start !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    width: 100% !important;
-  }
-  #resume .resume-bottom-grid > #softSkillsSection,
-  #resume .resume-bottom-grid > #educationSection {
-    width: auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft {
-    grid-template-columns: 1fr !important;
-    row-gap: 3px !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft li {
-    padding: 3px 5px !important;
-    margin: 0 !important;
-    line-height: 1.15 !important;
-  }
-  #resume #educationSection .entry { margin-bottom: 3px !important; }
-}
+
+
 
 
 /* Final pagination: Soft Skills on page 1; Work Experience and Education on page 2 */
-@media print {
-  #resume #softSkillsSection {
-    display: block !important;
-    width: 100% !important;
-    margin: 4px 0 5px !important;
-    padding: 0 !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    column-gap: 12px !important;
-    row-gap: 3px !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft li {
-    display: block !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 3px 5px !important;
-    font-size: 9.82pt !important;
-    line-height: 1.15 !important;
-    box-sizing: border-box !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #workExperienceSection {
-    break-before: page !important;
-    page-break-before: always !important;
-    padding-top: 10mm !important;
-    margin-top: 0 !important;
-  }
-  #resume #educationSection {
-    display: block !important;
-    width: 100% !important;
-    margin: 5px 0 0 !important;
-    padding: 0 !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  #resume #educationSection .entry {
-    margin: 2px 0 !important;
-    padding: 0 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #educationSection p,
-  #resume #educationSection .entry,
-  #resume #educationSection .entry * {
-    font-size: 9.82pt !important;
-    line-height: 1.15 !important;
-  }
-}
+
+
 
 
 /* Keep all education records together at the end of page two */
-@media print {
-  #resume #educationSection {
-    display: block !important;
-    width: 100% !important;
-    margin-top: 4px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #pEducation {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    column-gap: 14px !important;
-    row-gap: 0 !important;
-    align-items: start !important;
-    width: 100% !important;
-  }
-  #resume #pEducation > .entry {
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 2px 0 !important;
-    font-size: 9.82pt !important;
-    line-height: 1.15 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #pEducation > .entry strong,
-  #resume #pEducation > .entry .meta,
-  #resume #pEducation > .entry p {
-    font-size: 9.82pt !important;
-    line-height: 1.15 !important;
-  }
-}
+
+
 
 
 /* Make uploaded company marks visibly larger, including transparent-padded logo files */
@@ -2025,25 +1460,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   transform-origin:center center!important;
   margin:0 auto 3px!important;
 }
-@media print{
-  #resume #timelineSection .career-timeline-card{
-    min-height:96px!important;
-    height:96px!important;
-    overflow:visible!important;
-    padding:5px 6px!important;
-    gap:4px!important;
-  }
-  #resume #timelineSection .career-timeline-company-logo{
-    width:140px!important;
-    height:48px!important;
-    max-width:none!important;
-    flex:0 0 48px!important;
-    object-fit:contain!important;
-    transform:scale(1.35)!important;
-    transform-origin:center center!important;
-    margin:0 auto 3px!important;
-  }
-}
+
+
 
 
 /* Career Timeline final presentation: company logo, company name and dates only */
@@ -2071,28 +1489,8 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   text-align:center!important;
 }
 #resume #timelineSection .career-timeline-role{display:none!important}
-@media print{
-  #resume #timelineSection .career-timeline-card{
-    min-height:104px!important;
-    height:auto!important;
-    padding:7px 6px!important;
-    gap:5px!important;
-  }
-  #resume #timelineSection .career-timeline-company-logo{
-    width:120px!important;
-    height:54px!important;
-    max-width:100%!important;
-    object-fit:contain!important;
-    transform:none!important;
-    flex:0 0 auto!important;
-    margin:0 auto 2px!important;
-  }
-  #resume #timelineSection .career-timeline-company{
-    font-size:9.82pt!important;
-    line-height:1.15!important;
-  }
-  #resume #timelineSection .career-timeline-role{display:none!important}
-}
+
+
 
 
 /* Sundaram source logo is a square with large white margins: crop those margins in the timeline only */
@@ -2105,58 +1503,13 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   transform:none!important;
   margin:0 auto 2px!important;
 }
-@media print{
-  #resume #timelineSection .career-timeline-item:first-child .career-timeline-company-logo{
-    width:120px!important;
-    height:54px!important;
-    max-width:none!important;
-    object-fit:cover!important;
-    object-position:center center!important;
-    transform:none!important;
-    margin:0 auto 2px!important;
-  }
-}
+
+
 
 
 /* Latest pagination correction: do not force another page after Soft Skills */
-@media print {
-  #resume #workExperienceSection {
-    break-before: auto !important;
-    page-break-before: auto !important;
-    padding-top: 10mm !important;
-    margin-top: 0 !important;
-  }
-  #resume #educationSection {
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-    break-before: auto !important;
-    page-break-before: auto !important;
-  }
-  #resume #pEducation {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  #resume #educationSection .entry {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  #resume #pExperience .entry {
-    margin-bottom: 4px !important;
-  }
-  #resume #pExperience .entry p,
-  #resume #pExperience .entry li {
-    line-height: 1.12 !important;
-  }
-  #resume #timelineSection .career-timeline-item:first-child .career-timeline-company-logo {
-    width: 120px !important;
-    height: 54px !important;
-    object-fit: contain !important;
-    transform: scale(1.9) !important;
-    transform-origin: center center !important;
-    margin: 0 auto 2px !important;
-  }
-}
+
+
 
 
 /* Balanced two-page layout: move Soft Skills to page two and remove heavy skill cards */
@@ -2183,105 +1536,13 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   break-inside:avoid!important;
   page-break-inside:avoid!important;
 }
-@media print{
-  #resume #softSkillsSection{
-    display:block!important;
-    width:100%!important;
-    margin:8px 0 0!important;
-    padding:0!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    column-gap:20px!important;
-    row-gap:6px!important;
-    margin:0!important;
-    padding:0!important;
-    background:transparent!important;
-  }
-  #resume #softSkillsSection .resume-feature-list--soft li{
-    background:transparent!important;
-    border:0!important;
-    border-left:2px solid #2c7880!important;
-    border-radius:0!important;
-    padding:2px 0 2px 7px!important;
-    margin:0!important;
-    font-size:9.82pt!important;
-    line-height:1.25!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-}
+
+
 
 
 /* Final fix for Executive Teal: compact Soft Skills after Education on page two */
-@media print {
-  #resume.paper.template-executive-teal #softSkillsSection,
-  .paper.template-executive-teal #softSkillsSection {
-    display:block!important;
-    position:static!important;
-    float:none!important;
-    width:100%!important;
-    max-width:100%!important;
-    margin:4px 0 0!important;
-    padding:0!important;
-    vertical-align:initial!important;
-    break-before:auto!important;
-    page-break-before:auto!important;
-    break-after:auto!important;
-    page-break-after:auto!important;
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-  }
-  #resume.paper.template-executive-teal #softSkillsSection h3,
-  .paper.template-executive-teal #softSkillsSection h3 {
-    margin:0 0 4px!important;
-    padding:0 0 3px!important;
-  }
-  #resume.paper.template-executive-teal #softSkillsSection p,
-  .paper.template-executive-teal #softSkillsSection p {
-    display:block!important;
-    width:100%!important;
-    padding:0!important;
-    margin:0!important;
-    background:transparent!important;
-    column-count:initial!important;
-  }
-  #resume.paper.template-executive-teal .resume-feature-list--soft,
-  .paper.template-executive-teal .resume-feature-list--soft {
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:2px 14px!important;
-    width:100%!important;
-    margin:0!important;
-    padding:0!important;
-    background:transparent!important;
-  }
-  #resume.paper.template-executive-teal .resume-feature-list--soft li,
-  .paper.template-executive-teal .resume-feature-list--soft li {
-    display:block!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:2px 0 2px 6px!important;
-    background:transparent!important;
-    border:0!important;
-    border-left:2px solid #2c7880!important;
-    border-radius:0!important;
-    line-height:1.18!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  #resume.paper.template-executive-teal #timelineSection .career-timeline-item:first-child .career-timeline-company-logo,
-  .paper.template-executive-teal #timelineSection .career-timeline-item:first-child .career-timeline-company-logo {
-    object-fit:contain!important;
-    object-position:center!important;
-    transform:scale(1.25)!important;
-    overflow:visible!important;
-  }
-}
+
+
 
 
 /* Actual two-page composition: concise Soft Skills beneath timeline on page one */
@@ -2331,118 +1592,379 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   break-inside:avoid!important;
   page-break-inside:avoid!important;
 }
-@media print{
-  #resume.paper #softSkillsSection{
-    margin:4px 0 0!important;
-    break-before:auto!important;
-    page-break-before:auto!important;
-    break-after:auto!important;
-    page-break-after:auto!important;
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-  }
-  #resume.paper .resume-feature-list--soft{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:2px 14px!important;
-  }
-  #resume.paper .resume-feature-list--soft li{
-    font-size:9pt!important;
-    line-height:1.15!important;
-  }
-  #resume.paper #timelineSection .career-timeline-item:first-child .career-timeline-company-logo{
-    width:100px!important;
-    height:48px!important;
-    max-width:100%!important;
-    object-fit:contain!important;
-    object-position:center!important;
-    transform:scale(1.15)!important;
-    margin:0 auto 2px!important;
-  }
-}
+
+
 
 
 /* FINAL Executive Teal pagination override: cancel legacy half-width and forced-page rules */
+
+
+/* CAREERPRO PRINT SYSTEM — one authoritative A4 layout for all 15 templates */
+@page { size: A4 portrait; margin: 0; }
+
 @media print {
-  #resume.paper.template-executive-teal #softSkillsSection {
+  html, body {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .top, .intro, .editor, .preview-head, .template-picker,
+  .colour-customizer, .locked-box, .download-actions, .download-btn,
+  .secure-note, footer, .ai-analyzer, .modal, .toast,
+  .preview-panel > :not(#resume) {
+    display: none !important;
+  }
+
+  .shell, .preview-panel {
+    display: block !important;
+    width: 210mm !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  #resume.paper {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 11mm 13mm 10mm !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    color: #26384f !important;
+    font-family: Calibri, Carlito, Arial, sans-serif !important;
+    font-size: 9pt !important;
+    line-height: 1.18 !important;
+    zoom: 1 !important;
+    transform: none !important;
+  }
+
+  #resume.paper, #resume.paper * {
+    box-sizing: border-box !important;
+    font-family: Calibri, Carlito, Arial, sans-serif !important;
+  }
+
+  #resume .resume-header {
+    margin: 0 0 5mm !important;
+    padding: 0 0 3mm !important;
+    border: 0 !important;
+    border-bottom: 1.2pt solid #174e60 !important;
+    background: #fff !important;
+    color: #26384f !important;
+  }
+
+  #resume .resume-header h1 {
+    margin: 0 0 2mm !important;
+    color: #173f50 !important;
+    font-size: 18pt !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #resume .resume-header .pTitle,
+  #resume .resume-header .contact,
+  #resume .pTitle, #resume .contact {
+    color: #425b68 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #resume .resume-section {
     display: block !important;
     float: none !important;
-    clear: both !important;
+    position: static !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 7px 0 0 !important;
+    margin: 3.2mm 0 !important;
     padding: 0 !important;
-    break-before: auto !important;
-    page-break-before: auto !important;
-    break-after: auto !important;
-    page-break-after: auto !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
     vertical-align: initial !important;
   }
-  #resume.paper.template-executive-teal #softSkillsSection p {
+
+  #resume .resume-section h3 {
     display: block !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    column-count: initial !important;
-  }
-  #resume.paper.template-executive-teal #softSkillsSection .resume-feature-list--soft {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 3px 16px !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #resume.paper.template-executive-teal #softSkillsSection .resume-feature-list--soft li {
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 2px 0 2px 6px !important;
+    margin: 0 0 2mm !important;
+    padding: 0 0 1.2mm !important;
     border: 0 !important;
-    border-left: 2px solid #174e60 !important;
-    background: transparent !important;
-    line-height: 1.2 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+    border-bottom: .7pt solid #a9c0c8 !important;
+    color: #174e60 !important;
+    font-size: 11pt !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    letter-spacing: .2pt !important;
+    text-transform: uppercase !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
-  #resume.paper.template-executive-teal #workExperienceSection {
-    break-before: auto !important;
-    page-break-before: auto !important;
-    margin-top: 8px !important;
+
+  #resume .resume-section p,
+  #resume .resume-section li,
+  #resume .entry p {
+    color: #26384f !important;
+    font-size: 9pt !important;
+    line-height: 1.18 !important;
   }
-  #resume.paper.template-executive-teal .resume-section {
+
+  #resume #profileSummarySection p,
+  #resume #competencySection p,
+  #resume #certificationSection p,
+  #resume #achievementSection p {
+    margin: 0 !important;
+  }
+
+  #resume #workExperienceSection {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+    padding-top: 11mm !important;
+  }
+
+  #resume #pExperience .entry {
+    margin: 0 0 2.4mm !important;
+    padding: 0 !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
   }
-  #resume.paper.template-executive-teal #profileSummarySection,
-  #resume.paper.template-executive-teal #competencySection,
-  #resume.paper.template-executive-teal #certificationSection,
-  #resume.paper.template-executive-teal #achievementSection,
-  #resume.paper.template-executive-teal #timelineSection {
-    margin-top: 8px !important;
-    margin-bottom: 8px !important;
+
+  #resume #pExperience .entry > strong {
+    display: block !important;
+    margin: 0 0 .6mm !important;
+    color: #174e60 !important;
+    font-size: 9.2pt !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
-  #resume.paper.template-executive-teal #timelineSection .career-timeline-track {
-    gap: 10px !important;
-    overflow: visible !important;
+
+  #resume #pExperience .entry .meta,
+  #resume #pEducation .entry .meta {
+    margin: 0 0 .6mm !important;
+    color: #667985 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.12 !important;
   }
-  #resume.paper.template-executive-teal #timelineSection .career-timeline-item {
-    flex: 0 0 30% !important;
-    width: 30% !important;
+
+  #resume #pExperience .entry p {
+    margin: 0 !important;
+    font-size: 9pt !important;
+    line-height: 1.17 !important;
+  }
+
+  #resume #pEducation .entry {
+    margin: 0 0 1.5mm !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #resume #pEducation .entry strong {
+    color: #174e60 !important;
+    font-size: 9pt !important;
+    line-height: 1.15 !important;
+  }
+
+  #resume .resume-bottom-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important;
+    gap: 7mm !important;
+    align-items: start !important;
+    width: 100% !important;
+    margin: 2.5mm 0 0 !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #resume .resume-bottom-grid > .resume-section {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
     min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  #resume.paper.template-executive-teal #timelineSection .career-timeline-card {
+
+  #resume #softSkillsSection .resume-feature-list--soft {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.2mm 3mm !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    list-style: none !important;
+  }
+
+  #resume #softSkillsSection .resume-feature-list--soft li {
+    display: block !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 0 0 1.5mm !important;
+    border: 0 !important;
+    border-left: 1.5pt solid #2b7880 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #26384f !important;
+    font-size: 8.2pt !important;
+    line-height: 1.18 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #resume #educationSection .entry {
+    margin: 0 0 2mm !important;
+  }
+
+  #resume #timelineSection .career-timeline-track {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5mm !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+  }
+
+  #resume #timelineSection .career-timeline-item {
+    display: flex !important;
+    flex-direction: column !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #resume #timelineSection .career-timeline-date {
+    display: block !important;
+    margin: 0 0 1mm !important;
+    padding: 1mm 1.5mm !important;
+    color: #fff !important;
+    background: #174e60 !important;
+    border-radius: 2mm !important;
+    font-size: 8pt !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  #resume #timelineSection .career-timeline-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 27mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    border: .8pt solid #47717d !important;
+    border-radius: 2mm !important;
+    background: #fff !important;
     overflow: hidden !important;
-    min-height: 82px !important;
-    padding: 6px !important;
+    gap: 1mm !important;
   }
-  #resume.paper.template-executive-teal #timelineSection .career-timeline-company-logo {
-    width: 104px !important;
-    height: 42px !important;
-    max-width: 100% !important;
+
+  #resume #timelineSection .career-timeline-company-logo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 38mm !important;
+    height: 14mm !important;
+    min-height: 14mm !important;
     object-fit: contain !important;
+    object-position: center !important;
     transform: none !important;
-    margin: 0 auto 2px !important;
+    margin: 0 auto !important;
   }
+
+  #resume #timelineSection .career-timeline-company {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: #26384f !important;
+    font-size: 8.5pt !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  #resume #timelineSection .career-timeline-item::after {
+    display: none !important;
+  }
+
+  #resume .resume-feature-list {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #resume #competencySection .resume-feature-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2mm 5mm !important;
+    list-style: none !important;
+  }
+
+  #resume #certificationSection .resume-feature-list,
+  #resume #achievementSection .resume-feature-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2mm 6mm !important;
+    list-style: none !important;
+  }
+
+  #resume #competencySection .resume-feature-list li,
+  #resume #certificationSection .resume-feature-list li,
+  #resume #achievementSection .resume-feature-list li {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: #26384f !important;
+    font-size: 9pt !important;
+    line-height: 1.18 !important;
+  }
+
+  #resume .resume-photo {
+    max-width: 28mm !important;
+    max-height: 32mm !important;
+    object-fit: cover !important;
+  }
+
+  #resume .resume-section,
+  #resume .entry,
+  #resume .resume-feature-list li {
+    box-shadow: none !important;
+  }
+
+  a { color: inherit !important; text-decoration: none !important; }
 }
