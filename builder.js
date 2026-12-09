@@ -624,7 +624,7 @@ function extractSection(text, headings) {
     const parts = splitParts(line);
     const normalized = parts.map(normalizeResumeHeading);
     if (!started) {
-      const at = normalized.findIndex(part => wanted.has(part));
+      const at = normalized.findIndex(part => wanted.has(part) || [...wanted].some(heading => part.startsWith(heading + ' ')));
       if (at < 0) continue;
       started = true;
       const remainder = parts.slice(at + 1);
