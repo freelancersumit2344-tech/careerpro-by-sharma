@@ -862,3 +862,36 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 @media print{
   .paper .resume-feature-list--soft{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+
+/* Soft skills horizontal layout */
+.paper .resume-feature-list--soft{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:stretch!important;
+  gap:6px 8px!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  column-count:initial!important;
+}
+.paper .resume-feature-list--soft li{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:5px 9px!important;
+  background:#edf5f4!important;
+  border:0!important;
+  border-bottom:2px solid var(--customer-accent,var(--resume-accent,#187b78))!important;
+  color:#52646a!important;
+  font-size:8.5px!important;
+  line-height:1.35!important;
+  break-inside:avoid;
+}
+.paper .resume-feature-list--soft li::before,
+.paper .resume-feature-list--soft li::after{display:none!important;content:none!important}
