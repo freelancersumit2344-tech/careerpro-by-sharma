@@ -2044,3 +2044,52 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin:0 auto 3px!important;
   }
 }
+
+
+/* Career Timeline final presentation: company logo, company name and dates only */
+#resume #timelineSection .career-timeline-card{
+  min-height:104px!important;
+  height:auto!important;
+  padding:8px 7px!important;
+  gap:6px!important;
+  justify-content:center!important;
+}
+#resume #timelineSection .career-timeline-company-logo{
+  display:block!important;
+  width:120px!important;
+  height:54px!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  margin:0 auto 2px!important;
+}
+#resume #timelineSection .career-timeline-company{
+  font-size:10px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  text-align:center!important;
+}
+#resume #timelineSection .career-timeline-role{display:none!important}
+@media print{
+  #resume #timelineSection .career-timeline-card{
+    min-height:104px!important;
+    height:auto!important;
+    padding:7px 6px!important;
+    gap:5px!important;
+  }
+  #resume #timelineSection .career-timeline-company-logo{
+    width:120px!important;
+    height:54px!important;
+    max-width:100%!important;
+    object-fit:contain!important;
+    transform:none!important;
+    flex:0 0 auto!important;
+    margin:0 auto 2px!important;
+  }
+  #resume #timelineSection .career-timeline-company{
+    font-size:9.82pt!important;
+    line-height:1.15!important;
+  }
+  #resume #timelineSection .career-timeline-role{display:none!important}
+}
