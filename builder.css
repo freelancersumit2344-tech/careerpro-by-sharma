@@ -953,3 +953,66 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     -webkit-print-color-adjust:exact;
   }
 }
+
+
+/* Core competencies: readable three-column layout, never narrow newspaper columns */
+.paper #competencySection,
+.paper #competencySection p{
+  width:100%!important;
+  max-width:100%!important;
+  column-count:1!important;
+  columns:auto!important;
+  column-width:auto!important;
+}
+.paper #competencySection .resume-feature-list--competencies{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  gap:12px 18px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  list-style:none!important;
+  column-count:1!important;
+  columns:auto!important;
+}
+.paper #competencySection .resume-feature-list--competencies li{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  min-width:0!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0 3px 8px!important;
+  color:#344b52!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:9px!important;
+  line-height:1.45!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  white-space:normal!important;
+  border:0!important;
+  break-inside:avoid!important;
+}
+.paper #competencySection .resume-feature-list--competencies li::after{
+  content:""!important;
+  display:block!important;
+  width:32px!important;
+  height:3px!important;
+  margin-top:7px!important;
+  background:var(--customer-accent,var(--resume-accent,#174e60))!important;
+}
+@media(max-width:700px){
+  .paper #competencySection .resume-feature-list--competencies{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px 14px!important;
+  }
+}
+@media print{
+  .paper #competencySection .resume-feature-list--competencies{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    break-inside:avoid;
+  }
+}
