@@ -1808,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const wrapper = document.createElement('div');
     wrapper.className = 'careerpro-pdf-export-host';
-    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:1px;background:#fff;z-index:-1;overflow:visible;pointer-events:none;';
+    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:1px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;';
     clone.classList.add('careerpro-pdf-export');
     clone.style.setProperty('width', '794px', 'important');
     clone.style.setProperty('max-width', '794px', 'important');
