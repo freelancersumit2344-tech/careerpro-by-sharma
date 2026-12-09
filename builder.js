@@ -334,7 +334,7 @@ function render() {
     .map((item, sourceIndex) => ({ ...item, sourceIndex }))
     .sort((a, b) => {
       const startYear = value => {
-        const years = String(value.dates || '').match(/(?:19|20)\\d{2}/g);
+        const years = String(value.dates || '').match(/(?:19|20)\d{2}/g);
         return years ? Number(years[0]) : 9999;
       };
       const yearDiff = startYear(a) - startYear(b);
@@ -350,7 +350,7 @@ function render() {
           return '<div class="career-timeline-item">' +
             '<div class="career-timeline-date">' + escapeHTML(item.dates || 'Date not specified') + '</div>' +
             '<div class="career-timeline-card">' +
-            (timelineLogos[item.sourceIndex] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[timelineItems.indexOf(item)] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
+            (timelineLogos[item.sourceIndex] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[item.sourceIndex] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
             '<div class="career-timeline-company">' + escapeHTML(company) + '</div>' +
             (item.role ? '<div class="career-timeline-role">' + escapeHTML(item.role) + '</div>' : '') +
             '</div></div>';
@@ -745,7 +745,7 @@ function parseResumeTextIntoBuilder(text) {
     .join(', ');
 
   const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
-  const dateRange = new RegExp('^(?:' + month + '\\s+\\d{4}|(?:19|20)\\d{2})\\s*(?:–|-|to)\\s*(?:' + month + '\\s+\\d{4}|(?:19|20)\\d{2}|Present|Current|Till Date)$', 'i');
+  const dateRange = new RegExp('^(?:' + month + '\\s+\\d{4}|(?:19|20)\d{2})\\s*(?:–|-|to)\\s*(?:' + month + '\\s+\\d{4}|(?:19|20)\d{2}|Present|Current|Till Date)$', 'i');
   const roleRows = [];
 
   // Company | Job title followed by a separate date line.
