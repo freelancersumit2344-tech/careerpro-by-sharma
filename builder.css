@@ -2169,3 +2169,20 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     line-height: 1.08 !important;
   }
 }
+
+
+/* Match uploaded two-page reference: Calibri sizing and no forced page break before bottom grid */
+@media print {
+  #resume.paper, #resume.paper * { font-family: Calibri, Arial, sans-serif !important; }
+  #resume.paper { font-size: 9pt !important; line-height: 1.12 !important; }
+  #resume .resume-header h1 { font-size: 18pt !important; }
+  #resume .resume-section h3 { font-size: 11pt !important; }
+  #resume .resume-section p, #resume .resume-section li, #resume .entry p, #resume #pExperience .entry p, #resume #pExperience .entry li { font-size: 9pt !important; line-height: 1.12 !important; }
+  #resume #pExperience .entry .meta, #resume #pEducation .entry .meta { font-size: 8.5pt !important; line-height: 1.08 !important; }
+  #resume #pExperience .entry { margin: 0 0 1mm !important; padding: 0 !important; break-inside: auto !important; page-break-inside: auto !important; }
+  #resume #pExperience .entry > strong { font-size: 9pt !important; line-height: 1.1 !important; margin: 0 0 .3mm !important; }
+  #resume .resume-bottom-grid { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap: 7mm !important; align-items: start !important; width: 100% !important; margin: 2mm 0 0 !important; padding: 0 !important; break-before: auto !important; page-break-before: auto !important; break-after: auto !important; page-break-after: auto !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  #resume .resume-bottom-grid > .resume-section { width: auto !important; min-width: 0 !important; margin: 0 !important; }
+  #resume #softSkillsSection .resume-feature-list--soft li, #resume #educationSection .entry, #resume #educationSection .entry strong, #resume #educationSection .entry p, #resume #educationSection .entry .meta { font-size: 9pt !important; line-height: 1.12 !important; }
+  #resume #workExperienceSection { break-before: page !important; page-break-before: always !important; margin-top: 0 !important; padding-top: 0 !important; }
+}
