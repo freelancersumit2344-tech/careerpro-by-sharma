@@ -1187,3 +1187,67 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   break-inside:avoid!important;
   -webkit-column-break-inside:avoid!important;
 }
+
+
+/* Compact career timeline for every resume template */
+#resume #timelineSection .career-timeline-output{width:100%;max-width:100%;overflow:hidden}
+#resume .career-timeline-track{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:17px!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  padding:9px 3px 12px!important;
+}
+#resume .career-timeline-item{
+  position:relative!important;
+  flex:0 0 116px!important;
+  min-width:0!important;
+  padding-top:23px!important;
+}
+#resume .career-timeline-date{
+  top:0!important;
+  left:0!important;
+  max-width:100%!important;
+  padding:4px 6px!important;
+  border-radius:4px 4px 0 0!important;
+  font-size:8px!important;
+  line-height:1.15!important;
+}
+#resume .career-timeline-card{
+  min-height:72px!important;
+  gap:4px!important;
+  padding:8px 7px!important;
+  border-width:1px!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+#resume .career-timeline-logo{
+  width:24px!important;
+  height:24px!important;
+  font-size:9px!important;
+}
+#resume .career-timeline-company{
+  font-size:9px!important;
+  line-height:1.2!important;
+}
+#resume .career-timeline-role{
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+#resume .career-timeline-item:not(:last-child)::after{
+  top:48px!important;
+  right:-16px!important;
+  font-size:14px!important;
+}
+@media(max-width:600px){
+  #resume .career-timeline-track{gap:15px!important;padding:8px 2px 10px!important}
+  #resume .career-timeline-item{flex-basis:108px!important}
+}
+@media print{
+  #resume .career-timeline-track{gap:10px!important;padding:6px 0 8px!important;overflow:visible!important}
+  #resume .career-timeline-item{flex:0 0 30%!important;padding-top:21px!important}
+  #resume .career-timeline-card{min-height:66px!important;padding:6px!important}
+  #resume .career-timeline-item:not(:last-child)::after{right:-10px!important;top:43px!important}
+}
