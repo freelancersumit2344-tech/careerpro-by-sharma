@@ -1419,3 +1419,51 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   #resume #timelineSection .career-timeline-track{gap:14px!important;overflow:visible!important}
   #resume #timelineSection .career-timeline-item{flex:0 0 29%!important;width:29%!important;min-width:0!important}
 }
+
+
+/* FINAL OVERRIDE: keep resume in normal print flow and allow sections to split */
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{
+    width:190mm!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  #resume{
+    position:static!important;
+    inset:auto!important;
+    float:none!important;
+    display:block!important;
+    width:190mm!important;
+    max-width:190mm!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  #resume .resume-section,
+  #resume #educationSection,
+  #resume #softSkillsSection,
+  #resume .resume-header{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+    break-before:auto!important;
+    page-break-before:auto!important;
+    break-after:auto!important;
+    page-break-after:auto!important;
+  }
+  #resume .entry,
+  #resume .resume-feature-list li,
+  #resume .career-timeline-item{
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  #resume #educationSection{margin-top:10px!important}
+}
