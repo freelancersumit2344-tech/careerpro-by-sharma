@@ -2093,3 +2093,26 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   }
   #resume #timelineSection .career-timeline-role{display:none!important}
 }
+
+
+/* Sundaram source logo is a square with large white margins: crop those margins in the timeline only */
+#resume #timelineSection .career-timeline-item:first-child .career-timeline-company-logo{
+  width:120px!important;
+  height:54px!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:none!important;
+  margin:0 auto 2px!important;
+}
+@media print{
+  #resume #timelineSection .career-timeline-item:first-child .career-timeline-company-logo{
+    width:120px!important;
+    height:54px!important;
+    max-width:none!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    transform:none!important;
+    margin:0 auto 2px!important;
+  }
+}
