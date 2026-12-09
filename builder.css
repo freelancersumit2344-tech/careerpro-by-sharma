@@ -2861,3 +2861,99 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   font-size: 10pt !important;
   line-height: 1.15 !important;
 }
+
+
+
+/* Customer PDF quality correction: use page-one whitespace for Soft Skills; keep Education on page two */
+#resume.paper.template-executive-photo #softSkillsSection,
+#resume.paper.template-executive-teal #softSkillsSection {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  width: 100% !important;
+}
+#resume.paper.template-executive-photo #pSoftSkills .resume-feature-list--soft,
+#resume.paper.template-executive-teal #pSoftSkills .resume-feature-list--soft {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 4px 18px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  list-style: none !important;
+}
+#resume.paper.template-executive-photo #pSoftSkills .resume-feature-list--soft li,
+#resume.paper.template-executive-teal #pSoftSkills .resume-feature-list--soft li {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 3px 5px 3px 9px !important;
+  border: 0 !important;
+  border-left: 2px solid #16485d !important;
+  border-radius: 0 !important;
+  background: #eef2f3 !important;
+  color: #202b33 !important;
+  font-size: 10pt !important;
+  line-height: 1.15 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+#resume.paper.template-executive-photo #educationSection,
+#resume.paper.template-executive-teal #educationSection {
+  width: 100% !important;
+  margin-top: 5mm !important;
+}
+#resume.paper.template-executive-photo #pCertifications .resume-feature-list,
+#resume.paper.template-executive-teal #pCertifications .resume-feature-list,
+#resume.paper.template-executive-photo #pAchievements .resume-feature-list,
+#resume.paper.template-executive-teal #pAchievements .resume-feature-list {
+  list-style: none !important;
+}
+#resume.paper.template-executive-photo #pCertifications li,
+#resume.paper.template-executive-teal #pCertifications li,
+#resume.paper.template-executive-photo #pAchievements li,
+#resume.paper.template-executive-teal #pAchievements li {
+  position: relative !important;
+  padding-left: 18px !important;
+  list-style: none !important;
+}
+#resume.paper.template-executive-photo #pCertifications li::before,
+#resume.paper.template-executive-teal #pCertifications li::before,
+#resume.paper.template-executive-photo #pAchievements li::before,
+#resume.paper.template-executive-teal #pAchievements li::before {
+  left: 0 !important;
+  width: 13px !important;
+  text-align: center !important;
+}
+@media print {
+  #resume.paper.template-executive-photo #softSkillsSection,
+  #resume.paper.template-executive-teal #softSkillsSection {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 2mm !important;
+    margin-bottom: 2mm !important;
+  }
+  #resume.paper.template-executive-photo #pSoftSkills .resume-feature-list--soft,
+  #resume.paper.template-executive-teal #pSoftSkills .resume-feature-list--soft {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 1.2mm 4mm !important;
+  }
+  #resume.paper.template-executive-photo #pSoftSkills .resume-feature-list--soft li,
+  #resume.paper.template-executive-teal #pSoftSkills .resume-feature-list--soft li {
+    font-size: 10pt !important;
+    line-height: 1.12 !important;
+    padding-top: .6mm !important;
+    padding-bottom: .6mm !important;
+  }
+  #resume.paper.template-executive-photo #workExperienceSection,
+  #resume.paper.template-executive-teal #workExperienceSection {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  #resume.paper.template-executive-photo #educationSection,
+  #resume.paper.template-executive-teal #educationSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 3mm !important;
+  }
+}
