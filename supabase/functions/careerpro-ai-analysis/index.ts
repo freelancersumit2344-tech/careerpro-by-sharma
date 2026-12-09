@@ -113,7 +113,7 @@ Deno.serve(async (req: Request) => {
       }, 401);
     }
 
-    const isCareerProAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
+    const isAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
 
     // Validate request body.
     let body: any;
@@ -174,7 +174,7 @@ Deno.serve(async (req: Request) => {
       { p_feature_code: "advanced_ai" }
     );
     const entitlement = Array.isArray(entitlementRows) ? entitlementRows[0] : entitlementRows;
-    if (!isCareerProAdmin && (entitlementError || !entitlement?.allowed)) {
+    if (!isAdmin && (entitlementError || !entitlement?.allowed)) {
       console.warn("CareerPro AI entitlement pre-check denied:", entitlementError?.message || entitlement?.reason || "No entitlement returned.");
       return json({ success: false, error: entitlement?.reason || "CareerPro AI Resume Intelligence is available on the Premium plan." }, 403);
     }
@@ -393,7 +393,7 @@ ${safeJD}
       { p_feature_code: "advanced_ai" }
     );
     const consumed = Array.isArray(consumedRows) ? consumedRows[0] : consumedRows;
-    if (!isCareerProAdmin && (consumeError || !consumed?.allowed)) {
+    if (!isAdmin && (consumeError || !consumed?.allowed)) {
       console.warn("CareerPro AI usage commit failed:", consumeError?.message || consumed?.reason);
       return json({ success: false, error: consumed?.reason || "Your plan allowance changed before the report completed. Please try again." }, 403);
     }
@@ -401,7 +401,7 @@ ${safeJD}
     // Return completed analysis.
     return json({
       success: true,
-      usage: isCareerProAdmin ? { admin_access: true, unlimited: true } : { used: consumed.used_count, remaining: consumed.remaining, limit: consumed.feature_limit },
+      usage: isAdmin ? { admin_access: true, unlimited: true } : { used: consumed.used_count, remaining: consumed.remaining, limit: consumed.feature_limit },
 
       analysis,
 
