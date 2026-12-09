@@ -2116,3 +2116,44 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin:0 auto 2px!important;
   }
 }
+
+
+/* Latest pagination correction: do not force another page after Soft Skills */
+@media print {
+  #resume #workExperienceSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    padding-top: 10mm !important;
+    margin-top: 0 !important;
+  }
+  #resume #educationSection {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  #resume #pEducation {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #resume #educationSection .entry {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume #pExperience .entry {
+    margin-bottom: 4px !important;
+  }
+  #resume #pExperience .entry p,
+  #resume #pExperience .entry li {
+    line-height: 1.12 !important;
+  }
+  #resume #timelineSection .career-timeline-item:first-child .career-timeline-company-logo {
+    width: 120px !important;
+    height: 54px !important;
+    object-fit: contain !important;
+    transform: scale(1.9) !important;
+    transform-origin: center center !important;
+    margin: 0 auto 2px !important;
+  }
+}
