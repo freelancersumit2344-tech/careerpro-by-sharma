@@ -2055,3 +2055,30 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     line-height: 1.05 !important;
   }
 }
+
+
+/* Page two composition: Education and Soft Skills first, work history follows */
+@media print {
+  #resume .resume-bottom-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) !important;
+    gap: 6mm !important;
+    align-items: start !important;
+    width: 100% !important;
+    margin: 0 0 3mm !important;
+    padding: 0 !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  #resume #workExperienceSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
