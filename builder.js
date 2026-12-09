@@ -321,7 +321,7 @@ function render() {
     summaryHost.innerHTML = summaryLines.length
       ? '<ul class="resume-summary-list">' + summaryLines.map(line => {
           const colon = line.indexOf(':');
-          const lead = colon > 0 && colon < 55 ? '<strong>' + escapeHTML(line.slice(0, colon + 1)) + '</strong> ' : '';
+          const lead = colon > 0 && colon < 55 ? '<strong>' + formatResumeText(line.slice(0, colon + 1).replace(/\*\*/g, '')) + '</strong> ' : '';
           const body = colon > 0 && colon < 55 ? line.slice(colon + 1).trim() : line;
           return '<li>' + lead + formatResumeText(body) + '</li>';
         }).join('') + '</ul>'
@@ -335,7 +335,7 @@ function render() {
       .split(/\r?\n|\s*\|\s*|\s*[•·▪◦◆]\s*/g)
       .map(item => item
         .replace(/^[-–—\s]+/, '')
-        .replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\s]+/gu, '')
+        .replace(/^(?:[\p{Extended_Pictographic}\p{Emoji_Presentation}\u{FE0F}\u{200D}]\s*)+/u, '')
         .trim())
       .filter(Boolean);
     const items = kind === 'soft'
