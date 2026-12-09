@@ -828,3 +828,37 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 @media print{
   .paper .resume-feature-list li{break-inside:avoid}
 }
+
+
+/* Soft skills panel — reference layout with two-column teal dividers */
+.paper .resume-feature-list--soft{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0 14px!important;
+  padding:10px!important;
+  margin:0!important;
+  background:#edf5f4!important;
+  column-count:initial!important;
+}
+.paper .resume-feature-list--soft li{
+  display:flex!important;
+  align-items:flex-start!important;
+  min-height:52px;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:9px 8px!important;
+  background:transparent!important;
+  border-left:2px solid var(--customer-accent,var(--resume-accent,#187b78))!important;
+  color:#52646a!important;
+  font-size:8.5px!important;
+  line-height:1.4!important;
+  break-inside:avoid;
+}
+.paper .resume-feature-list--soft li::before,
+.paper .resume-feature-list--soft li::after{display:none!important;content:none!important}
+@media(max-width:700px){
+  .paper .resume-feature-list--soft{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media print{
+  .paper .resume-feature-list--soft{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
