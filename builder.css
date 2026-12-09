@@ -1089,3 +1089,73 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
   }
 }
+
+
+/* Certifications and career achievements — consistent two-column icon-led layout across all templates */
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications,
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:start!important;
+  gap:9px 22px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  list-style:none!important;
+  column-count:1!important;
+  columns:auto!important;
+}
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications li,
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li{
+  position:relative!important;
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:2px 4px 2px 27px!important;
+  color:inherit!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:9px!important;
+  line-height:1.45!important;
+  font-weight:400!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  white-space:normal!important;
+  border:0!important;
+  background:transparent!important;
+  break-inside:avoid!important;
+}
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications li::before{
+  content:"🎓"!important;
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  display:block!important;
+  font-size:15px!important;
+  line-height:1.1!important;
+}
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li::before{
+  content:"🏆"!important;
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  display:block!important;
+  font-size:14px!important;
+  line-height:1.2!important;
+}
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications li::after,
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li::after{
+  display:none!important;
+  content:none!important;
+}
+@media(max-width:560px){
+  .paper[class*="template-"] #certificationSection .resume-feature-list--certifications,
+  .paper[class*="template-"] #achievementSection .resume-feature-list--achievements{
+    grid-template-columns:1fr!important;
+  }
+}
+@media print{
+  .paper[class*="template-"] #certificationSection,
+  .paper[class*="template-"] #achievementSection{break-inside:avoid}
+}
