@@ -1970,3 +1970,38 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     line-height: 1.15 !important;
   }
 }
+
+
+/* Keep all education records together at the end of page two */
+@media print {
+  #resume #educationSection {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume #pEducation {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    width: 100% !important;
+  }
+  #resume #pEducation > .entry {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    font-size: 9.82pt !important;
+    line-height: 1.15 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume #pEducation > .entry strong,
+  #resume #pEducation > .entry .meta,
+  #resume #pEducation > .entry p {
+    font-size: 9.82pt !important;
+    line-height: 1.15 !important;
+  }
+}
