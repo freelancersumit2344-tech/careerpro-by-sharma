@@ -1508,3 +1508,13 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-top: 8px !important;
   }
 }
+
+
+/* Keep resume content safely inset; browser print headers/footers are controlled by Chrome */
+@page { size: A4; margin: 0 !important; }
+@media print {
+  #resume {
+    padding: 10mm !important;
+    box-sizing: border-box !important;
+  }
+}
