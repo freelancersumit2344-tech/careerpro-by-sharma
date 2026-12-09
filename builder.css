@@ -1159,3 +1159,31 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   .paper[class*="template-"] #certificationSection,
   .paper[class*="template-"] #achievementSection{break-inside:avoid}
 }
+
+
+/* Prevent parent paragraph multi-column rules from splitting achievement grid */
+.paper[class*="template-"] #achievementSection,
+.paper[class*="template-"] #achievementSection p{
+  width:100%!important;
+  max-width:100%!important;
+  column-count:1!important;
+  columns:auto!important;
+  column-width:auto!important;
+  column-gap:normal!important;
+  column-fill:auto!important;
+}
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  column-count:1!important;
+  columns:auto!important;
+  column-width:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li{
+  break-inside:avoid!important;
+  -webkit-column-break-inside:avoid!important;
+}
