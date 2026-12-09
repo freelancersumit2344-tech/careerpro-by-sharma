@@ -1751,3 +1751,92 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   }
   #resume { zoom: 1 !important; }
 }
+
+
+/* Final PDF parity correction: match the supplied two-page reference */
+@page {
+  size: A4 portrait;
+  margin: 10mm !important;
+}
+@media print {
+  html, body {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body, body * { visibility: visible !important; }
+  body > * { display: none !important; }
+  body > main.shell {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main.shell > * { display: none !important; }
+  main.shell > .workspace {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .workspace > * { display: none !important; }
+  .workspace > .preview-panel {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .preview-panel > * { display: none !important; }
+  .preview-panel > #resume {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    zoom: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #resume, #resume * { visibility: visible !important; }
+  #resume .resume-header,
+  #resume .resume-section,
+  #resume .entry { break-inside: auto !important; page-break-inside: auto !important; }
+  #resume .entry,
+  #resume .career-timeline-item { break-inside: avoid !important; page-break-inside: avoid !important; }
+}
+/* Compensate for the browser print compositor's 91.7% text reduction,
+   so the resulting PDF uses the same measured point sizes as the reference. */
+#resume { font-size: 9.82pt !important; }
+#resume .resume-header h1 { font-size: 19.64pt !important; line-height: 1.12 !important; }
+#resume .resume-header .pTitle,
+#resume .resume-header .resume-title,
+#resume .resume-header .professional-title { font-size: 9.82pt !important; }
+#resume .resume-section h3 { font-size: 12.0pt !important; }
+#resume .resume-section p,
+#resume .resume-section li,
+#resume .entry p,
+#resume .entry strong,
+#resume .resume-feature-list li,
+#resume .career-timeline-company,
+#resume .career-timeline-role { font-size: 9.82pt !important; }
+#resume .contact,
+#resume .entry .meta,
+#resume .career-timeline-date { font-size: 9.27pt !important; }
