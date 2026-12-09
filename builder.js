@@ -1797,92 +1797,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const preview = $('resume');
     if (!preview) throw new Error('Resume preview is not ready yet.');
 
-    const clone = preview.cloneNode(true);
-    clone.querySelectorAll('button, .copy, [contenteditable="true"]').forEach(node => {
-      if (node.hasAttribute('contenteditable')) node.removeAttribute('contenteditable');
-      if (node.tagName === 'BUTTON') node.remove();
-    });
-
-    const name = (clone.querySelector('.resume-header h1')?.textContent || 'CareerPro Resume')
-      .trim().replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-').slice(0, 55) || 'CareerPro-Resume';
-
-    const wrapper = document.createElement('div');
-    wrapper.className = 'careerpro-pdf-export-host';
-    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:718px;min-height:1px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;';
-    clone.classList.add('careerpro-pdf-export');
-    clone.style.setProperty('width', '718px', 'important');
-    clone.style.setProperty('max-width', '718px', 'important');
-    clone.style.setProperty('min-width', '718px', 'important');
-    clone.style.setProperty('min-height', '0', 'important');
-    clone.style.setProperty('height', 'auto', 'important');
-    clone.style.setProperty('margin', '0', 'important');
-    clone.style.setProperty('box-sizing', 'border-box', 'important');
-    clone.style.setProperty('background', '#fff', 'important');
-    clone.style.setProperty('position', 'relative', 'important');
-    clone.style.setProperty('left', 'auto', 'important');
-    clone.style.setProperty('top', 'auto', 'important');
-    clone.style.setProperty('transform', 'none', 'important');
-    clone.style.setProperty('zoom', '1', 'important');
-    const exportStyle = document.createElement('style');
-    exportStyle.textContent = `
-      .careerpro-pdf-export{display:block!important;width:718px!important;max-width:718px!important;min-width:718px!important;min-height:0!important;height:auto!important;transform:none!important;zoom:1!important;overflow:visible!important;box-sizing:border-box!important}
-      .careerpro-pdf-export.paper{padding:28px 30px!important;margin:0!important;border:0!important;box-shadow:none!important}
-      .careerpro-pdf-export.paper .resume-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;max-width:100%!important;margin:0 0 18px!important;padding:16px 18px!important;box-sizing:border-box!important}
-      .careerpro-pdf-export.paper.template-sidebar{display:block!important;grid-template-columns:none!important;column-gap:0!important;border-left:0!important}
-      .careerpro-pdf-export.paper.template-sidebar .resume-header{background:#edf3fb!important}
-      .careerpro-pdf-export.paper.template-sidebar .resume-section{display:block!important;grid-column:auto!important;width:100%!important;max-width:100%!important;background:transparent!important;padding:0!important}
-      .careerpro-pdf-export .resume-section,.careerpro-pdf-export .entry{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-      .careerpro-pdf-export .resume-section{break-inside:auto!important;page-break-inside:auto!important}
-      .careerpro-pdf-export .entry{break-inside:avoid!important;page-break-inside:avoid!important}
-      .careerpro-pdf-export .career-timeline-track{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:12px!important}
-      .careerpro-pdf-export .career-timeline-item{flex:0 0 30%!important;min-width:0!important;max-width:30%!important;box-sizing:border-box!important}
-    `;
-    clone.prepend(exportStyle);
-    wrapper.appendChild(clone);
-    document.body.appendChild(wrapper);
+    const oldTitle = document.title;
+    const heading = preview.querySelector('.resume-header h1')?.textContent?.trim();
+    if (heading) document.title = heading.replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-') || 'CareerPro-Resume';
 
     try {
-      await Promise.all([...clone.querySelectorAll('img')].map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-        });
-      }));
-
-      const html2pdf = await loadHtml2Pdf();
-      if (typeof html2pdf !== 'function') {
-        throw new Error('The PDF generator could not be loaded. Please refresh and try again.');
-      }
-
-      await html2pdf().set({
-        margin: [10, 10, 10, 10],
-        filename: name + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: '#ffffff',
-          logging: false,
-          windowWidth: 900,
-          windowHeight: 1800,
-          scrollX: 0,
-          scrollY: 0
-        },
-        jsPDF: {
-          unit: 'mm',
-          format: 'a4',
-          orientation: 'portrait',
-          compress: true
-        },
-        pagebreak: {
-          mode: ['css'],
-          avoid: ['.resume-header', '.entry']
-        }
-      }).from(clone).save();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.print();
     } finally {
-      wrapper.remove();
+      setTimeout(() => { document.title = oldTitle; }, 1000);
     }
   }
 
