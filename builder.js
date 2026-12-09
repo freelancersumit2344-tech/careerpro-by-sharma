@@ -677,7 +677,7 @@ function parseResumeTextIntoBuilder(text) {
   const educationDegreePattern = /\b(?:Bachelor of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|Master of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|BBA|B\.?Com\.?|B\.?A\.?|B\.?Sc\.?|M\.?Com\.?|M\.?A\.?|M\.?Sc\.?|MBA|Diploma(?: in [A-Za-z ]+)?|Higher Secondary Certificate|Senior Secondary Certificate|Class\s*(?:10|12)|12th|10th)\b/i;
   const softSkills = softSkillsRaw.split(/\r?\n/).flatMap(line => line.split(/\s{3,}/))
     .map(x => x.replace(/^[•·○o\-🏆\s]+/, '').trim())
-    .filter(x => x && !educationDegreePattern.test(x) && !/^(education|certifications?|soft skills(?:\s*&\s*education)?)$/i.test(x) && !/\b(?:19|20)\d{2}\b/.test(x) && !/\b(?:university|college|school|board)\b/i.test(x))
+    .filter(x => x && !educationDegreePattern.test(x) && !/^(education|certifications?|soft skills(?:\s*(?:&\s*)?education)?)$/i.test(x) && !/\b(?:19|20)\d{2}\b/.test(x) && !/\b(?:university|college|school|board)\b/i.test(x))
     .join(', ');
 
   const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
