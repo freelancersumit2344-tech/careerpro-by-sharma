@@ -731,8 +731,10 @@ function parseResumeTextIntoBuilder(text) {
   educationLines.forEach(line => {
     const match = line.match(educationDegreePattern);
     if (!match) return;
-    const degree = match[0].trim().replace(/[|•·\s]+$/, '');
-    const remainder = line.slice(match.index + match[0].length);
+    const trailing = line.slice(match.index + match[0].length);
+    const abbreviation = trailing.match(/^\s*\((?:B\.?Com\.?|B\.?A\.?|B\.?Sc\.?|M\.?Com\.?|M\.?A\.?|M\.?Sc\.?)\)/i)?.[0] || '';
+    const degree = (match[0] + abbreviation).trim().replace(/[|•·\s]+$/, '');
+    const remainder = trailing.slice(abbreviation.length);
     const parts = remainder.split(/\s*\|\s*/).map(part =>
       part.replace(/^[•·○o🏆\-\s]+/, '').trim()
     ).filter(Boolean);
