@@ -736,8 +736,8 @@ function parseResumeTextIntoBuilder(text) {
     const parts = remainder.split(/\s*\|\s*/).map(part =>
       part.replace(/^[•·○o🏆\-\s]+/, '').trim()
     ).filter(Boolean);
-    const school = parts.find(part => /\\b(college|university|institute|school|board)\\b/i.test(part)) || '';
-    const year = parts.find(part => /\\b(?:19|20)\\d{2}\\b/.test(part)) || '';
+    const school = parts.find(part => /\b(college|university|institute|school|board)\b/i.test(part)) || '';
+    const year = parts.find(part => /\b(?:19|20)\d{2}\b/.test(part)) || '';
     if (!educationEntries.some(item => item.degree.toLowerCase() === degree.toLowerCase())) {
       educationEntries.push({ degree, school, year, eduDetails: '' });
     }
