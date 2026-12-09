@@ -328,20 +328,29 @@ function render() {
     .map(line => line.split('|').map(part => part.trim()).filter(Boolean))
     .filter(parts => parts.length >= 2)
     .map(parts => ({ dates: parts[0], company: parts[1], role: parts[2] || '' }));
-  const timelineItems = timelineRows.length ? timelineRows : ex.map(item => ({
+  const timelineItems = (timelineRows.length ? timelineRows : ex.map(item => ({
     dates: item.dates || '', company: item.company || '', role: item.role || ''
-  })).filter(item => item.dates || item.company || item.role);
+  })).filter(item => item.dates || item.company || item.role))
+    .map((item, sourceIndex) => ({ ...item, sourceIndex }))
+    .sort((a, b) => {
+      const startYear = value => {
+        const years = String(value.dates || '').match(/(?:19|20)\\d{2}/g);
+        return years ? Number(years[0]) : 9999;
+      };
+      const yearDiff = startYear(a) - startYear(b);
+      return yearDiff || a.sourceIndex - b.sourceIndex;
+    });
   const timelineSection = $('timelineSection');
   const timelineOutput = $('pTimeline');
   if (timelineOutput) {
     timelineOutput.innerHTML = timelineItems.length
-      ? '<div class="career-timeline-track">' + timelineItems.map(item => {
+      ? '<div class="career-timeline-track">' + timelineItems.map((item, timelineIndex) => {
           const company = item.company || 'Company';
           const initials = company.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
           return '<div class="career-timeline-item">' +
             '<div class="career-timeline-date">' + escapeHTML(item.dates || 'Date not specified') + '</div>' +
             '<div class="career-timeline-card">' +
-            (timelineLogos[timelineItems.indexOf(item)] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[timelineItems.indexOf(item)] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
+            (timelineLogos[item.sourceIndex] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[timelineItems.indexOf(item)] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
             '<div class="career-timeline-company">' + escapeHTML(company) + '</div>' +
             (item.role ? '<div class="career-timeline-role">' + escapeHTML(item.role) + '</div>' : '') +
             '</div></div>';
