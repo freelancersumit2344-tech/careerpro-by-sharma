@@ -634,6 +634,59 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 
 
 /* PRINT: output only the resume sheet, never the editor or site chrome */
+
+/* PRINT CLEANUP: remove editor controls from layout so they cannot create blank pages */
+@media print{
+  .top,.intro,.editor,.preview-head,.template-picker,.colour-customizer,
+  .locked-box,.download-btn,.secure-note,footer,
+  .preview-panel > :not(#resume){
+    display:none!important;
+  }
+  .shell{
+    display:block!important;
+    width:210mm!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .workspace{
+    display:block!important;
+    width:210mm!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .preview-panel{
+    display:block!important;
+    position:static!important;
+    width:210mm!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  #resume{
+    position:static!important;
+    display:block!important;
+    width:210mm!important;
+    max-width:none!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  #resume .resume-section{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+  #resume #educationSection,
+  #resume #softSkillsSection{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+}
+
 @page{size:A4;margin:0}
 @media print{
   html,body{width:210mm!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
