@@ -1467,3 +1467,44 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   }
   #resume #educationSection{margin-top:10px!important}
 }
+
+
+/* Pagination fix for timeline and soft skills in browser PDF printing */
+@media print {
+  #resume #timelineSection {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume #timelineSection h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  #resume #softSkillsSection {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft {
+    display: block !important;
+    column-count: 2 !important;
+    column-gap: 8mm !important;
+    column-fill: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft li {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 0 5px !important;
+    padding: 6px 8px !important;
+    box-sizing: border-box !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #resume #educationSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    margin-top: 8px !important;
+  }
+}
