@@ -1853,3 +1853,22 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-top: 0 !important;
   }
 }
+
+
+/* Remove browser print header/footer by reserving zero page margin.
+   Keep resume content inset using its own internal padding. */
+@page {
+  size: A4 portrait;
+  margin: 0 !important;
+}
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .preview-panel > #resume {
+    margin: 0 !important;
+    padding: 10mm !important;
+    box-sizing: border-box !important;
+  }
+}
