@@ -759,3 +759,72 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .timeline-logo-file-label{font-size:11px;font-weight:700;color:#1767a9;cursor:pointer}
 .timeline-logo-remove{border:0;background:none;color:#a33b3b;font-size:11px;cursor:pointer}
 #resume .career-timeline-company-logo{display:block;width:88px;height:42px;max-width:100%;object-fit:contain;margin:0 auto 2px}
+
+
+/* Structured resume sections: competencies, certifications and soft skills */
+.paper .resume-feature-list{
+  list-style:none!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px 22px!important;
+  margin:0!important;
+  padding:0!important;
+  column-count:initial!important;
+}
+.paper .resume-feature-list li{
+  position:relative;
+  min-width:0;
+  margin:0!important;
+  padding:0 0 9px!important;
+  color:inherit;
+  font-size:9px!important;
+  line-height:1.45!important;
+  break-inside:avoid;
+}
+.paper .resume-feature-list li::after{
+  content:"";
+  display:block;
+  height:4px;
+  margin-top:7px;
+  background:var(--customer-accent,var(--resume-accent,#174e60));
+  opacity:.9;
+}
+.paper .resume-feature-list--certifications{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px 20px!important;
+}
+.paper .resume-feature-list--certifications li{
+  padding-left:18px!important;
+  padding-bottom:4px!important;
+}
+.paper .resume-feature-list--certifications li::before{
+  content:"✥";
+  position:absolute;
+  left:0;
+  top:0;
+  color:var(--customer-accent,var(--resume-accent,#174e60));
+  font-size:13px;
+  font-weight:700;
+}
+.paper .resume-feature-list--certifications li::after{display:none}
+.paper .resume-feature-list--soft{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 16px!important;
+}
+.paper .resume-feature-list--soft li{
+  padding:5px 8px!important;
+  background:color-mix(in srgb,var(--customer-accent,var(--resume-accent,#174e60)) 8%,white);
+  border-left:3px solid var(--customer-accent,var(--resume-accent,#174e60));
+}
+.paper .resume-feature-list--soft li::after{display:none}
+.paper.template-executive-teal #competencySection p,
+.paper.template-executive-teal #certificationSection p,
+.paper.template-executive-teal #softSkillsSection p{column-count:initial!important}
+@media(max-width:700px){
+  .paper .resume-feature-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paper .resume-feature-list--certifications,
+  .paper .resume-feature-list--soft{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .paper .resume-feature-list li{break-inside:avoid}
+}
