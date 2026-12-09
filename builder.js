@@ -674,10 +674,10 @@ function parseResumeTextIntoBuilder(text) {
   const certifications = extractSection(clean, ['certifications','certificates','licenses','licences']);
   const achievements = extractSection(clean, ['achievements','accomplishments','key achievements','achievements & recognition']);
   const softSkillsRaw = extractSection(clean, ['soft skills','personal skills']);
-  const educationDegreePattern = /\b(?:Bachelor of [A-Za-z ]+|Master of [A-Za-z ]+|BBA|B\.?Com\.?|B\.?A\.?|B\.?Sc\.?|M\.?Com\.?|M\.?A\.?|M\.?Sc\.?|MBA|Diploma(?: in [A-Za-z ]+)?|Higher Secondary Certificate|Senior Secondary Certificate|Class\s*(?:10|12)|12th|10th)\b/i;
+  const educationDegreePattern = /\b(?:Bachelor of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|Master of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|BBA|B\.?Com\.?|B\.?A\.?|B\.?Sc\.?|M\.?Com\.?|M\.?A\.?|M\.?Sc\.?|MBA|Diploma(?: in [A-Za-z ]+)?|Higher Secondary Certificate|Senior Secondary Certificate|Class\s*(?:10|12)|12th|10th)\b/i;
   const softSkills = softSkillsRaw.split(/\r?\n/).flatMap(line => line.split(/\s{3,}/))
     .map(x => x.replace(/^[•·○o\-🏆\s]+/, '').trim())
-    .filter(x => x && !educationDegreePattern.test(x) && !/^(education|certifications?)$/i.test(x))
+    .filter(x => x && !educationDegreePattern.test(x) && !/^(education|certifications?|soft skills(?:\s*&\s*education)?)$/i.test(x) && !/\b(?:19|20)\d{2}\b/.test(x) && !/\b(?:university|college|school|board)\b/i.test(x))
     .join(', ');
 
   const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
@@ -714,13 +714,13 @@ function parseResumeTextIntoBuilder(text) {
       x.role.toLowerCase() === row.role.toLowerCase() && x.dates.toLowerCase() === row.dates.toLowerCase()) === index
   );
 
-  const achievementsStart = lines.findIndex(line => /^achievements(?: & recognition)?$|^education$/i.test(line));
+  const achievementsStart = lines.findIndex(line => /^achievements(?: & recognition)?$|^education$|^soft skills\s*&\s*education$|^soft skills\s+education$/i.test(line));
   const experienceEntries = uniqueRoles.map(row => {
     const nextRole = uniqueRoles.find(other => other.index > row.index);
     const endAt = nextRole ? nextRole.index : (achievementsStart > row.index ? achievementsStart : lines.length);
     const rowAt = row.index;
     const details = lines.slice(rowAt + 1, endAt).filter(line =>
-      line !== row.dates && !headingSet.test(line) &&
+      line !== row.dates && !headingSet.test(line) && !educationDegreePattern.test(line) && !/^soft skills\s*&\s*education$/i.test(line) &&
       !/^(record to report & general ledger|financial reporting & reconciliations|fixed asset accounting & systems|ownership & process improvement)$/i.test(line)
     ).join('\n');
     return { role: row.role, company: row.company, dates: row.dates, details };
@@ -737,7 +737,7 @@ function parseResumeTextIntoBuilder(text) {
       part.replace(/^[•·○o🏆\-\s]+/, '').trim()
     ).filter(Boolean);
     const school = parts.find(part => /\b(college|university|institute|school|board)\b/i.test(part)) || '';
-    const year = parts.find(part => /\b(?:19|20)\d{2}\b/.test(part)) || '';
+    const year = parts.map(part => part.match(/\b(?:19|20)\d{2}\b/)?.[0]).find(Boolean) || '';
     if (!educationEntries.some(item => item.degree.toLowerCase() === degree.toLowerCase())) {
       educationEntries.push({ degree, school, year, eduDetails: '' });
     }
