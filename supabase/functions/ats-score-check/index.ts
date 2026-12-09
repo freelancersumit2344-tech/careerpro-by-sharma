@@ -166,8 +166,6 @@ Deno.serve(async (req: Request) => {
       }, 401);
     }
 
-    const isCareerProAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
-
     // READ REQUEST
     let requestBody: any;
 
@@ -191,6 +189,7 @@ Deno.serve(async (req: Request) => {
 
     // ADMIN CLIENT
     const admin = createClient(url, serviceKey);
+    const isAdmin = authData.user.id === "e47d174d-321d-4ed6-a263-39953fd96481" || String(authData.user.email || "").toLowerCase() === "freelancersumit2344@gmail.com";
 
     // FIND CUSTOMER'S RESUME
     const {
@@ -239,7 +238,7 @@ Deno.serve(async (req: Request) => {
       ? requestBody.job_description.trim().slice(0, 12000)
       : "";
 
-    if (jobDescription && !isCareerProAdmin) {
+    if (jobDescription && !isAdmin) {
       const { data: subscription, error: subscriptionError } = await userClient
         .from("careerpro_subscriptions")
         .select("plan_code")
@@ -276,7 +275,7 @@ Deno.serve(async (req: Request) => {
     // This service-role RPC is safe here because the caller was authenticated above
     // and the resume was looked up with both resume_id and authenticated user_id.
     let entitlement: any = { admin_access: true, unlimited: true };
-    if (!isCareerProAdmin) {
+    if (!isAdmin) {
       const { data: entitlement, error: entitlementError } = await admin.rpc(
         "record_ats_score_check",
         {
