@@ -235,7 +235,6 @@ function renderTimelineLogoInputs() {
 }
 
 function render() {
-  renderTimelineLogoInputs();
   setText('pName', val('name'), 'Your Name');
   setText('pTitle', val('title'), 'Professional Title');
 
@@ -352,6 +351,7 @@ function fill(data = {}) {
   (data.experience || []).forEach(x => addEntry('exp', x));
   (data.education || []).forEach(x => addEntry('edu', x));
 
+  renderTimelineLogoInputs();
   applyAccentColor(data.accentColor || defaultAccentColor);
   const t = data.template || 'classic';
 
@@ -1165,7 +1165,7 @@ function renderAIReport(a) {
 }
 
 // RUN CAREERPRO AI ANALYSIS
-async function runAIAnalysis() {
+async async function runAIAnalysis() {
   const button = $('runAIAnalysis');
   const resultBox = $('aiAnalysisResult');
 
@@ -1563,6 +1563,45 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   $('addExperience')?.addEventListener('click', () => addEntry('exp'));
   $('addEducation')?.addEventListener('click', () => addEntry('edu'));
+
+  // RESET THE CURRENT EDITOR ONLY — this never deletes saved account resumes.
+  $('reset')?.addEventListener('click', () => {
+    const confirmed = window.confirm(
+      'Clear all details currently entered in this builder? This will not delete any resume already saved to your account.'
+    );
+    if (!confirmed) return;
+
+    [
+      'resumeTitle', 'name', 'title', 'email', 'phone', 'location',
+      'summary', 'competencies', 'certifications', 'achievements',
+      'timeline', 'softSkills', 'photo', 'importResumeFile',
+      'aiResumeUpload', 'aiJdUpload', 'aiJdText'
+    ].forEach(id => {
+      const field = $(id);
+      if (field) field.value = '';
+    });
+
+    $('experienceList').innerHTML = '';
+    $('educationList').innerHTML = '';
+    photoData = '';
+    timelineLogos = [];
+
+    document.querySelectorAll('.template').forEach(button => {
+      const active = button.dataset.template === 'classic';
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    const resume = $('resume');
+    if (resume) {
+      [...resume.classList].filter(name => name.startsWith('template-'))
+        .forEach(name => resume.classList.remove(name));
+      resume.classList.add('template-classic');
+    }
+    applyAccentColor(defaultAccentColor);
+    renderTimelineLogoInputs();
+    render();
+    message('The current builder fields have been cleared. Your saved resumes are unchanged.');
+  });
 
   // TEMPLATES
   document.querySelectorAll('.template').forEach(b =>
