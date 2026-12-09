@@ -1251,3 +1251,29 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   #resume .career-timeline-card{min-height:66px!important;padding:6px!important}
   #resume .career-timeline-item:not(:last-child)::after{right:-10px!important;top:43px!important}
 }
+
+
+/* Inline bold formatting controls in resume editor */
+.resume-format-toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:5px 0 10px;
+}
+.resume-format-bold{
+  width:29px;
+  height:27px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #cbd8e6;
+  border-radius:5px;
+  background:#f5f8fc;
+  color:#183b5c;
+  font:700 14px Georgia,serif;
+  cursor:pointer;
+}
+.resume-format-bold:hover{background:#e8f0fa;border-color:#8caac8}
+.resume-format-toolbar span{font-size:10px;color:#8290a3}
+.paper .resume-section strong,
+.paper .entry p strong{font-weight:700;color:inherit}
