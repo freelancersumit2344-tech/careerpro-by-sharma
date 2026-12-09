@@ -315,7 +315,18 @@ function render() {
     'Email · Phone · Location'
   );
 
-  setText('pSummary', val('summary'), 'Add your professional summary.');
+  const summaryHost = $('pSummary');
+  const summaryLines = String(val('summary') || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (summaryHost) {
+    summaryHost.innerHTML = summaryLines.length
+      ? '<ul class="resume-summary-list">' + summaryLines.map(line => {
+          const colon = line.indexOf(':');
+          const lead = colon > 0 && colon < 55 ? '<strong>' + escapeHTML(line.slice(0, colon + 1)) + '</strong> ' : '';
+          const body = colon > 0 && colon < 55 ? line.slice(colon + 1).trim() : line;
+          return '<li>' + lead + formatResumeText(body) + '</li>';
+        }).join('') + '</ul>'
+      : 'Add your professional summary.';
+  }
 
   const renderFeatureList = (field, out, section, kind) => {
     const raw = String(val(field) || '').trim();
