@@ -135,7 +135,7 @@ function formatResumeText(value) {
 
 function addBoldToolbar(textarea) {
   if (!textarea || textarea.dataset.boldToolbar === 'true' || !textarea.closest('.editor')) return;
-  if (textarea.id === 'atsJobDescription') return;
+  if (textarea.id === 'atsJobDescription' || textarea.id === 'timeline') return;
   textarea.dataset.boldToolbar = 'true';
   const toolbar = document.createElement('div');
   toolbar.className = 'resume-format-toolbar';
@@ -159,6 +159,20 @@ function addBoldToolbar(textarea) {
   hint.textContent = 'Select text and click B to bold';
   toolbar.append(bold, hint);
   textarea.insertAdjacentElement('afterend', toolbar);
+}
+
+function cleanupTimelineLiteralMarkers() {
+  const field = $('timeline');
+  const label = field?.closest('label');
+  if (!label) return;
+  [...label.childNodes].forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === '\\n') {
+      node.remove();
+    }
+  });
+  if (field && /\\\\n/.test(field.value)) {
+    field.value = normalizeResumeLineBreaks(field.value);
+  }
 }
 
 function initBoldToolbars(root = document) {
@@ -1615,6 +1629,7 @@ async function runAIResumeSuggestions(){
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  cleanupTimelineLiteralMarkers();
   initBoldToolbars();
   renderTimelineLogoInputs();
   $('timeline')?.addEventListener('input', () => { renderTimelineLogoInputs(); render(); });
