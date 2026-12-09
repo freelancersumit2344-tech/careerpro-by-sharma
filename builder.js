@@ -9,6 +9,7 @@ let currentResumeId = new URLSearchParams(location.search).get('id');
 let careerEntitlements = null;
 // Free downloads are enabled only for the verified CareerPro owner/admin account.
 const FREE_DOWNLOAD_ADMIN_USER_IDS = new Set(['e47d174d-321d-4ed6-a263-39953fd96481']);
+const FREE_DOWNLOAD_ADMIN_EMAILS = new Set(['freelancersumit2344@gmail.com']);
 let isFreeDownloadAdmin = false;
 let selectedAccentColor = '#1d4d85';
 const defaultAccentColor = '#1d4d85';
@@ -47,7 +48,10 @@ const planTier = code => {
 
 async function loadCareerEntitlements() {
   const { data: { session } } = await supabase.auth.getSession();
-  isFreeDownloadAdmin = !!session?.user?.id && FREE_DOWNLOAD_ADMIN_USER_IDS.has(session.user.id);
+  isFreeDownloadAdmin = !!session?.user && (
+    FREE_DOWNLOAD_ADMIN_USER_IDS.has(session.user.id) ||
+    FREE_DOWNLOAD_ADMIN_EMAILS.has(String(session.user.email || '').trim().toLowerCase())
+  );
   if (!session) { careerEntitlements = null; isFreeDownloadAdmin = false; applyCareerEntitlements(); return; }
   const { data: subscriptions, error } = await supabase.from('careerpro_subscriptions')
     .select('plan_code,status,access_starts_at,access_ends_at,current_period_start,current_period_end,created_at')
