@@ -2008,3 +2008,39 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     line-height: 1.15 !important;
   }
 }
+
+
+/* Make uploaded company marks visibly larger, including transparent-padded logo files */
+#resume #timelineSection .career-timeline-card{
+  min-height:96px!important;
+  overflow:visible!important;
+}
+#resume #timelineSection .career-timeline-company-logo{
+  width:140px!important;
+  height:48px!important;
+  max-width:none!important;
+  flex:0 0 48px!important;
+  object-fit:contain!important;
+  transform:scale(1.35)!important;
+  transform-origin:center center!important;
+  margin:0 auto 3px!important;
+}
+@media print{
+  #resume #timelineSection .career-timeline-card{
+    min-height:96px!important;
+    height:96px!important;
+    overflow:visible!important;
+    padding:5px 6px!important;
+    gap:4px!important;
+  }
+  #resume #timelineSection .career-timeline-company-logo{
+    width:140px!important;
+    height:48px!important;
+    max-width:none!important;
+    flex:0 0 48px!important;
+    object-fit:contain!important;
+    transform:scale(1.35)!important;
+    transform-origin:center center!important;
+    margin:0 auto 3px!important;
+  }
+}
