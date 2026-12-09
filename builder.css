@@ -1571,7 +1571,7 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     float: none !important;
     transform: none !important;
     transform-origin: top left !important;
-    zoom: 0.90 !important;
+    zoom: 1 !important;
     width: 211.111mm !important;
     max-width: 211.111mm !important;
     min-width: 0 !important;
@@ -1695,4 +1695,59 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 #resume .career-timeline-date,
 #resume .career-timeline-company{
   font-family:Calibri, Carlito, Arial, sans-serif !important;
+}
+
+
+/* Exact typography measured from SumitKumarSharmaV1_ProfessionalPhoto(10).pdf */
+#resume,
+#resume * {
+  font-family: Calibri, Carlito, Arial, sans-serif !important;
+}
+#resume {
+  font-size: 9pt !important;
+}
+#resume .resume-header h1 {
+  font-size: 18pt !important;
+  line-height: 1.12 !important;
+  font-weight: 700 !important;
+}
+#resume .resume-header .pTitle,
+#resume .resume-header .resume-title,
+#resume .resume-header .professional-title {
+  font-size: 9pt !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+}
+#resume .resume-header .contact,
+#resume .contact,
+#resume .entry .meta,
+#resume .career-timeline-date {
+  font-size: 8.5pt !important;
+  line-height: 1.25 !important;
+}
+#resume .resume-section h3 {
+  font-size: 11pt !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+#resume .resume-section p,
+#resume .resume-section li,
+#resume .entry p,
+#resume .resume-feature-list li,
+#resume .career-timeline-company,
+#resume .career-timeline-role {
+  font-size: 9pt !important;
+  line-height: 1.25 !important;
+}
+#resume .entry strong,
+#resume .resume-section strong {
+  font-size: 9pt !important;
+  font-weight: 700 !important;
+}
+@media print {
+  #resume,
+  #resume * {
+    font-family: Calibri, Carlito, Arial, sans-serif !important;
+  }
+  #resume { zoom: 1 !important; }
 }
