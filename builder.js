@@ -75,7 +75,7 @@ async function loadCareerEntitlements() {
 }
 
 function applyCareerEntitlements() {
-  const tier = planTier(careerEntitlements?.planCode);
+  const tier = isFreeDownloadAdmin ? 3 : planTier(careerEntitlements?.planCode);
   document.querySelectorAll('.template').forEach(button => {
     const requiredTier = templateTier[button.dataset.template] ?? 3;
     const locked = !isFreeDownloadAdmin && requiredTier > tier;
@@ -88,7 +88,7 @@ function applyCareerEntitlements() {
   });
   const fullViewButton = $('fullViewButton');
   if (fullViewButton) {
-    const allowed = tier >= 1;
+    const allowed = isFreeDownloadAdmin || tier >= 1;
     fullViewButton.disabled = !allowed;
     fullViewButton.title = allowed ? 'Open an expanded live resume preview' : 'Full view is available with an active membership';
     fullViewButton.textContent = allowed ? '⛶ Full View' : '⛶ Full View · Paid';
@@ -102,6 +102,7 @@ function applyCareerEntitlements() {
 }
 
 async function consumeCareerFeature(featureCode) {
+  if (isFreeDownloadAdmin) return { allowed: true, used_count: 0, remaining: 999999, feature_limit: 999999, admin_access: true };
   const { data, error } = await supabase.rpc('careerpro_consume_feature', { p_feature_code: featureCode });
   if (error) throw new Error('Plan usage check is not available yet. Please try again later.');
   const result = Array.isArray(data) ? data[0] : data;
@@ -1717,7 +1718,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // PAID CUSTOMER FULL VIEW
   const fullViewButton = $('fullViewButton');
   fullViewButton?.addEventListener('click', () => {
-    if (planTier(careerEntitlements?.planCode) < 1) {
+    if (!isFreeDownloadAdmin && planTier(careerEntitlements?.planCode) < 1) {
       alert('Full View is available with an active Starter, Professional or Premium membership. Please check your plan.');
       return;
     }
