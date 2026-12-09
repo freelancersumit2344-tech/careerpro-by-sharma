@@ -1808,11 +1808,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const wrapper = document.createElement('div');
     wrapper.className = 'careerpro-pdf-export-host';
-    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:1px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;';
+    wrapper.style.cssText = 'position:fixed;left:0;top:0;width:718px;min-height:1px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;';
     clone.classList.add('careerpro-pdf-export');
-    clone.style.setProperty('width', '794px', 'important');
-    clone.style.setProperty('max-width', '794px', 'important');
-    clone.style.setProperty('min-width', '794px', 'important');
+    clone.style.setProperty('width', '718px', 'important');
+    clone.style.setProperty('max-width', '718px', 'important');
+    clone.style.setProperty('min-width', '718px', 'important');
     clone.style.setProperty('min-height', '0', 'important');
     clone.style.setProperty('height', 'auto', 'important');
     clone.style.setProperty('margin', '0', 'important');
@@ -1825,13 +1825,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     clone.style.setProperty('zoom', '1', 'important');
     const exportStyle = document.createElement('style');
     exportStyle.textContent = `
-      .careerpro-pdf-export{width:794px!important;max-width:794px!important;min-width:794px!important;transform:none!important;zoom:1!important;overflow:visible!important}
-      .careerpro-pdf-export.template-sidebar{display:block!important;grid-template-columns:none!important;column-gap:0!important}
-      .careerpro-pdf-export.template-sidebar .resume-section{grid-column:auto!important;width:100%!important;max-width:100%!important;background:transparent!important;padding:0!important}
-      .careerpro-pdf-export .resume-header{max-width:100%!important;box-sizing:border-box!important}
-      .careerpro-pdf-export .resume-section,.careerpro-pdf-export .entry{max-width:100%!important}
+      .careerpro-pdf-export{display:block!important;width:718px!important;max-width:718px!important;min-width:718px!important;min-height:0!important;height:auto!important;transform:none!important;zoom:1!important;overflow:visible!important;box-sizing:border-box!important}
+      .careerpro-pdf-export.paper{padding:28px 30px!important;margin:0!important;border:0!important;box-shadow:none!important}
+      .careerpro-pdf-export.paper .resume-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;max-width:100%!important;margin:0 0 18px!important;padding:16px 18px!important;box-sizing:border-box!important}
+      .careerpro-pdf-export.paper.template-sidebar{display:block!important;grid-template-columns:none!important;column-gap:0!important;border-left:0!important}
+      .careerpro-pdf-export.paper.template-sidebar .resume-header{background:#edf3fb!important}
+      .careerpro-pdf-export.paper.template-sidebar .resume-section{display:block!important;grid-column:auto!important;width:100%!important;max-width:100%!important;background:transparent!important;padding:0!important}
+      .careerpro-pdf-export .resume-section,.careerpro-pdf-export .entry{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
       .careerpro-pdf-export .resume-section{break-inside:auto!important;page-break-inside:auto!important}
       .careerpro-pdf-export .entry{break-inside:avoid!important;page-break-inside:avoid!important}
+      .careerpro-pdf-export .career-timeline-track{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:12px!important}
+      .careerpro-pdf-export .career-timeline-item{flex:0 0 30%!important;min-width:0!important;max-width:30%!important;box-sizing:border-box!important}
     `;
     clone.prepend(exportStyle);
     wrapper.appendChild(clone);
@@ -1861,8 +1865,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           allowTaint: false,
           backgroundColor: '#ffffff',
           logging: false,
-          windowWidth: 1200,
-          windowHeight: 1600,
+          windowWidth: 900,
+          windowHeight: 1800,
           scrollX: 0,
           scrollY: 0
         },
