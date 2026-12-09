@@ -322,7 +322,10 @@ function render() {
     const host = $(out);
     const split = raw
       .split(/\r?\n|\s*\|\s*|\s*[•·▪◦◆]\s*/g)
-      .map(item => item.replace(/^[-–—\s]+/, '').trim())
+      .map(item => item
+        .replace(/^[-–—\s]+/, '')
+        .replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\s]+/gu, '')
+        .trim())
       .filter(Boolean);
     const items = kind === 'soft'
       ? (split.length > 1 ? split : raw.split(/\s*,\s*/).map(x => x.trim()).filter(Boolean))
