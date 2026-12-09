@@ -2157,3 +2157,60 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin: 0 auto 2px !important;
   }
 }
+
+
+/* Balanced two-page layout: move Soft Skills to page two and remove heavy skill cards */
+#resume #softSkillsSection .resume-feature-list--soft{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:22px!important;
+  row-gap:7px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+#resume #softSkillsSection .resume-feature-list--soft li{
+  display:block!important;
+  background:transparent!important;
+  border:0!important;
+  border-left:2px solid #2c7880!important;
+  border-radius:0!important;
+  padding:2px 0 2px 8px!important;
+  margin:0!important;
+  min-height:0!important;
+  font-size:9.82pt!important;
+  line-height:1.3!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+}
+@media print{
+  #resume #softSkillsSection{
+    display:block!important;
+    width:100%!important;
+    margin:8px 0 0!important;
+    padding:0!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:20px!important;
+    row-gap:6px!important;
+    margin:0!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft li{
+    background:transparent!important;
+    border:0!important;
+    border-left:2px solid #2c7880!important;
+    border-radius:0!important;
+    padding:2px 0 2px 7px!important;
+    margin:0!important;
+    font-size:9.82pt!important;
+    line-height:1.25!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+}
