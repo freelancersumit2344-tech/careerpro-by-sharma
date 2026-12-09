@@ -617,12 +617,28 @@ function extractSection(text, headings) {
     'projects','personal details','contact','languages','interests','references',
     'career timeline','soft skills'
   ]);
-  const start = lines.findIndex(line => wanted.has(normalizeResumeHeading(line)));
-  if (start < 0) return '';
+  const splitParts = line => line.split(/\s*\|\s*/).map(part => part.trim()).filter(Boolean);
+  let started = false;
   const out = [];
-  for (let i = start + 1; i < lines.length; i++) {
-    if (stop.has(normalizeResumeHeading(lines[i]))) break;
-    out.push(lines[i]);
+  for (const line of lines) {
+    const parts = splitParts(line);
+    const normalized = parts.map(normalizeResumeHeading);
+    if (!started) {
+      const at = normalized.findIndex(part => wanted.has(part));
+      if (at < 0) continue;
+      started = true;
+      const remainder = parts.slice(at + 1);
+      const stopAt = remainder.findIndex(part => stop.has(normalizeResumeHeading(part)));
+      out.push(...(stopAt >= 0 ? remainder.slice(0, stopAt) : remainder));
+      if (stopAt >= 0) break;
+      continue;
+    }
+    const stopAt = normalized.findIndex(part => stop.has(part));
+    if (stopAt >= 0) {
+      out.push(...parts.slice(0, stopAt));
+      break;
+    }
+    out.push(line);
   }
   return out.join('\n').trim();
 }
@@ -707,23 +723,28 @@ function parseResumeTextIntoBuilder(text) {
   });
 
   const educationEntries = [];
-  const educationStart = lines.findIndex(line => /^education$/i.test(line));
-  if (educationStart >= 0) {
-    const degreeIndex = lines.findIndex((line,index) => index > educationStart &&
-      /\b(bachelor|master|BBA|B\.?Com|MBA|diploma|degree|certificate)\b/i.test(line));
-    if (degreeIndex >= 0) {
-      const degree = lines[degreeIndex].replace(/^[•·\-\s]+/, '').trim();
-      const institutionLine = lines.slice(degreeIndex + 1).find(line =>
-        line.includes('|') || /\b(college|university|institute|school)\b/i.test(line)
-      ) || '';
-      const institutionParts = institutionLine.split('|').map(x => x.trim()).filter(Boolean);
-      const datePart = institutionParts.find(part => dateRange.test(part)) ||
-        institutionParts.find(part => /\b(?:19|20)\d{2}\b/.test(part)) || '';
-      educationEntries.push({
-        degree,
-        school: institutionParts.find(part => part !== datePart) || institutionLine,
-        year: datePart,
-        eduDetails: ''
+  const educationSection = extractSection(clean, ['education','educational qualifications','academic qualifications','qualifications']);
+  if (educationSection) {
+    const eduParts = educationSection.split(/\r?\n|\s*\|\s*/).map(part =>
+      part.replace(/^[•·\-\s]+/, '').trim()
+    ).filter(Boolean);
+    const degreePattern = /\b(bachelor|master|BBA|B\.?Com|B\.?A\.?|B\.?Sc\.?|M\.?Com|M\.?A\.?|M\.?Sc\.?|MBA|diploma|degree|certificate|higher secondary|senior secondary|class\s*(?:10|12)|12th|10th)\b/i;
+    const degreeParts = eduParts.filter(part => degreePattern.test(part));
+    const yearParts = eduParts.filter(part => /\b(?:19|20)\d{2}\b/.test(part));
+    const institutionParts = eduParts.filter(part =>
+      /\b(college|university|institute|school|board)\b/i.test(part)
+    );
+    if (degreeParts.length) {
+      degreeParts.forEach((degree, index) => {
+        const year = yearParts[index] || yearParts[0] || '';
+        const school = institutionParts[index] || institutionParts[0] || '';
+        const detailParts = eduParts.filter(part => part !== degree && part !== year && part !== school);
+        educationEntries.push({
+          degree,
+          school,
+          year,
+          eduDetails: detailParts.length && index === 0 ? detailParts.join(' | ') : ''
+        });
       });
     }
   }
