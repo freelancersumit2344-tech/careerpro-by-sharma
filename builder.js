@@ -1165,7 +1165,7 @@ function renderAIReport(a) {
 }
 
 // RUN CAREERPRO AI ANALYSIS
-async async function runAIAnalysis() {
+async function runAIAnalysis() {
   const button = $('runAIAnalysis');
   const resultBox = $('aiAnalysisResult');
 
