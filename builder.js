@@ -277,8 +277,7 @@ function render() {
   renderFeatureList('competencies', 'pCompetencies', 'competencySection', 'competencies');
   renderFeatureList('certifications', 'pCertifications', 'certificationSection', 'certifications');
   renderFeatureList('softSkills', 'pSoftSkills', 'softSkillsSection', 'soft'); 
-  setText('pAchievements', val('achievements'));
-  showSection('achievementSection', 'achievements');
+  renderFeatureList('achievements', 'pAchievements', 'achievementSection', 'achievements');
 
   const ex = entries('experienceList');
   const ed = entries('educationList');
