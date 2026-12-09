@@ -2186,3 +2186,44 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   #resume #softSkillsSection .resume-feature-list--soft li, #resume #educationSection .entry, #resume #educationSection .entry strong, #resume #educationSection .entry p, #resume #educationSection .entry .meta { font-size: 9pt !important; line-height: 1.12 !important; }
   #resume #workExperienceSection { break-before: page !important; page-break-before: always !important; margin-top: 0 !important; padding-top: 0 !important; }
 }
+
+
+/* Final page-two columns: soft skills left, education right; keep each skill readable on one line where possible */
+@media print {
+  #resume .resume-bottom-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important;
+    column-gap: 8mm !important;
+    align-items: start !important;
+  }
+  #resume #softSkillsSection {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #resume #educationSection {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.5mm !important;
+    width: 100% !important;
+  }
+  #resume #softSkillsSection .resume-feature-list--soft li {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 1mm 0 1mm 2mm !important;
+    font-size: 9pt !important;
+    line-height: 1.12 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #resume #educationSection .entry {
+    margin: 0 0 3mm !important;
+  }
+}
