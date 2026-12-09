@@ -895,3 +895,61 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 }
 .paper .resume-feature-list--soft li::before,
 .paper .resume-feature-list--soft li::after{display:none!important;content:none!important}
+
+
+/* Final polished soft-skills layout: balanced two-column skill cards */
+.paper #softSkillsSection{
+  margin-top:16px!important;
+}
+.paper #softSkillsSection h3{
+  margin:0 0 9px!important;
+  padding:0 0 6px!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.8px!important;
+  color:var(--customer-accent,var(--resume-accent,#174e60))!important;
+  border-bottom:1px solid #cbd9dc!important;
+}
+.paper .resume-feature-list--soft{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 10px!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  column-count:initial!important;
+}
+.paper .resume-feature-list--soft li{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:8px 10px!important;
+  background:#f5f8f8!important;
+  border:1px solid #e1e9e9!important;
+  border-left:3px solid var(--customer-accent,var(--resume-accent,#187b78))!important;
+  border-radius:3px!important;
+  color:#344b52!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:9.2px!important;
+  font-weight:500!important;
+  line-height:1.4!important;
+  break-inside:avoid!important;
+}
+.paper .resume-feature-list--soft li::before,
+.paper .resume-feature-list--soft li::after{
+  display:none!important;
+  content:none!important;
+}
+@media(max-width:560px){
+  .paper .resume-feature-list--soft{grid-template-columns:1fr!important}
+}
+@media print{
+  .paper #softSkillsSection{break-inside:avoid}
+  .paper .resume-feature-list--soft li{
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+}
