@@ -769,7 +769,7 @@ function parseResumeTextIntoBuilder(text) {
     competencies,
     softSkills: softSkills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
     certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    achievements: achievements.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim(),
+    achievements: achievements.split(/\r?\n/).map(line => line.replace(/^[•·▪◦◆\-–—\s]+/, '').trim()).filter(Boolean).join('\n'),
     experienceEntries,
     timeline: uniqueRoles.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\n'),
     educationEntries
