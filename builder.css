@@ -1277,3 +1277,65 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 .resume-format-toolbar span{font-size:10px;color:#8290a3}
 .paper .resume-section strong,
 .paper .entry p strong{font-weight:700;color:inherit}
+
+
+/* Final career timeline refinement shared by every resume template */
+#resume #timelineSection .career-timeline-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:22px!important;
+  padding:8px 4px 12px!important;
+}
+#resume #timelineSection .career-timeline-item{
+  flex:0 0 122px!important;
+  width:122px!important;
+  min-width:122px!important;
+  padding-top:22px!important;
+  box-sizing:border-box!important;
+}
+#resume #timelineSection .career-timeline-date{
+  font-size:8px!important;
+  padding:4px 6px!important;
+  white-space:nowrap!important;
+}
+#resume #timelineSection .career-timeline-card{
+  min-height:78px!important;
+  height:78px!important;
+  padding:7px 6px!important;
+  gap:4px!important;
+  border-width:1px!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+#resume #timelineSection .career-timeline-company-logo{
+  width:66px!important;
+  height:27px!important;
+  object-fit:contain!important;
+  margin:0 auto!important;
+}
+#resume #timelineSection .career-timeline-logo{
+  width:25px!important;
+  height:25px!important;
+  font-size:9px!important;
+}
+#resume #timelineSection .career-timeline-company{
+  font-size:9px!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+#resume #timelineSection .career-timeline-role{
+  font-size:7.5px!important;
+  line-height:1.2!important;
+}
+#resume #timelineSection .career-timeline-item:not(:last-child)::after{
+  top:43px!important;
+  right:-19px!important;
+  font-size:14px!important;
+}
+@media print{
+  #resume #timelineSection .career-timeline-track{gap:14px!important;overflow:visible!important}
+  #resume #timelineSection .career-timeline-item{flex:0 0 29%!important;width:29%!important;min-width:0!important}
+}
