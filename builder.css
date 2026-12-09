@@ -688,6 +688,33 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 }
 
 @page{size:A4;margin:0}
+/* Final print isolation: print only the resume, in normal document flow */
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{
+    display:block!important;
+    width:190mm!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    background:#fff!important;
+  }
+  body > *{display:none!important}
+  body > main.shell{display:block!important;width:190mm!important;max-width:190mm!important;margin:0!important;padding:0!important}
+  main.shell > *{display:none!important}
+  main.shell > .workspace{display:block!important;width:190mm!important;max-width:190mm!important;margin:0!important;padding:0!important}
+  .workspace > *{display:none!important}
+  .workspace > .preview-panel{display:block!important;position:static!important;inset:auto!important;float:none!important;width:190mm!important;max-width:190mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;box-shadow:none!important}
+  .preview-panel > *{display:none!important}
+  .preview-panel > #resume{display:block!important;position:static!important;inset:auto!important;float:none!important;transform:none!important;zoom:1!important;width:190mm!important;max-width:190mm!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:10mm!important;overflow:visible!important;box-sizing:border-box!important;border:0!important;box-shadow:none!important}
+  #resume,#resume *{visibility:visible!important}
+  #resume .resume-header,#resume .resume-section{break-inside:auto!important;page-break-inside:auto!important}
+  #resume .entry,#resume .career-timeline-item{break-inside:avoid!important;page-break-inside:avoid!important}
+  #careerpro-global-header{display:none!important}
+}
+
 @media print{
   html,body{width:210mm!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
   body *{visibility:hidden!important}
