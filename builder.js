@@ -373,7 +373,6 @@ function render() {
             '<div class="career-timeline-card">' +
             (timelineLogos[item.sourceIndex] ? '<img class="career-timeline-company-logo" src="' + timelineLogos[item.sourceIndex] + '" alt="' + escapeHTML(company) + ' logo">' : '<div class="career-timeline-logo" aria-hidden="true">' + escapeHTML(initials || 'CO') + '</div>') +
             '<div class="career-timeline-company">' + escapeHTML(company) + '</div>' +
-            (item.role ? '<div class="career-timeline-role">' + escapeHTML(item.role) + '</div>' : '') +
             '</div></div>';
         }).join('') + '</div>' : '';
   }
