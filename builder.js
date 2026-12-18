@@ -33,9 +33,10 @@ function applyAccentColor(color, updatePicker = true) {
   }
 }
 const templateTier = {
-  classic: 0,
-  fresher: 1, graduate: 1, compact: 1, minimal: 1,
-  modern: 2, photo: 2, sidebar: 2, executive: 2, tech: 2,
+  // Keep a useful set of selectable designs available on the free tier.
+  classic: 0, executive: 0, fresher: 0, minimal: 0, compact: 0,
+  graduate: 1,
+  modern: 2, photo: 2, sidebar: 2, tech: 2,
   'executive-photo': 3, creative: 3, elegant: 3, bold: 3, 'executive-teal': 3
 };
 const planTier = code => {
