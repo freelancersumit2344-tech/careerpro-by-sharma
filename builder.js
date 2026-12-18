@@ -1666,6 +1666,40 @@ async function runAIResumeSuggestions(){
 }
 
 const initializeCareerProBuilder = async () => {
+  // Reliable template selection: bind at the document level so template cards
+  // remain selectable even if another optional initializer fails.
+  const freeTemplates = new Set(['classic', 'executive', 'fresher', 'minimal', 'compact']);
+  document.querySelectorAll('.template').forEach(button => {
+    if (freeTemplates.has(button.dataset.template)) {
+      button.disabled = false;
+      button.removeAttribute('disabled');
+      button.style.pointerEvents = 'auto';
+      button.style.opacity = '';
+    }
+  });
+  if (!document.documentElement.dataset.careerProTemplateClick) {
+    document.documentElement.dataset.careerProTemplateClick = 'true';
+    document.addEventListener('click', event => {
+      const button = event.target.closest('.template');
+      if (!button) return;
+      const template = button.dataset.template;
+      if (!freeTemplates.has(template) && button.disabled) return;
+      const resume = $('resume');
+      if (!resume) return;
+      document.querySelectorAll('.template').forEach(card => {
+        const active = card === button;
+        card.classList.toggle('active', active);
+        card.setAttribute('aria-pressed', String(active));
+      });
+      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher',
+       'executive-photo', 'minimal', 'compact', 'tech', 'creative',
+       'elegant', 'graduate', 'bold', 'executive-teal']
+        .forEach(name => resume.classList.remove('template-' + name));
+      resume.classList.add('template-' + template);
+      applyAccentColor(selectedAccentColor);
+      render();
+    }, true);
+  }
   // Keep the preview synchronized even when fields are added or restored
   // dynamically; delegated listeners cover both existing and future controls.
   if (!document.documentElement.dataset.careerProPreviewSync) {
