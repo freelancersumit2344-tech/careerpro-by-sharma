@@ -2957,3 +2957,26 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-top: 3mm !important;
   }
 }
+
+/* Icon alignment fix — keep certification and achievement icons in their own
+   flex column so they can never overlap the first line of text. */
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications li,
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  padding: 2px 4px !important;
+}
+.paper[class*="template-"] #certificationSection .resume-feature-list--certifications li::before,
+.paper[class*="template-"] #achievementSection .resume-feature-list--achievements li::before {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+}
