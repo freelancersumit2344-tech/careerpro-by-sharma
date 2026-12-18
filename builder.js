@@ -713,7 +713,7 @@ function extractSection(text, headings) {
     'education','educational qualifications','academic qualifications','qualifications',
     'certifications','certificates','licenses','achievements','awards','accomplishments',
     'projects','personal details','contact','languages','interests','references',
-    'career timeline','soft skills'
+    'career timeline','soft skills',\n    'executive contributions operational milestones across the career',\n    'executive contributions operational milestones',\n    'technical skills hr technology'
   ]);
   const splitParts = line => line.split(/\s*\|\s*/).map(part => part.trim()).filter(Boolean);
   let started = false;
@@ -843,16 +843,19 @@ function parseResumeTextIntoBuilder(text) {
     }
   });
 
-  const competencies = skills.split(/\n/).flatMap(line => line.split('|'))
-    .map(x => x.trim()).filter(Boolean)
-    .filter(x => !/^(core competencies|technical skills)$/i.test(x)).join(', ');
+  const competencies = skills.split(/\r?\n/).flatMap(line => line.split('|'))
+    .map(x => x.trim())
+    .filter(x => x && !/^(core competencies|technical skills)$/i.test(x))
+    .join('\n');
 
   return {
     name, title, email, phone, location,
     summary: summary.replace(/\s+/g, ' ').trim(),
     competencies,
-    softSkills: softSkills.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
-    certifications: certifications.replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ').trim(),
+    softSkills: softSkills.replace(/\s*\|\s*/g, '\n').replace(/\s{2,}/g, ' ').trim(),
+    certifications: certifications.split(/\r?\n/).flatMap(line => line.split(/\s*\|\s*/))
+      .map(item => item.replace(/^[•·▪◦◆\-–—\s]+/, '').trim())
+      .filter(Boolean).join('\n'),
     achievements: achievements.split(/\r?\n/).map(line => line.replace(/^[•·▪◦◆\-–—\s]+/, '').trim()).filter(Boolean).join('\n'),
     experienceEntries,
     timeline: uniqueRoles.map(item => [item.dates, item.company, item.role].filter(Boolean).join(' | ')).join('\n'),
@@ -1082,21 +1085,41 @@ async function extractPDF(file) {
     const page = await pdf.getPage(pageNumber);
     const content = await page.getTextContent();
 
-    const positioned = content.items.filter(item => item.str && item.str.trim()).map(item => ({text:item.str.trim(),x:item.transform?.[4]||0,y:item.transform?.[5]||0})).sort((a,b)=>Math.abs(b.y-a.y)>2.5?b.y-a.y:a.x-b.x);
+    // Rebuild visual lines using the right edge of each text run. The previous
+    // version compared start positions only, merging separate columns and
+    // corrupting section extraction in multi-column CVs.
+    const positioned = content.items
+      .filter(item => item.str && item.str.trim())
+      .map(item => ({
+        text: item.str.trim(),
+        x: item.transform?.[4] || 0,
+        y: item.transform?.[5] || 0,
+        width: Math.max(0, item.width || 0)
+      }))
+      .sort((a,b) => Math.abs(b.y-a.y) > 2.5 ? b.y-a.y : a.x-b.x);
     const rows = [];
     for (const item of positioned) {
-      let row = rows.find(r => Math.abs(r.y-item.y)<=2.5);
+      let row = rows.find(r => Math.abs(r.y-item.y) <= 2.5);
       if (!row) { row={y:item.y,items:[]}; rows.push(row); }
       row.items.push(item);
     }
-    const pageText = rows.sort((a,b)=>b.y-a.y).map(row=>{
+    const pageText = rows.sort((a,b)=>b.y-a.y).flatMap(row => {
       row.items.sort((a,b)=>a.x-b.x);
-      let previousX=null;
-      return row.items.map(item=>{
-        const gap=previousX===null?'':(item.x-previousX>95?' | ':item.x-previousX>24?'   ':' ');
-        previousX=item.x;
-        return gap+item.text;
-      }).join('').trim();
+      const columns = [];
+      let current = [];
+      let previousRight = null;
+      for (const item of row.items) {
+        const gap = previousRight === null ? 0 : item.x - previousRight;
+        // A wide horizontal gap indicates a new column, not a word separator.
+        if (current.length && gap > 42) {
+          columns.push(current.map(part => part.text).join(' ').trim());
+          current = [];
+        }
+        current.push(item);
+        previousRight = item.x + item.width;
+      }
+      if (current.length) columns.push(current.map(part => part.text).join(' ').trim());
+      return columns.filter(Boolean);
     }).join('\n');
 
     fullText += '\n' + pageText;
