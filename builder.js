@@ -1664,7 +1664,7 @@ async function runAIResumeSuggestions(){
  finally{button.disabled=false;}
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+const initializeCareerProBuilder = async () => {
   cleanupTimelineLiteralMarkers();
   initBoldToolbars();
   renderTimelineLogoInputs();
@@ -2004,4 +2004,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       message('That design is included with a paid Resume Builder plan. You can start with ATS Classic or Fresher for free.', true);
     }
   }
-});
+};
+
+// Module scripts may finish loading after DOMContentLoaded on slower connections.
+// Initialize immediately when the DOM is already ready, otherwise wait once.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeCareerProBuilder, { once: true });
+} else {
+  initializeCareerProBuilder();
+}
