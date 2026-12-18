@@ -232,6 +232,7 @@ function addEntry(type, values = {}) {
   host.appendChild(card);
   initBoldToolbars(card);
   if (exp) wireAIFieldButtons();
+  if (exp) renderTimelineLogoInputs();
   render();
 }
 
@@ -1769,16 +1770,23 @@ const initializeCareerProBuilder = async () => {
     document.documentElement.dataset.careerProPreviewSync = 'true';
     const syncPreview = event => {
       const target = event.target;
-      if (!target || !target.closest('.editor')) return;
-      if (target.matches('input:not([type="file"]), textarea, select')) {
-        try { render(); }
-        catch (error) {
-          console.error('CareerPro live preview update failed:', error);
-          const status = $('importResumeStatus');
-          if (status) status.textContent = 'Live preview error: ' + (error?.message || 'Please refresh the page.');
-        }
+      if (!target || !target.matches('input:not([type="file"]), textarea, select')) return;
+      if (!target.closest('.editor')) return;
+      try {
+        render();
+        const preview = $('resume');
+        if (preview) preview.dataset.previewReady = 'true';
+      } catch (error) {
+        console.error('CareerPro live preview update failed:', error);
+        const status = $('importResumeStatus') || $('saveMessage');
+        if (status) status.textContent = 'Live preview error: ' + (error?.message || 'Please refresh the page.');
       }
     };
+    // Bind directly to the editor as well as document delegation so dynamically
+    // added fields and browsers with differing event propagation stay in sync.
+    const editorHost = document.querySelector('.editor');
+    editorHost?.addEventListener('input', syncPreview, true);
+    editorHost?.addEventListener('change', syncPreview, true);
     document.addEventListener('input', syncPreview, true);
     document.addEventListener('change', syncPreview, true);
   }
