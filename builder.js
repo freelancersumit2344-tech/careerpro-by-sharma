@@ -258,14 +258,25 @@ function showSection(sectionId, fieldId) {
   if (s) s.style.display = !!val(fieldId) ? 'block' : 'none';
 }
 
+function getCareerTimelineRows() {
+  const raw = String(val('timeline') || '');
+  const manualRows = raw.split(/\r?\n/).map((line, lineIndex) => {
+    const parts = line.split('|').map(part => part.trim());
+    return { dates: parts[0] || '', company: parts[1] || '', role: parts.slice(2).join(' | '), sourceIndex: lineIndex };
+  }).filter(item => item.dates || item.company || item.role);
+  if (manualRows.length) return manualRows;
+  return entries('experienceList').map((item, index) => ({
+    dates: item.dates || '', company: item.company || '', role: item.role || '', sourceIndex: index
+  })).filter(item => item.dates || item.company || item.role);
+}
+
 function renderTimelineLogoInputs() {
   const host = $('timelineLogoInputs');
   if (!host) return;
-  const rows = String(val('timeline') || '').replace(/\\n/g, String.fromCharCode(10)).split(String.fromCharCode(10))
-    .map(line => line.split('|').map(part => part.trim()))
-    .filter(parts => parts.length >= 2);
-  host.innerHTML = rows.length ? rows.map((parts, index) => {
-    const company = parts[1] || 'Company ' + (index + 1);
+  const rows = getCareerTimelineRows();
+  host.innerHTML = rows.length ? rows.map(item => {
+    const index = item.sourceIndex;
+    const company = item.company || 'Company';
     const logo = timelineLogos[index] || '';
     return '<div class="timeline-logo-upload-row">' +
       '<div class="timeline-logo-upload-preview">' +
@@ -273,17 +284,17 @@ function renderTimelineLogoInputs() {
       '</div><div class="timeline-logo-upload-details"><strong>' + escapeHTML(company) +
       '</strong><label class="timeline-logo-file-label" for="timelineLogo' + index + '">' +
       (logo ? 'Change company logo' : 'Upload company logo') + '</label>' +
-      '<input class="timeline-logo-file" id="timelineLogo' + index + '" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-timeline-logo="' + index + '">' +
+      '<input class="timeline-logo-file" id="timelineLogo' + index + '" type="file" accept="image/png,image/jpeg,image/webp" data-timeline-logo="' + index + '">' +
       (logo ? '<button class="timeline-logo-remove" type="button" data-remove-timeline-logo="' + index + '">Remove logo</button>' : '') +
       '</div></div>';
-  }).join('') : '<p class="timeline-logo-empty">Add company entries above to upload their logos.</p>';
+  }).join('') : '<p class="timeline-logo-empty">Add a company under Work Experience or enter a timeline row above to upload its logo.</p>';
 
   host.querySelectorAll('[data-timeline-logo]').forEach(input => {
     input.addEventListener('change', event => {
       const file = event.target.files?.[0];
       if (!file) return;
-      if (!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type) || file.size > 1024 * 1024) {
-        alert('Choose a PNG, JPG, WebP or SVG company logo under 1 MB.');
+      if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 1024 * 1024) {
+        alert('Choose a PNG, JPG or WebP company logo under 1 MB.');
         event.target.value = '';
         return;
       }
@@ -304,7 +315,6 @@ function renderTimelineLogoInputs() {
     });
   });
 }
-
 function render() {
   setText('pName', val('name'), 'Your Name');
   setText('pTitle', val('title'), 'Professional Title');
@@ -360,14 +370,7 @@ function render() {
   const ed = entries('educationList');
 
   // Render career history as connected date tabs and company cards.
-  const timelineRows = String(val('timeline') || '').split(/\r?\n/)
-    .map(line => line.split('|').map(part => part.trim()).filter(Boolean))
-    .filter(parts => parts.length >= 2)
-    .map(parts => ({ dates: parts[0], company: parts[1], role: parts[2] || '' }));
-  const timelineItems = (timelineRows.length ? timelineRows : ex.map(item => ({
-    dates: item.dates || '', company: item.company || '', role: item.role || ''
-  })).filter(item => item.dates || item.company || item.role))
-    .map((item, sourceIndex) => ({ ...item, sourceIndex }))
+  const timelineItems = getCareerTimelineRows()
     .sort((a, b) => {
       const startYear = value => {
         const years = String(value.dates || '').match(/(?:19|20)\d{2}/g);
