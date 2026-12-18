@@ -3005,3 +3005,15 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
 #resume .resume-feature-list--achievements > li {
   overflow-wrap: anywhere !important;
 }
+
+/* Career timeline editor: keep upload controls visible and independent of the textarea label. */
+.timeline-editor-block{min-width:0}
+.timeline-editor-block>label{display:block;font-size:11px;font-weight:700;color:#40536d;margin-bottom:7px}
+.timeline-logo-upload-panel{display:block!important;visibility:visible!important}
+.timeline-logo-upload-row{align-items:center;flex-wrap:wrap}
+.timeline-logo-upload-details{flex:1 1 190px}
+.timeline-logo-file{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;clip:auto!important;width:auto!important;max-width:100%;min-height:30px}
+.timeline-logo-file-label{display:inline-block;padding:7px 10px;border:1px solid #d6e2f0;border-radius:6px;background:#fff}
+#resume #timelineSection .career-timeline-track{display:flex;flex-wrap:wrap;overflow:visible;gap:12px}
+#resume #timelineSection .career-timeline-item{flex:1 1 125px;max-width:180px;min-width:110px}
+#resume #timelineSection .career-timeline-item:not(:last-child)::after{right:-10px}
