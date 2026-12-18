@@ -302,10 +302,24 @@ function getCareerTimelineRows() {
     i += 1;
   }
 
-  if (manualRows.length) return manualRows;
+  // Only real company records belong in the logo uploader. Stray lines,
+  // job titles and empty experience cards must not create placeholder rows.
+  const validManualRows = manualRows.filter(item =>
+    String(item.dates || '').trim() && String(item.company || '').trim()
+  );
+  if (validManualRows.length) {
+    const seen = new Set();
+    return validManualRows.filter(item => {
+      const key = (item.dates + '|' + item.company).toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
   return entries('experienceList').map((item, index) => ({
     dates: item.dates || '', company: item.company || '', role: item.role || '', sourceIndex: index
-  })).filter(item => item.dates || item.company || item.role);
+  })).filter(item => String(item.company || '').trim());
 }
 
 function renderTimelineLogoInputs() {
