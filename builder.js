@@ -1808,28 +1808,8 @@ const initializeCareerProBuilder = async () => {
     message('The current builder fields have been cleared. Your saved resumes are unchanged.');
   });
 
-  // TEMPLATES
-  document.querySelectorAll('.template').forEach(b =>
-    b.addEventListener('click', () => {
-      if (b.disabled && !isFreeDownloadAdmin) {
-        alert('This template is available with a paid Resume Builder plan.');
-        return;
-      }
-      applyAccentColor(selectedAccentColor);
-      document.querySelectorAll('.template').forEach(x =>
-        x.classList.remove('active')
-      );
-
-      b.classList.add('active');
-
-      const r = $('resume');
-
-      ['classic', 'modern', 'photo', 'sidebar', 'executive', 'fresher', 'executive-photo', 'minimal', 'compact', 'tech', 'creative', 'elegant', 'graduate', 'bold', 'executive-teal']
-        .forEach(n => r.classList.remove('template-' + n));
-
-      r.classList.add('template-' + b.dataset.template);
-    })
-  );
+  // Template selection is handled once by the delegated capture listener above.
+  // Avoid a second per-button handler that could override the selected state.
 
   // RAZORPAY PLAN BUTTONS
   $('buyCareerPlus')?.addEventListener('click', () =>
@@ -2065,8 +2045,15 @@ const initializeCareerProBuilder = async () => {
 
 // Module scripts may finish loading after DOMContentLoaded on slower connections.
 // Initialize immediately when the DOM is already ready, otherwise wait once.
+const startCareerProBuilder = () => {
+  initializeCareerProBuilder().catch(error => {
+    console.error('CareerPro builder initialization failed:', error);
+    const status = $('importResumeStatus') || $('saveMessage');
+    if (status) status.textContent = 'The builder could not finish loading: ' + (error?.message || 'Please refresh the page and try again.');
+  });
+};
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initializeCareerProBuilder, { once: true });
+  document.addEventListener('DOMContentLoaded', startCareerProBuilder, { once: true });
 } else {
-  initializeCareerProBuilder();
+  startCareerProBuilder();
 }
