@@ -2980,3 +2980,28 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
   line-height: 1.35 !important;
   text-align: center !important;
 }
+
+
+/* Keep feature icons in a dedicated flex slot in every resume design. */
+#resume .resume-feature-list--certifications > li,
+#resume .resume-feature-list--achievements > li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#resume .resume-feature-list--certifications > li::before,
+#resume .resume-feature-list--achievements > li::before {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  margin: 1px 0 0 !important;
+  text-align: center !important;
+}
+#resume .resume-feature-list--certifications > li,
+#resume .resume-feature-list--achievements > li {
+  overflow-wrap: anywhere !important;
+}
