@@ -1633,6 +1633,26 @@ function wireAIFieldButtons(){
  });});
 }
 
+async function suggestProfessionalTitlesWithAI(){
+ const button=$('suggestTitleWithAI'),status=$('titleAIStatus'),box=$('titleAISuggestions');
+ if(!button||!status||!box)return;
+ if(!window.confirm('AI processing consent: Your resume content will be sent to CareerPro AI to suggest accurate professional titles. Common contact details are redacted first. Continue?')){status.textContent='Cancelled. Your resume has not been sent.';return;}
+ const d=collect();
+ const source=JSON.stringify({current_title:d.title,summary:d.summary,competencies:d.competencies,certifications:d.certifications,achievements:d.achievements,timeline:d.timeline,softSkills:d.softSkills,experience:d.experience,education:d.education});
+ if(source.replace(/[^a-z0-9]/gi,'').length<80){status.textContent='Add work experience, skills or a professional summary first.';return;}
+ button.disabled=true;status.textContent='AI is reviewing your CV…';box.innerHTML='';
+ try{
+  const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Please sign in to use AI title suggestions.');
+  const {data,error}=await supabase.functions.invoke('careerpro-ai-writing',{body:{task:'title_suggestions',source_text:source,consent_to_ai_processing:true}});
+  if(error)throw error;if(!data?.success||!Array.isArray(data.result?.title_suggestions)||!data.result.title_suggestions.length)throw new Error(data?.error||'AI could not prepare title suggestions.');
+  const esc=s=>escapeHTML(String(s||''));
+  status.textContent='Choose the title that best reflects your actual experience:';
+  box.innerHTML=data.result.title_suggestions.map((item,i)=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #ddd6fe;border-radius:10px;padding:10px 12px;background:#faf8ff"><div><strong>'+esc(item.title)+'</strong><div style="font-size:12px;color:#64748b;margin-top:3px">'+esc(item.reason)+'</div></div><button type="button" class="small-btn" data-apply-title="'+i+'">Use this title</button></div>').join('');
+  box.querySelectorAll('[data-apply-title]').forEach(b=>b.addEventListener('click',()=>{const item=data.result.title_suggestions[Number(b.dataset.applyTitle)];if(!item?.title)return;$('title').value=item.title;$('title').dispatchEvent(new Event('input',{bubbles:true}));$('title').dispatchEvent(new Event('change',{bubbles:true}));render();status.textContent='Title applied. You can edit it anytime.';}));
+ }catch(e){status.textContent=e.message||'AI title suggestions could not be generated.';}
+ finally{button.disabled=false;}
+}
+
 async function writeSummaryWithAI(){
  const button=$('writeSummaryWithAI'),status=$('summaryAIStatus');if(!button||!status)return;
  if(!window.confirm('AI processing consent: Your resume details will be sent to CareerPro AI to write an improved professional summary. Common contact details are redacted first. Do you agree and want to continue?')){status.textContent='AI writing cancelled. Your resume has not been sent.';return;}
@@ -1807,6 +1827,8 @@ const initializeCareerProBuilder = async () => {
     render();
     message('The current builder fields have been cleared. Your saved resumes are unchanged.');
   });
+
+  $('suggestTitleWithAI')?.addEventListener('click', suggestProfessionalTitlesWithAI);
 
   // Template selection is handled once by the delegated capture listener above.
   // Avoid a second per-button handler that could override the selected state.
