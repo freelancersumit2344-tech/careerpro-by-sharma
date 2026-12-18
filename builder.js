@@ -1665,6 +1665,25 @@ async function runAIResumeSuggestions(){
 }
 
 const initializeCareerProBuilder = async () => {
+  // Keep the preview synchronized even when fields are added or restored
+  // dynamically; delegated listeners cover both existing and future controls.
+  if (!document.documentElement.dataset.careerProPreviewSync) {
+    document.documentElement.dataset.careerProPreviewSync = 'true';
+    const syncPreview = event => {
+      const target = event.target;
+      if (!target || !target.closest('.editor')) return;
+      if (target.matches('input:not([type="file"]), textarea, select')) {
+        try { render(); }
+        catch (error) {
+          console.error('CareerPro live preview update failed:', error);
+          const status = $('importResumeStatus');
+          if (status) status.textContent = 'Live preview error: ' + (error?.message || 'Please refresh the page.');
+        }
+      }
+    };
+    document.addEventListener('input', syncPreview, true);
+    document.addEventListener('change', syncPreview, true);
+  }
   cleanupTimelineLiteralMarkers();
   initBoldToolbars();
   renderTimelineLogoInputs();
