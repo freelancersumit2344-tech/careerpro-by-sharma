@@ -770,7 +770,7 @@ function parseResumeTextIntoBuilder(text) {
   const summary = extractSection(clean, ['profile summary','professional summary','summary','career objective','objective']);
   const skills = extractSection(clean, ['core competencies','key competencies','skills','technical skills','key skills','areas of expertise']);
   const certifications = extractSection(clean, ['certifications','certificates','licenses','licences']);
-  const achievements = extractSection(clean, ['achievements','accomplishments','key achievements','achievements & recognition']);
+  const achievements = extractSection(clean, ['achievements','accomplishments','key achievements','achievements & recognition','executive contributions & operational milestones across the career','executive contributions & achievements']);
   const softSkillsRaw = extractSection(clean, ['soft skills','personal skills']);
   const educationDegreePattern = /\b(?:Bachelor of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|Master of (?:Commerce|Arts|Science|Business Administration|Technology|Engineering)|BBA|B\.?Com\.?|B\.?A\.?|B\.?Sc\.?|M\.?Com\.?|M\.?A\.?|M\.?Sc\.?|MBA|Diploma(?: in [A-Za-z ]+)?|Higher Secondary Certificate|Senior Secondary Certificate|Class\s*(?:10|12)|12th|10th)\b/i;
   const softSkills = softSkillsRaw.split(/\r?\n/).flatMap(line => line.split(/\s{3,}/))
