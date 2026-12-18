@@ -374,8 +374,11 @@
           <input id="name" placeholder="Your full name">
         </label>
 
-        <label>Professional title
-          <input id="title" placeholder="e.g. HR Manager">
+        <label class="wide">Professional title
+          <input id="title" placeholder="e.g. Senior HR Manager | HR Operations & HRBP">
+          <div style="display:flex;justify-content:flex-end;margin-top:7px"><button class="small-btn" id="suggestTitleWithAI" type="button">Suggest title with AI ✦</button></div>
+          <p id="titleAIStatus" role="status" aria-live="polite" style="font-size:12px;color:#64748b;margin:4px 0"></p>
+          <div id="titleAISuggestions" aria-live="polite" style="display:grid;gap:8px"></div>
         </label>
 
         <label>Email
