@@ -260,10 +260,47 @@ function showSection(sectionId, fieldId) {
 
 function getCareerTimelineRows() {
   const raw = String(val('timeline') || '');
-  const manualRows = raw.split(/\r?\n/).map((line, lineIndex) => {
-    const parts = line.split('|').map(part => part.trim());
-    return { dates: parts[0] || '', company: parts[1] || '', role: parts.slice(2).join(' | '), sourceIndex: lineIndex };
-  }).filter(item => item.dates || item.company || item.role);
+  const lines = raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const manualRows = [];
+  const looksLikeDate = line =>
+    /(?:19|20)\d{2}|\b(?:present|current|till date)\b/i.test(line);
+
+  // Preferred format: one complete company record per line, separated by pipes.
+  // Also support the older three-line format: Dates, Company, Job Title.
+  for (let i = 0; i < lines.length;) {
+    if (lines[i].includes('|')) {
+      const parts = lines[i].split('|').map(part => part.trim());
+      manualRows.push({
+        dates: parts[0] || '',
+        company: parts[1] || '',
+        role: parts.slice(2).join(' | '),
+        sourceIndex: manualRows.length
+      });
+      i += 1;
+      continue;
+    }
+
+    if (looksLikeDate(lines[i]) && lines[i + 1]) {
+      manualRows.push({
+        dates: lines[i],
+        company: lines[i + 1] || '',
+        role: lines[i + 2] || '',
+        sourceIndex: manualRows.length
+      });
+      i += lines[i + 2] ? 3 : 2;
+      continue;
+    }
+
+    // Preserve an incomplete line instead of silently discarding user input.
+    manualRows.push({
+      dates: '',
+      company: lines[i],
+      role: '',
+      sourceIndex: manualRows.length
+    });
+    i += 1;
+  }
+
   if (manualRows.length) return manualRows;
   return entries('experienceList').map((item, index) => ({
     dates: item.dates || '', company: item.company || '', role: item.role || '', sourceIndex: index
