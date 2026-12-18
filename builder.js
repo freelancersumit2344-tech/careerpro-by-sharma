@@ -714,7 +714,10 @@ function extractSection(text, headings) {
     'education','educational qualifications','academic qualifications','qualifications',
     'certifications','certificates','licenses','achievements','awards','accomplishments',
     'projects','personal details','contact','languages','interests','references',
-    'career timeline','soft skills',\n    'executive contributions operational milestones across the career',\n    'executive contributions operational milestones',\n    'technical skills hr technology'
+    'career timeline','soft skills',
+    'executive contributions operational milestones across the career',
+    'executive contributions operational milestones',
+    'technical skills hr technology'
   ]);
   const splitParts = line => line.split(/\s*\|\s*/).map(part => part.trim()).filter(Boolean);
   let started = false;
