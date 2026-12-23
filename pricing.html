@@ -41,6 +41,15 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
 .yes{font-weight:900;color:#1767b1;flex:none}
 .cta{display:block;width:100%;text-align:center;margin-top:10px;padding:13px;border-radius:9px;text-decoration:none;color:#fff;font-weight:800;background:#1767b1;border:1px solid #1767b1;font-size:12px;cursor:pointer}.cta:disabled{opacity:.6;cursor:wait}
 .popular{position:absolute;right:15px;top:-15px;background:#e4ca8d;color:#102440;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:900}
+.ats-standalone{margin:18px 0 24px;padding:24px 22px;border:1px solid #dce6f0;border-radius:18px;background:linear-gradient(145deg,#f7fbff,#fff)}
+.ats-standalone-head{text-align:center;max-width:780px;margin:0 auto 10px}
+.ats-standalone-head .eyebrow{color:#1767b1;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.ats-standalone-head h2{margin:7px 0;color:#173b61;font:800 clamp(22px,3vw,30px) Manrope,sans-serif}
+.ats-standalone-head p{margin:0 auto;color:#62778e;font-size:13px;line-height:1.6}
+.ats-standalone .plans{padding:14px 0 0}
+.ats-standalone .plan{min-height:100%}
+.ats-standalone .plan ul{margin-bottom:18px}
+.ats-standalone .ats-plan-note{margin:12px 0 0;text-align:center;color:#62778e;font-size:11px;line-height:1.5}
 .tools{border:1px solid #e1e9f2;border-radius:15px;padding:19px;margin:8px 0 24px;background:#fff}
 .tools h2,.policy h2{font:800 20px Manrope;color:#173b61;margin:0 0 13px;text-align:center}
 .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -131,6 +140,55 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
   </article>
 </main>
 
+<section class="ats-standalone" id="standalone-ats">
+  <div class="ats-standalone-head">
+    <div class="eyebrow">PAY ONLY FOR ATS CHECKS</div>
+    <h2>Standalone ATS Checker Plans</h2>
+    <p>Do not need the full CareerPro membership? Buy ATS checks separately. Every registered customer receives one lifetime free check first. These are one-time payments, not recurring subscriptions.</p>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <div class="plan-icon">✓</div>
+      <h2>QUARTERLY</h2>
+      <p class="plan-sub">For occasional resume checks</p>
+      <div class="price">₹299 <small>/ 3 months</small></div>
+      <ul>
+        <li><span class="yes">✓</span>10 ATS score checks</li>
+        <li><span class="yes">✓</span>Section-wise score and keyword feedback</li>
+        <li><span class="yes">✓</span>One-time payment</li>
+        <li><span class="yes">✓</span>Manual renewal only</li>
+      </ul>
+      <button class="cta ats-subscribe-btn" type="button" data-plan="quarterly">Buy Quarterly ATS</button>
+    </article>
+    <article class="plan pro">
+      <div class="plan-icon">✦</div>
+      <h2>HALF-YEARLY</h2>
+      <p class="plan-sub">For active job seekers</p>
+      <div class="price">₹599 <small>/ 6 months</small></div>
+      <ul>
+        <li><span class="yes">✓</span>25 ATS score checks</li>
+        <li><span class="yes">✓</span>13 checks in the first 3-month period</li>
+        <li><span class="yes">✓</span>Unused checks carry forward to the next period</li>
+        <li><span class="yes">✓</span>One-time payment; no auto-renewal</li>
+      </ul>
+      <button class="cta ats-subscribe-btn" type="button" data-plan="half_yearly">Buy Half-Yearly ATS</button>
+    </article>
+    <article class="plan">
+      <div class="plan-icon">★</div>
+      <h2>ANNUAL</h2>
+      <p class="plan-sub">For frequent applicants</p>
+      <div class="price">₹1,099 <small>/ 12 months</small></div>
+      <ul>
+        <li><span class="yes">✓</span>50 ATS score checks</li>
+        <li><span class="yes">✓</span>Credits allocated across four 3-month periods</li>
+        <li><span class="yes">✓</span>Unused checks carry forward to the next period</li>
+        <li><span class="yes">✓</span>One-time payment; no auto-renewal</li>
+      </ul>
+      <button class="cta ats-subscribe-btn" type="button" data-plan="annual">Buy Annual ATS</button>
+    </article>
+  </div>
+  <p class="ats-plan-note">Standalone ATS credits are separate from the monthly ATS allowance included with CareerPro memberships. Live payments remain disabled while the site is in test mode.</p>
+</section>
 
 <section class="tools">
   <h2>Career tools included in your membership</h2>
@@ -143,14 +201,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
     <div class="tool"><span>✦</span>AI Resume Scorer</div>
     <div class="tool"><span>🧠</span>Aptitude Test &amp; Practice</div>
   </div>
-  <p class="shared">ATS Checker usage is separate from AI Resume Scorer usage. Every registered customer receives one lifetime free ATS check; after that, ATS checks use the monthly allowance in the active CareerPro plan (Starter: 5, Professional: 15, Premium: 30). AI Resume Scorer is an advanced AI feature included with Professional and Premium memberships and is tracked separately in your dashboard. Starter does not include AI Resume Scorer. Aptitude Test access includes one free test per registered customer; additional tests require an active CareerPro membership or paid aptitude access. Every new attempt uses fresh, previously unseen questions.</p>
+  <p class="shared">ATS Checker usage is separate from AI Resume Scorer usage. Every registered customer receives one lifetime free ATS check; after that, customers can use the monthly allowance in an active CareerPro membership (Starter: 5, Professional: 15, Premium: 30) or purchase a standalone ATS plan. AI Resume Scorer is an advanced AI feature included with Professional and Premium memberships and is tracked separately in your dashboard. Starter does not include AI Resume Scorer. Aptitude Test access includes one free test per registered customer; additional tests require an active CareerPro membership or paid aptitude access. Every new attempt uses fresh, previously unseen questions.</p>
 </section>
 <section class="policy">
   <article>
     <h2>Usage and renewal policy</h2>
     <ul>
       <li>Usage allowances reset monthly, including on quarterly and yearly memberships.</li>
-      <li>Unused monthly credits do not carry forward.</li>
+      <li>Unused monthly CareerPro membership allowances do not carry forward. Unused standalone ATS checks carry forward into the next three-month period on half-yearly and annual plans.</li>
       <li>Interview sessions are limited to 20 minutes each.</li>
       <li>Usage is counted after a tool action completes successfully.</li>
       <li>Customers can view their plan and remaining feature usage in the dashboard.</li>
