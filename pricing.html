@@ -203,6 +203,94 @@ document.querySelectorAll(".subscribe-btn").forEach(button=>{button.dataset.orig
 
 
 
+
+
+// ATS_STANDALONE_CHECKOUT_WIRED
+document.querySelectorAll(".ats-subscribe-btn").forEach(button => {
+  button.dataset.originalLabel = button.textContent.trim();
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Opening secure checkout…";
+    try {
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!session) {
+        window.location.href = "auth.html?next=pricing.html";
+        return;
+      }
+
+      const planCode = button.dataset.plan;
+      if (!["quarterly", "half_yearly", "annual"].includes(planCode)) {
+        throw new Error("Please select a valid ATS plan.");
+      }
+
+      const { data: order, error: orderError } = await supabase.functions.invoke(
+        "create-razorpay-order",
+        { body: { plan_code: planCode } }
+      );
+      if (orderError || !order) {
+        throw new Error(order?.error || orderError?.message || "Unable to start ATS checkout.");
+      }
+      if (!String(order.key_id || "").startsWith("rzp_test_")) {
+        throw new Error("Only Razorpay TEST payments are enabled. Live payments are blocked.");
+      }
+      if (typeof window.Razorpay === "undefined") {
+        throw new Error("Razorpay Checkout did not load. Please refresh and try again.");
+      }
+
+      const checkout = new window.Razorpay({
+        key: order.key_id,
+        order_id: order.order_id,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "CareerPro by Sharma",
+        description: "Standalone ATS Score Checker — " + planCode.replace("_", " "),
+        prefill: { email: order.customer_email || session.user.email || "" },
+        notes: { plan_code: planCode },
+        theme: { color: "#1767b1" },
+        handler: async response => {
+          button.textContent = "Verifying test payment…";
+          try {
+            const { data: verified, error: verifyError } = await supabase.functions.invoke(
+              "verify-razorpay-payment",
+              { body: {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              } }
+            );
+            if (verifyError || !verified?.success) {
+              throw new Error(verified?.error || verifyError?.message || "Payment confirmation is pending. Do not pay again.");
+            }
+            alert("ATS test payment verified. Your ATS credits are now active.");
+            window.location.href = "resume-builder.html#basic-ats-checker";
+          } catch (error) {
+            alert(error.message || "Payment could not be confirmed. Contact CareerPro before retrying.");
+            button.disabled = false;
+            button.textContent = button.dataset.originalLabel;
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            button.disabled = false;
+            button.textContent = button.dataset.originalLabel;
+          }
+        }
+      });
+
+      checkout.on("payment.failed", failure => {
+        alert(failure?.error?.description || "Test payment failed. No ATS credits were activated.");
+        button.disabled = false;
+        button.textContent = button.dataset.originalLabel;
+      });
+      checkout.open();
+    } catch (error) {
+      alert(error.message || "ATS checkout is not ready. Please try again.");
+      button.disabled = false;
+      button.textContent = button.dataset.originalLabel;
+    }
+  });
+});
 </script>
 </div>
 <script>
