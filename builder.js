@@ -1956,16 +1956,42 @@ const initializeCareerProBuilder = async () => {
     const preview = $('resume');
     if (!preview) throw new Error('Resume preview is not ready yet.');
 
-    const oldTitle = document.title;
-    const heading = preview.querySelector('.resume-header h1')?.textContent?.trim();
-    if (heading) document.title = heading.replace(/[^a-z0-9 -]/gi, '').replace(/\s+/g, '-') || 'CareerPro-Resume';
+    const heading = preview.querySelector('.resume-header h1')?.textContent?.trim() || 'CareerPro-Resume';
+    const filename = heading
+      .replace(/[^a-z0-9 -]/gi, '')
+      .replace(/\s+/g, '-')
+      .slice(0, 55) || 'CareerPro-Resume';
 
-    try {
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      window.print();
-    } finally {
-      setTimeout(() => { document.title = oldTitle; }, 1000);
-    }
+    // Export the resume element only, not the editor or surrounding website.
+    const html2pdf = await loadHtml2Pdf();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    await html2pdf()
+      .set({
+        margin: [8, 8, 8, 8],
+        filename: filename + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: Math.max(preview.scrollWidth, preview.clientWidth)
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait',
+          compress: true
+        },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: ['.entry', '.resume-header', '.resume-section h3']
+        }
+      })
+      .from(preview)
+      .save();
   }
 
   function downloadWordResume() {
