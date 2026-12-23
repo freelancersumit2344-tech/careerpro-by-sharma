@@ -128,6 +128,14 @@ import { supabase } from './supabase-client.js';
   if(!window.mammoth)throw new Error("DOCX reader did not initialise. Please paste the JD text instead.");
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function cleanLetterText(value){
+  return String(value||"")
+   .replace(/\\[[^\\]]*(?:ADD YOUR REAL|INSERT|PLACEHOLDER|EXAMPLE)[^\\]]*\\]/gi,"")
+   .replace(/^\\s*(?:sincerely|regards|best regards|yours sincerely)[,.! ]*$/gim,"")
+   .replace(/^\\s*(?:sumit kumar sharma|your name)\\s*$/gim,"")
+   .replace(/\\n{3,}/g,"\\n\\n")
+   .trim();
+ }
  $("jdUpload").addEventListener("change",()=>{const f=$("jdUpload").files&&$("jdUpload").files[0];$("uploadStatus").textContent=f?("Selected: "+f.name+" · Ready to extract"):"Your file is read in this browser. You can review and edit the extracted text below.";});
  fields.forEach(id=>$(id).addEventListener("input",recommendations));
  $("extractUpload").addEventListener("click",async()=>{
@@ -168,7 +176,7 @@ import { supabase } from './supabase-client.js';
    const {data,error}=await supabase.functions.invoke("careerpro-ai-writing",{body:{task:"cover_letter",source_text:source,tone:$("tone").value,consent_to_ai_processing:true}});
    if(error)throw error;if(!data?.success||!data.result)throw new Error(data?.error||"AI could not generate the letter.");
    const r=data.result, esc=escapeHtml;
-   $("letter").innerHTML='<div class="letter-accent"></div><div class="letter-inner"><div class="letter-topline"><div class="letter-identity"><div class="letter-brandmark">CP</div><div><div class="letter-name">'+esc($("fullName").value.trim()||"Your Name")+'</div><div class="letter-contact">'+esc($("email").value.trim())+'</div></div></div><div class="letter-tag">COVER LETTER</div></div><div class="letter-meta"><div class="letter-recipient"><strong>APPLICATION TO</strong>'+esc($("hiringManager").value.trim()||"Hiring Manager")+'<br>'+esc($("company").value.trim())+'</div><div class="letter-date">'+esc(today)+'</div></div><div class="letter-subject"><small>RE: APPLICATION FOR</small>'+esc(r.subject||$("jobTitle").value)+'</div><p class="salutation">'+esc(r.greeting||"Dear Hiring Manager,")+'</p>'+ (r.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+'<p>'+esc(r.closing||"Thank you for your consideration.")+'</p><div class="letter-signoff"><span>Sincerely,</span><strong>'+esc($("fullName").value.trim()||"Your Name")+'</strong></div></div><div class="letter-footer">CAREERPRO BY SHARMA · AI-ASSISTED DRAFT · PLEASE REVIEW</div>';
+   $("letter").innerHTML='<div class="letter-accent"></div><div class="letter-inner"><div class="letter-topline"><div class="letter-identity"><div class="letter-brandmark">CP</div><div><div class="letter-name">'+esc($("fullName").value.trim()||"Your Name")+'</div><div class="letter-contact">'+esc($("email").value.trim())+'</div></div></div><div class="letter-tag">COVER LETTER</div></div><div class="letter-meta"><div class="letter-recipient"><strong>APPLICATION TO</strong>'+esc($("hiringManager").value.trim()||"Hiring Manager")+'<br>'+esc($("company").value.trim())+'</div><div class="letter-date">'+esc(today)+'</div></div><div class="letter-subject"><small>RE: APPLICATION FOR</small>'+esc(r.subject||$("jobTitle").value)+'</div><p class="salutation">'+esc(r.greeting||"Dear Hiring Manager,")+'</p>'+ (r.paragraphs||[]).map(p=>cleanLetterText(p)).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join("")+'<p>'+esc(cleanLetterText(r.closing)||"Thank you for your consideration.")+'</p><div class="letter-signoff"><span>Sincerely,</span><strong>'+esc($("fullName").value.trim()||"Your Name")+'</strong></div></div><div class="letter-footer">CAREERPRO BY SHARMA · AI-ASSISTED DRAFT · PLEASE REVIEW</div>';
    status.textContent=(r.facts_to_confirm||[]).length?"Draft created. Please confirm: "+r.facts_to_confirm.join("; "):"AI draft created. Review and edit it before sending.";
   }catch(e){status.textContent=e.message||"AI cover letter could not be generated.";}
   finally{button.disabled=false;}
