@@ -153,14 +153,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(130deg,#eaf2fa 0%,#f5f
     <div class="tool"><span>✦</span>AI Resume Scorer</div>
     <div class="tool"><span>🧠</span>Aptitude Test &amp; Practice</div>
   </div>
-  <p class="shared">ATS Checker usage is separate from AI Resume Scorer usage. Every registered customer receives one lifetime free ATS check; after that, customers can use the monthly allowance in an active CareerPro membership (Starter: 5, Professional: 15, Premium: 30) or purchase a standalone ATS plan. AI Resume Scorer is an advanced AI feature included with Professional and Premium memberships and is tracked separately in your dashboard. Starter does not include AI Resume Scorer. Aptitude Test access includes one free test per registered customer; additional tests require an active CareerPro membership or paid aptitude access. Every new attempt uses fresh, previously unseen questions.</p>
+  <p class="shared">ATS Checker usage is separate from AI Resume Scorer usage. Every registered customer receives one lifetime free ATS check; after that, customers can use the monthly allowance in an active CareerPro membership (Starter: 5, Professional: 15, Premium: 30)  AI Resume Scorer is an advanced AI feature included with Professional and Premium memberships and is tracked separately in your dashboard. Starter does not include AI Resume Scorer. Aptitude Test access includes one free test per registered customer; additional tests require an active CareerPro membership or paid aptitude access. Every new attempt uses fresh, previously unseen questions.</p>
 </section>
 <section class="policy">
   <article>
     <h2>Usage and renewal policy</h2>
     <ul>
       <li>Usage allowances reset monthly, including on quarterly and yearly memberships.</li>
-      <li>Unused monthly CareerPro membership allowances do not carry forward. Standalone ATS carry-forward rules for Half-Yearly and Annual plans are being finalized against the per-quarter usage cap.</li>
+      <li>Unused monthly CareerPro membership allowances do not carry forward.</li>
       <li>Interview sessions are limited to 20 minutes each.</li>
       <li>Usage is counted after a tool action completes successfully.</li>
       <li>Customers can view their plan and remaining feature usage in the dashboard.</li>
@@ -215,92 +215,6 @@ document.querySelectorAll(".subscribe-btn").forEach(button=>{button.dataset.orig
 
 
 
-// ATS_STANDALONE_CHECKOUT_WIRED
-document.querySelectorAll(".ats-subscribe-btn").forEach(button => {
-  button.dataset.originalLabel = button.textContent.trim();
-  button.addEventListener("click", async () => {
-    button.disabled = true;
-    button.textContent = "Opening secure checkout…";
-    try {
-      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
-      if (!session) {
-        window.location.href = "auth.html?next=pricing.html";
-        return;
-      }
-
-      const planCode = button.dataset.plan;
-      if (!["quarterly", "half_yearly", "annual"].includes(planCode)) {
-        throw new Error("Please select a valid ATS plan.");
-      }
-
-      const { data: order, error: orderError } = await supabase.functions.invoke(
-        "create-razorpay-order",
-        { body: { plan_code: planCode } }
-      );
-      if (orderError || !order) {
-        throw new Error(order?.error || orderError?.message || "Unable to start ATS checkout.");
-      }
-      if (!String(order.key_id || "").startsWith("rzp_test_")) {
-        throw new Error("Only Razorpay TEST payments are enabled. Live payments are blocked.");
-      }
-      if (typeof window.Razorpay === "undefined") {
-        throw new Error("Razorpay Checkout did not load. Please refresh and try again.");
-      }
-
-      const checkout = new window.Razorpay({
-        key: order.key_id,
-        order_id: order.order_id,
-        amount: order.amount,
-        currency: order.currency || "INR",
-        name: "CareerPro by Sharma",
-        description: "Standalone ATS Score Checker — " + planCode.replace("_", " "),
-        prefill: { email: order.customer_email || session.user.email || "" },
-        notes: { plan_code: planCode },
-        theme: { color: "#1767b1" },
-        handler: async response => {
-          button.textContent = "Verifying test payment…";
-          try {
-            const { data: verified, error: verifyError } = await supabase.functions.invoke(
-              "verify-razorpay-payment",
-              { body: {
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
-              } }
-            );
-            if (verifyError || !verified?.success) {
-              throw new Error(verified?.error || verifyError?.message || "Payment confirmation is pending. Do not pay again.");
-            }
-            alert("ATS test payment verified. Your ATS credits are now active.");
-            window.location.href = "resume-builder.html#basic-ats-checker";
-          } catch (error) {
-            alert(error.message || "Payment could not be confirmed. Contact CareerPro before retrying.");
-            button.disabled = false;
-            button.textContent = button.dataset.originalLabel;
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            button.disabled = false;
-            button.textContent = button.dataset.originalLabel;
-          }
-        }
-      });
-
-      checkout.on("payment.failed", failure => {
-        alert(failure?.error?.description || "Test payment failed. No ATS credits were activated.");
-        button.disabled = false;
-        button.textContent = button.dataset.originalLabel;
-      });
-      checkout.open();
-    } catch (error) {
-      alert(error.message || "ATS checkout is not ready. Please try again.");
-      button.disabled = false;
-      button.textContent = button.dataset.originalLabel;
-    }
-  });
-});
 </script>
 </div>
 <script>
