@@ -741,10 +741,12 @@ async function checkATS() {
       <ul>${data.suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
       <p>${escapeHTML(data.disclaimer)}</p>
       ${data.usage?.check_source === 'free'
-        ? '<p class="ats-usage-note"><strong>Free check used:</strong> You have used your one-time free ATS check. Further checks require an active CareerPro membership.</p>'
-        : data.usage?.check_source === 'membership'
-          ? '<p class="ats-usage-note"><strong>Membership usage:</strong> ' + Number(data.usage.used_count || 0) + ' of ' + Number(data.usage.feature_limit || 0) + ' monthly ATS checks used. ' + Number(data.usage.remaining_checks || 0) + ' remaining this month.</p>'
-          : ''}
+        ? '<p class="ats-usage-note"><strong>Free check used:</strong> You have used your one-time free ATS check. Further checks require an active CareerPro membership or standalone ATS plan.</p>'
+        : data.usage?.check_source === 'subscription' && data.usage?.carry_forward_enabled
+          ? '<p class="ats-usage-note"><strong>Standalone ATS plan:</strong> ' + Number(data.usage.used_count || 0) + ' of ' + (Number(data.usage.used_count || 0) + Number(data.usage.remaining_checks || 0)) + ' available checks used. ' + Number(data.usage.remaining_checks || 0) + ' remaining. Unused checks carry forward into the next three-month period.</p>'
+          : data.usage?.check_source === 'subscription' && data.usage?.feature_limit !== undefined
+            ? '<p class="ats-usage-note"><strong>CareerPro membership usage:</strong> ' + Number(data.usage.used_count || 0) + ' of ' + Number(data.usage.feature_limit || 0) + ' monthly ATS checks used. ' + Number(data.usage.remaining_checks || 0) + ' remaining this month.</p>'
+            : ''}
     `;
 
   } catch (error) {
