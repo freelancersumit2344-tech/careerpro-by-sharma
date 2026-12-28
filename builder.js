@@ -1960,36 +1960,53 @@ const initializeCareerProBuilder = async () => {
       .replace(/\s+/g, '-')
       .slice(0, 55) || 'CareerPro-Resume';
 
-    // Export the resume element only, not the editor or surrounding website.
+    // Export from a fixed-width off-screen copy so the editor/preview column
+    // cannot squeeze the resume into a narrow PDF capture area.
     const html2pdf = await loadHtml2Pdf();
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-    await html2pdf()
-      .set({
-        margin: [8, 8, 8, 8],
-        filename: filename + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: Math.max(preview.scrollWidth, preview.clientWidth)
-        },
-        jsPDF: {
-          unit: 'mm',
-          format: 'a4',
-          orientation: 'portrait',
-          compress: true
-        },
-        pagebreak: {
-          mode: ['css', 'legacy'],
-          avoid: ['.entry', '.resume-header', '.resume-section h3']
-        }
-      })
-      .from(preview)
-      .save();
+    const exportHost = document.createElement('div');
+    exportHost.setAttribute('aria-hidden', 'true');
+    exportHost.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;min-width:794px;max-width:794px;z-index:-1;overflow:visible;background:#fff;pointer-events:none;';
+    const exportNode = preview.cloneNode(true);
+    exportNode.style.setProperty('width', '794px', 'important');
+    exportNode.style.setProperty('min-width', '794px', 'important');
+    exportNode.style.setProperty('max-width', '794px', 'important');
+    exportNode.style.setProperty('margin', '0', 'important');
+    exportNode.style.setProperty('box-sizing', 'border-box', 'important');
+    exportHost.appendChild(exportNode);
+    document.body.appendChild(exportHost);
+
+    try {
+      await html2pdf()
+        .set({
+          margin: [8, 8, 8, 8],
+          filename: filename + '.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 794
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait',
+            compress: true
+          },
+          pagebreak: {
+            mode: ['css', 'legacy'],
+            avoid: ['.entry', '.resume-header', '.resume-section h3']
+          }
+        })
+        .from(exportNode)
+        .save();
+    } finally {
+      exportHost.remove();
+    }
   }
 
   function downloadWordResume() {
