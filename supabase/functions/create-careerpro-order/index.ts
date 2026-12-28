@@ -47,10 +47,24 @@ Deno.serve(async (req) => {
       .eq("plan_code", planCode).eq("is_active", true).single();
     if (planError || !plan) return json({ error: "This plan is currently unavailable." }, 404);
 
-    const { data: active } = await admin.from("careerpro_subscriptions")
-      .select("id").eq("user_id", user.id).eq("status", "active")
-      .gt("access_ends_at", new Date().toISOString()).limit(1).maybeSingle();
-    if (active) return json({ error: "You already have an active membership. Manual renewal or plan changes must be handled from your account before purchasing another plan." }, 409);
+    const { data: activeRows, error: activeLookupError } = await admin.from("careerpro_subscriptions")
+      .select("id,access_starts_at,access_ends_at,current_period_start,current_period_end")
+      .eq("user_id", user.id).eq("status", "active")
+      .order("created_at", { ascending: false }).limit(20);
+    if (activeLookupError) {
+      console.error("Active membership lookup failed", activeLookupError);
+      return json({ error: "Could not verify your current membership. Please try again." }, 500);
+    }
+    const nowMs = Date.now();
+    const hasActiveMembership = (activeRows || []).some((row: any) => {
+      const start = row.access_starts_at || row.current_period_start;
+      const end = row.access_ends_at || row.current_period_end;
+      return (!start || new Date(start).getTime() <= nowMs) &&
+        (!end || new Date(end).getTime() > nowMs);
+    });
+    if (hasActiveMembership) {
+      return json({ error: "You already have an active membership. Manual renewal or plan changes are available after the current access period ends." }, 409);
+    }
 
     const receipt = "cp_" + crypto.randomUUID().replaceAll("-", "").slice(0, 18);
     const rpResponse = await fetch("https://api.razorpay.com/v1/orders", {
