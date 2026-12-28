@@ -3060,3 +3060,103 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-bottom: 2mm !important;
   }
 }
+
+/* EXECUTIVE PHOTO — reference-inspired whitespace and section rhythm.
+   Applies to the live preview and native PDF print without forcing page breaks. */
+#resume.paper.template-executive-photo {
+  padding: 30px 32px !important;
+  line-height: 1.28 !important;
+}
+#resume.paper.template-executive-photo .resume-header {
+  margin: -30px -32px 24px !important;
+  padding: 18px 22px !important;
+  min-height: 112px !important;
+  gap: 18px !important;
+}
+#resume.paper.template-executive-photo .resume-header h1 {
+  margin-bottom: 10px !important;
+}
+#resume.paper.template-executive-photo .pTitle {
+  line-height: 1.5 !important;
+}
+#resume.paper.template-executive-photo .contact {
+  line-height: 1.55 !important;
+}
+#resume.paper.template-executive-photo .resume-section {
+  margin: 20px 0 !important;
+}
+#resume.paper.template-executive-photo .resume-section h3 {
+  margin: 0 0 10px !important;
+  padding-bottom: 7px !important;
+  line-height: 1.25 !important;
+}
+#resume.paper.template-executive-photo .resume-section p,
+#resume.paper.template-executive-photo .resume-section li {
+  line-height: 1.45 !important;
+}
+#resume.paper.template-executive-photo #pCompetencies {
+  column-gap: 22px !important;
+  column-rule: 0 !important;
+}
+#resume.paper.template-executive-photo #pAchievements {
+  column-gap: 24px !important;
+}
+#resume.paper.template-executive-photo #pCertifications,
+#resume.paper.template-executive-photo #pAchievements {
+  padding-top: 2px !important;
+}
+#resume.paper.template-executive-photo #pCertifications li,
+#resume.paper.template-executive-photo #pAchievements li {
+  margin-bottom: 9px !important;
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  line-height: 1.4 !important;
+}
+#resume.paper.template-executive-photo .entry {
+  margin-bottom: 12px !important;
+}
+#resume.paper.template-executive-photo .entry p,
+#resume.paper.template-executive-photo .entry li {
+  line-height: 1.4 !important;
+  margin-bottom: 4px !important;
+}
+#resume.paper.template-executive-photo #pTimeline {
+  padding-top: 4px !important;
+}
+@media print {
+  #resume.paper.template-executive-photo {
+    padding: 9mm 10mm 8mm !important;
+    line-height: 1.22 !important;
+  }
+  #resume.paper.template-executive-photo .resume-header {
+    margin: -9mm -10mm 5mm !important;
+    padding: 4mm 5mm !important;
+    min-height: 30mm !important;
+  }
+  #resume.paper.template-executive-photo .resume-section {
+    margin: 4mm 0 !important;
+  }
+  #resume.paper.template-executive-photo .resume-section h3 {
+    margin-bottom: 2.2mm !important;
+    padding-bottom: 1.5mm !important;
+  }
+  #resume.paper.template-executive-photo .resume-section p,
+  #resume.paper.template-executive-photo .resume-section li,
+  #resume.paper.template-executive-photo .entry p,
+  #resume.paper.template-executive-photo .entry li {
+    line-height: 1.22 !important;
+  }
+  #resume.paper.template-executive-photo #pCompetencies {
+    column-gap: 6mm !important;
+  }
+  #resume.paper.template-executive-photo #pAchievements {
+    column-gap: 6mm !important;
+  }
+  #resume.paper.template-executive-photo #pCertifications li,
+  #resume.paper.template-executive-photo #pAchievements li {
+    margin-bottom: 1.8mm !important;
+  }
+  #resume.paper.template-executive-photo .entry {
+    margin-bottom: 2.5mm !important;
+  }
+}
