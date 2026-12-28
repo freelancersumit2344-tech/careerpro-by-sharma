@@ -1989,7 +1989,7 @@ const initializeCareerProBuilder = async () => {
             backgroundColor: '#ffffff',
             scrollX: 0,
             scrollY: 0,
-            windowWidth: 794
+            windowWidth: 1200
           },
           jsPDF: {
             unit: 'mm',
