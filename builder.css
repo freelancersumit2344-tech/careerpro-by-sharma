@@ -3160,3 +3160,73 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     margin-bottom: 2.5mm !important;
   }
 }
+
+/* CAREERPRO GLOBAL PRINT OVERRIDE — shared by every resume template.
+   Cancel conflicting legacy page breaks and use one consistent A4 flow. */
+@media print {
+  #resume.paper {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10mm 12mm !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    transform: none !important;
+    zoom: 1 !important;
+    font-size: 9pt !important;
+    line-height: 1.2 !important;
+  }
+  #resume.paper .resume-section {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 3.5mm 0 !important;
+    padding: 0 !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  #resume.paper #workExperienceSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    margin-top: 3.5mm !important;
+    padding-top: 0 !important;
+  }
+  #resume.paper .resume-bottom-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    gap: 6mm !important;
+    width: 100% !important;
+    margin: 3mm 0 0 !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  #resume.paper .resume-section h3 {
+    margin: 0 0 2mm !important;
+    padding-bottom: 1.2mm !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  #resume.paper .entry {
+    margin: 0 0 2.2mm !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  #resume.paper .resume-section p,
+  #resume.paper .resume-section li,
+  #resume.paper .entry p,
+  #resume.paper .entry li {
+    line-height: 1.2 !important;
+  }
+  #resume.paper .resume-header,
+  #resume.paper .resume-header h1,
+  #resume.paper .resume-section h3 {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
