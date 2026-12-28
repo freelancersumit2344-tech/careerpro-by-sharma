@@ -3039,3 +3039,24 @@ input:focus,textarea:focus,select:focus{border-color:#3982c2;box-shadow:0 0 0 3p
     page-break-after: avoid !important;
   }
 }
+
+/* TWO-PAGE LAYOUT POLISH: keep Soft Skills together at the start of page 2. */
+@media print {
+  #resume.paper #softSkillsSection {
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+    margin-top: 0 !important;
+    margin-bottom: 3mm !important;
+  }
+  #resume.paper #workExperienceSection {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    margin-top: 2mm !important;
+  }
+  #resume.paper #softSkillsSection h3,
+  #resume.paper #workExperienceSection h3 {
+    margin-bottom: 2mm !important;
+  }
+}
