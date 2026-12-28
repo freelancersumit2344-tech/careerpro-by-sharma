@@ -241,16 +241,21 @@ Deno.serve(async (req: Request) => {
     if (jobDescription && !isAdmin) {
       const { data: subscription, error: subscriptionError } = await userClient
         .from("careerpro_subscriptions")
-        .select("plan_code")
+        .select("plan_code, access_starts_at, access_ends_at, current_period_start, current_period_end")
         .eq("user_id", authData.user.id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();
 
-      if (subscriptionError || !subscription?.plan_code) {
+      const subscriptionStart = subscription?.access_starts_at || subscription?.current_period_start;
+      const subscriptionEnd = subscription?.access_ends_at || subscription?.current_period_end;
+      const subscriptionCurrentlyValid = !!subscription?.plan_code &&
+        (!subscriptionStart || new Date(subscriptionStart).getTime() <= Date.now()) &&
+        (!subscriptionEnd || new Date(subscriptionEnd).getTime() > Date.now());
+      if (subscriptionError || !subscriptionCurrentlyValid) {
         console.error("JD matching subscription lookup failed:", subscriptionError?.message);
-        return json({ success: false, error: "An active subscription is required for job description matching." }, 403);
+        return json({ success: false, error: "An active CareerPro membership is required for job description matching." }, 403);
       }
 
       const { data: plan, error: planError } = await userClient
@@ -276,7 +281,7 @@ Deno.serve(async (req: Request) => {
     // and the resume was looked up with both resume_id and authenticated user_id.
     let entitlement: any = { admin_access: true, unlimited: true };
     if (!isAdmin) {
-      const { data: entitlement, error: entitlementError } = await admin.rpc(
+      const { data: entitlementData, error: entitlementError } = await admin.rpc(
         "record_ats_score_check",
         {
           p_user_id: authData.user.id,
@@ -285,17 +290,17 @@ Deno.serve(async (req: Request) => {
         }
       );
   
-      if (entitlementError || !entitlement?.success) {
+      if (entitlementError || !entitlementData?.success) {
         console.error("ATS entitlement recording failed:", entitlementError?.message || "No entitlement returned.");
         return json({
           success: false,
-          error: entitlementError?.message?.includes("used") || entitlementError?.message?.includes("Purchase")
+          error: entitlementError?.message?.includes("used") || entitlementError?.message?.includes("membership")
             ? entitlementError.message
             : "Your ATS check could not be authorised. Please check your plan or try again."
         }, 403);
       }
-  
-  
+
+      entitlement = entitlementData;
     }
 
     // SUCCESS RESPONSE
