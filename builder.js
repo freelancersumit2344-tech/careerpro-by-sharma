@@ -1957,55 +1957,18 @@ const initializeCareerProBuilder = async () => {
     const heading = preview.querySelector('.resume-header h1')?.textContent?.trim() || 'CareerPro-Resume';
     const filename = heading
       .replace(/[^a-z0-9 -]/gi, '')
-      .replace(/\s+/g, '-')
+      .replace(/\\s+/g, '-')
       .slice(0, 55) || 'CareerPro-Resume';
 
-    // Export from a fixed-width off-screen copy so the editor/preview column
-    // cannot squeeze the resume into a narrow PDF capture area.
-    const html2pdf = await loadHtml2Pdf();
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-    const exportHost = document.createElement('div');
-    exportHost.setAttribute('aria-hidden', 'true');
-    exportHost.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-width:794px;max-width:794px;z-index:2147483647;overflow:visible;background:#fff;pointer-events:none;';
-    const exportNode = preview.cloneNode(true);
-    exportNode.style.setProperty('width', '794px', 'important');
-    exportNode.style.setProperty('min-width', '794px', 'important');
-    exportNode.style.setProperty('max-width', '794px', 'important');
-    exportNode.style.setProperty('margin', '0', 'important');
-    exportNode.style.setProperty('box-sizing', 'border-box', 'important');
-    exportHost.appendChild(exportNode);
-    document.body.appendChild(exportHost);
-
+    // Use the browser's native print engine. The dedicated @media print rules
+    // already format #resume as an A4 document and hide the builder interface.
+    const previousTitle = document.title;
+    document.title = filename;
     try {
-      await html2pdf()
-        .set({
-          margin: [8, 8, 8, 8],
-          filename: filename + '.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 1,
-            useCORS: true,
-            backgroundColor: '#ffffff',
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: 1200
-          },
-          jsPDF: {
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait',
-            compress: true
-          },
-          pagebreak: {
-            mode: ['css', 'legacy'],
-            avoid: ['.entry', '.resume-header', '.resume-section h3']
-          }
-        })
-        .from(exportNode)
-        .save();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.print();
     } finally {
-      exportHost.remove();
+      document.title = previousTitle;
     }
   }
 
