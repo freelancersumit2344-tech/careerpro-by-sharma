@@ -1967,7 +1967,7 @@ const initializeCareerProBuilder = async () => {
 
     const exportHost = document.createElement('div');
     exportHost.setAttribute('aria-hidden', 'true');
-    exportHost.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;min-width:794px;max-width:794px;z-index:-1;overflow:visible;background:#fff;pointer-events:none;';
+    exportHost.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-width:794px;max-width:794px;z-index:2147483647;overflow:visible;background:#fff;pointer-events:none;';
     const exportNode = preview.cloneNode(true);
     exportNode.style.setProperty('width', '794px', 'important');
     exportNode.style.setProperty('min-width', '794px', 'important');
