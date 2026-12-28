@@ -1984,7 +1984,7 @@ const initializeCareerProBuilder = async () => {
           filename: filename + '.pdf',
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
-            scale: 2,
+            scale: 1,
             useCORS: true,
             backgroundColor: '#ffffff',
             scrollX: 0,
